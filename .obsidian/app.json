@@ -1,0 +1,17 @@
+{
+  "useMarkdownLinks": true,
+  "newLinkFormat": "relative",
+  "alwaysUpdateLinks": true,
+  "showFrontmatter": true,
+  "propertiesInDocument": "visible",
+  "readableLineLength": true,
+  "attachmentFolderPath": "_attachments",
+  "newFileLocation": "current",
+  "showUnsupportedFiles": false,
+  "promptDelete": true,
+  "userIgnoreFilters": [
+    "90-Archive/",
+    "_templates/",
+    "tools/"
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "collapse-filter": false,
+  "search": "-path:90-Archive -path:_templates -path:tools",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": true,
+  "showOrphans": true,
+  "collapse-color-groups": true,
+  "colorGroups": [
+    {
+      "query": "path:\"01-Foundations/\"",
+      "color": {
+        "a": 1,
+        "rgb": 14041409
+      }
+    },
+    {
+      "query": "path:\"02-SQL/\"",
+      "color": {
+        "a": 1,
+        "rgb": 14053441
+      }
+    },
+    {
+      "query": "path:\"03-Database-Internals/\"",
+      "color": {
+        "a": 1,
+        "rgb": 14065473
+      }
+    },
+    {
+      "query": "path:\"04-Data-Modeling/\"",
+      "color": {
+        "a": 1,
+        "rgb": 14077505
+      }
+    },
+    {
+      "query": "path:\"05-Storage-and-File-Formats/\"",
+      "color": {
+        "a": 1,
+        "rgb": 11523649
+      }
+    },
+    {
+      "query": "path:\"06-Data-Architecture/\"",
+      "color": {
+        "a": 1,
+        "rgb": 8443457
+      }
+    },
+    {
+      "query": "path:\"07-Ingestion-and-Integration/\"",
+      "color": {
+        "a": 1,
+        "rgb": 5363265
+      }
+    },
+    {
+      "query": "path:\"08-Batch-Processing/\"",
+      "color": {
+        "a": 1,
+        "rgb": 4314721
+      }
+    },
+    {
+      "query": "path:\"09-Stream-Processing/\"",
+      "color": {
+        "a": 1,
+        "rgb": 4314768
+      }
+    },
+    {
+      "query": "path:\"10-Orchestration/\"",
+      "color": {
+        "a": 1,
+        "rgb": 4314815
+      }
+    },
+    {
+      "query": "path:\"11-Analytics-Engineering/\"",
+      "color": {
+        "a": 1,
+        "rgb": 4308950
+      }
+    },
+    {
+      "query": "path:\"12-Cloud-Data-Platforms/\"",
+      "color": {
+        "a": 1,
+        "rgb": 4296918
+      }
+    },
+    {
+      "query": "path:\"13-Data-Quality-and-Observability/\"",
+      "color": {
+        "a": 1,
+        "rgb": 4284886
+      }
+    },
+    {
+      "query": "path:\"14-Governance-and-Security/\"",
+      "color": {
+        "a": 1,
+        "rgb": 5325270
+      }
+    },
+    {
+      "query": "path:\"15-DataOps-and-Infrastructure/\"",
+      "color": {
+        "a": 1,
+        "rgb": 8405462
+      }
+    },
+    {
+      "query": "path:\"16-ML-and-AI-Data-Engineering/\"",
+      "color": {
+        "a": 1,
+        "rgb": 11485654
+      }
+    },
+    {
+      "query": "path:\"17-System-Design/\"",
+      "color": {
+        "a": 1,
+        "rgb": 14041550
+      }
+    },
+    {
+      "query": "path:\"18-Interview-Prep/\"",
+      "color": {
+        "a": 1,
+        "rgb": 14041503
+      }
+    },
+    {
+      "query": "path:\"19-Resources/\"",
+      "color": {
+        "a": 1,
+        "rgb": 14041456
+      }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": true,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": true,
+  "centerStrength": 0.5,
+  "repelStrength": 12,
+  "linkStrength": 1,
+  "linkDistance": 250,
+  "scale": 1,
+  "close": true
+}

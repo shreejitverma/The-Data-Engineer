@@ -1,0 +1,710 @@
+---
+type: guide
+status: solid
+---
+
+# Learning Paths
+
+Each path lists every topic on a track in prerequisite order, so working top to bottom never meets an unexplained idea.
+Tick a box when you can answer the note's question cards from memory; the [Home](Home.md) dashboard shows what is next.
+The lists are generated from note frontmatter by `python3 tools/vault.py index`, which keeps your ticks.
+
+Pick the track closest to the job you want:
+
+- Data engineer (pipelines) is the default and the broadest path.
+- Analytics engineer focuses on SQL, modeling, dbt, metrics and BI.
+- Data platform engineer adds infrastructure, storage internals, cloud and operations.
+- Streaming engineer goes deep on Kafka, Flink and real-time design.
+- ML and AI data engineer covers features, training data, vector search and RAG pipelines.
+
+<!-- de:paths:start -->
+### Data engineer (pipelines)
+
+184 topics, about 405.5 hours.
+
+- [ ] [Data Engineering Lifecycle](../01-Foundations/01-Data-Engineering-Lifecycle.md) - Foundations, core
+- [ ] [Roles, Teams and the Modern Data Stack](../01-Foundations/02-Roles-Teams-and-the-Modern-Data-Stack.md) - Foundations, core
+- [ ] [Computer Systems for Data Engineers](../01-Foundations/03-Computer-Systems-for-Data-Engineers.md) - Foundations, core
+- [ ] [Networking Essentials for Data Engineers](../01-Foundations/04-Networking-Essentials-for-Data-Engineers.md) - Foundations, core
+- [ ] [Git and Collaboration for Data Teams](../01-Foundations/05-Git-and-Collaboration-for-Data-Teams.md) - Foundations, core
+- [ ] [Python for Data Engineering](../01-Foundations/06-Python-for-Data-Engineering.md) - Foundations, core
+- [ ] [Algorithms and Data Structures for Data Engineering](../01-Foundations/07-Algorithms-and-Data-Structures-for-Data-Engineering.md) - Foundations, core
+- [ ] [Data Encoding and Serialization](../01-Foundations/08-Data-Encoding-and-Serialization.md) - Foundations, core
+- [ ] [Distributed Systems Fundamentals](../01-Foundations/09-Distributed-Systems-Fundamentals.md) - Foundations, core
+- [ ] [Time Clocks and Ordering](../01-Foundations/10-Time-Clocks-and-Ordering.md) - Foundations, advanced
+- [ ] [Delivery Semantics and Idempotency](../01-Foundations/11-Delivery-Semantics-and-Idempotency.md) - Foundations, core
+- [ ] [Relational Model and SQL Basics](../02-SQL/01-Relational-Model-and-SQL-Basics.md) - SQL, core
+- [ ] [NULLs and Three-Valued Logic](../02-SQL/02-NULLs-and-Three-Valued-Logic.md) - SQL, core
+- [ ] [Aggregation and Grouping](../02-SQL/03-Aggregation-and-Grouping.md) - SQL, core
+- [ ] [Joins Deep Dive](../02-SQL/04-Joins-Deep-Dive.md) - SQL, core
+- [ ] [Subqueries and CTEs](../02-SQL/05-Subqueries-and-CTEs.md) - SQL, core
+- [ ] [Set Operations](../02-SQL/06-Set-Operations.md) - SQL, core
+- [ ] [Window Functions](../02-SQL/07-Window-Functions.md) - SQL, core
+- [ ] [Recursive CTEs and Hierarchical Data](../02-SQL/08-Recursive-CTEs-and-Hierarchical-Data.md) - SQL, advanced
+- [ ] [Dates, Times and Time Zones in SQL](../02-SQL/09-Dates-Times-and-Time-Zones-in-SQL.md) - SQL, core
+- [ ] [Strings, JSON and Semi-Structured Data](../02-SQL/10-Strings-JSON-and-Semi-Structured-Data.md) - SQL, core
+- [ ] [DML, MERGE and Upserts](../02-SQL/11-DML-MERGE-and-Upserts.md) - SQL, core
+- [ ] [Query Plans and Optimization](../02-SQL/12-Query-Plans-and-Optimization.md) - SQL, core
+- [ ] [Indexing Strategies](../02-SQL/13-Indexing-Strategies.md) - SQL, core
+- [ ] [Views Stored Procedures and Triggers](../02-SQL/14-Views-Stored-Procedures-and-Triggers.md) - SQL, core
+- [ ] [SQL Patterns for Analytics](../02-SQL/15-SQL-Patterns-for-Analytics.md) - SQL, advanced
+- [ ] [SQL Dialects Compared](../02-SQL/16-SQL-Dialects-Compared.md) - SQL, advanced
+- [ ] [SQL Practice Workbook](../02-SQL/17-SQL-Practice-Workbook.md) - SQL, core
+- [ ] [How a Database Works](../03-Database-Internals/01-How-a-Database-Works.md) - Database Internals, core
+- [ ] [B-Tree Storage Engines](../03-Database-Internals/02-B-Tree-Storage-Engines.md) - Database Internals, core
+- [ ] [LSM-Tree Storage Engines](../03-Database-Internals/03-LSM-Tree-Storage-Engines.md) - Database Internals, core
+- [ ] [Query Processing and Optimizers](../03-Database-Internals/04-Query-Processing-and-Optimizers.md) - Database Internals, advanced
+- [ ] [Row Stores vs Column Stores](../03-Database-Internals/05-Row-Stores-vs-Column-Stores.md) - Database Internals, core
+- [ ] [OLTP vs OLAP and HTAP](../03-Database-Internals/06-OLTP-vs-OLAP-and-HTAP.md) - Database Internals, core
+- [ ] [NoSQL Databases for Data Engineers](../03-Database-Internals/07-NoSQL-Databases-for-Data-Engineers.md) - Database Internals, core
+- [ ] [Graph Databases](../03-Database-Internals/08-Graph-Databases.md) - Database Internals, advanced
+- [ ] [Time Series Databases](../03-Database-Internals/09-Time-Series-Databases.md) - Database Internals, advanced
+- [ ] [Real-Time OLAP Engines](../03-Database-Internals/10-Real-Time-OLAP-Engines.md) - Database Internals, advanced
+- [ ] [Choosing a Database](../03-Database-Internals/11-Choosing-a-Database.md) - Database Internals, core
+- [ ] [Data Modeling Fundamentals](../04-Data-Modeling/01-Data-Modeling-Fundamentals.md) - Data Modeling, core
+- [ ] [Normalization and Denormalization](../04-Data-Modeling/02-Normalization-and-Denormalization.md) - Data Modeling, core
+- [ ] [Dimensional Modeling](../04-Data-Modeling/03-Dimensional-Modeling.md) - Data Modeling, core
+- [ ] [Fact Table Types](../04-Data-Modeling/04-Fact-Table-Types.md) - Data Modeling, core
+- [ ] [Dimension Design Patterns](../04-Data-Modeling/05-Dimension-Design-Patterns.md) - Data Modeling, core
+- [ ] [Slowly Changing Dimensions](../04-Data-Modeling/06-Slowly-Changing-Dimensions.md) - Data Modeling, core
+- [ ] [Enterprise Data Warehouse Design](../04-Data-Modeling/07-Enterprise-Data-Warehouse-Design.md) - Data Modeling, advanced
+- [ ] [Data Vault](../04-Data-Modeling/08-Data-Vault.md) - Data Modeling, advanced
+- [ ] [Wide Tables and One Big Table](../04-Data-Modeling/09-Wide-Tables-and-One-Big-Table.md) - Data Modeling, core
+- [ ] [Event and Activity Modeling](../04-Data-Modeling/11-Event-and-Activity-Modeling.md) - Data Modeling, advanced
+- [ ] [Access-Pattern-Driven NoSQL Modeling](../04-Data-Modeling/12-Access-Pattern-Driven-NoSQL-Modeling.md) - Data Modeling, advanced
+- [ ] [Temporal and Bitemporal Modeling](../04-Data-Modeling/13-Temporal-and-Bitemporal-Modeling.md) - Data Modeling, senior
+- [ ] [Keys: Surrogate, Natural and Hash](../04-Data-Modeling/14-Keys-Surrogate-Natural-and-Hash.md) - Data Modeling, core
+- [ ] [Object Storage for Data Lakes](../05-Storage-and-File-Formats/01-Object-Storage-for-Data-Lakes.md) - Storage and File Formats, core
+- [ ] [Row-Oriented Formats: CSV, JSON and Avro](../05-Storage-and-File-Formats/02-Row-Oriented-Formats-CSV-JSON-and-Avro.md) - Storage and File Formats, core
+- [ ] [Parquet Deep Dive](../05-Storage-and-File-Formats/03-Parquet-Deep-Dive.md) - Storage and File Formats, core
+- [ ] [ORC and Format Comparison](../05-Storage-and-File-Formats/04-ORC-and-Format-Comparison.md) - Storage and File Formats, core
+- [ ] [Apache Arrow and In Memory Columnar Data](../05-Storage-and-File-Formats/05-Apache-Arrow-and-In-Memory-Columnar-Data.md) - Storage and File Formats, core
+- [ ] [Compression Codecs](../05-Storage-and-File-Formats/06-Compression-Codecs.md) - Storage and File Formats, core
+- [ ] [Partitioning Bucketing and Clustering](../05-Storage-and-File-Formats/07-Partitioning-Bucketing-and-Clustering.md) - Storage and File Formats, core
+- [ ] [Small Files and Compaction](../05-Storage-and-File-Formats/08-Small-Files-and-Compaction.md) - Storage and File Formats, core
+- [ ] [Open Table Formats](../05-Storage-and-File-Formats/09-Open-Table-Formats.md) - Storage and File Formats, core
+- [ ] [Modeling in the Lakehouse](../04-Data-Modeling/10-Modeling-in-the-Lakehouse.md) - Data Modeling, advanced
+- [ ] [Apache Iceberg Deep Dive](../05-Storage-and-File-Formats/10-Apache-Iceberg-Deep-Dive.md) - Storage and File Formats, advanced
+- [ ] [Delta Lake Deep Dive](../05-Storage-and-File-Formats/11-Delta-Lake-Deep-Dive.md) - Storage and File Formats, advanced
+- [ ] [Apache Hudi Deep Dive](../05-Storage-and-File-Formats/12-Apache-Hudi-Deep-Dive.md) - Storage and File Formats, advanced
+- [ ] [Catalogs and Metastores](../05-Storage-and-File-Formats/13-Catalogs-and-Metastores.md) - Storage and File Formats, advanced
+- [ ] [Schema Evolution and Compatibility](../05-Storage-and-File-Formats/14-Schema-Evolution-and-Compatibility.md) - Storage and File Formats, core
+- [ ] [Data Architecture Principles](../06-Data-Architecture/01-Data-Architecture-Principles.md) - Data Architecture, core
+- [ ] [Data Warehouse Architecture](../06-Data-Architecture/02-Data-Warehouse-Architecture.md) - Data Architecture, core
+- [ ] [Data Lake Architecture](../06-Data-Architecture/03-Data-Lake-Architecture.md) - Data Architecture, core
+- [ ] [Lakehouse Architecture](../06-Data-Architecture/04-Lakehouse-Architecture.md) - Data Architecture, core
+- [ ] [Medallion Architecture](../06-Data-Architecture/05-Medallion-Architecture.md) - Data Architecture, core
+- [ ] [Data Mesh](../06-Data-Architecture/07-Data-Mesh.md) - Data Architecture, advanced
+- [ ] [Data Fabric and Data Virtualization](../06-Data-Architecture/08-Data-Fabric-and-Data-Virtualization.md) - Data Architecture, advanced
+- [ ] [Modern Data Stack Reference Architectures](../06-Data-Architecture/09-Modern-Data-Stack-Reference-Architectures.md) - Data Architecture, core
+- [ ] [Reverse ETL and Operational Analytics](../06-Data-Architecture/10-Reverse-ETL-and-Operational-Analytics.md) - Data Architecture, core
+- [ ] [Data Sharing and Multi Tenancy](../06-Data-Architecture/13-Data-Sharing-and-Multi-Tenancy.md) - Data Architecture, advanced
+- [ ] [Ingestion Patterns](../07-Ingestion-and-Integration/01-Ingestion-Patterns.md) - Ingestion and Integration, core
+- [ ] [Full and Incremental Loads](../07-Ingestion-and-Integration/02-Full-and-Incremental-Loads.md) - Ingestion and Integration, core
+- [ ] [Change Data Capture](../07-Ingestion-and-Integration/03-Change-Data-Capture.md) - Ingestion and Integration, core
+- [ ] [API Extraction Pipelines](../07-Ingestion-and-Integration/05-API-Extraction-Pipelines.md) - Ingestion and Integration, core
+- [ ] [File Based Ingestion](../07-Ingestion-and-Integration/06-File-Based-Ingestion.md) - Ingestion and Integration, core
+- [ ] [Managed ELT and Connector Frameworks](../07-Ingestion-and-Integration/07-Managed-ELT-and-Connector-Frameworks.md) - Ingestion and Integration, core
+- [ ] [Database Replication for Analytics](../07-Ingestion-and-Integration/08-Database-Replication-for-Analytics.md) - Ingestion and Integration, advanced
+- [ ] [Event Collection and Tracking](../07-Ingestion-and-Integration/09-Event-Collection-and-Tracking.md) - Ingestion and Integration, core
+- [ ] [Backfills and Reprocessing](../07-Ingestion-and-Integration/10-Backfills-and-Reprocessing.md) - Ingestion and Integration, core
+- [ ] [Deduplication and Late Arriving Data](../07-Ingestion-and-Integration/11-Deduplication-and-Late-Arriving-Data.md) - Ingestion and Integration, core
+- [ ] [Hadoop Ecosystem](../08-Batch-Processing/01-Hadoop-Ecosystem.md) - Batch Processing, core
+- [ ] [Spark RDDs, DataFrames and Datasets](../08-Batch-Processing/02-Spark-RDDs-DataFrames-and-Datasets.md) - Batch Processing, core
+- [ ] [Spark SQL, Catalyst and Tungsten](../08-Batch-Processing/03-Spark-SQL-Catalyst-and-Tungsten.md) - Batch Processing, advanced
+- [ ] [Spark Shuffles and Partitioning](../08-Batch-Processing/04-Spark-Shuffles-and-Partitioning.md) - Batch Processing, advanced
+- [ ] [Spark Joins and Data Skew](../08-Batch-Processing/05-Spark-Joins-and-Data-Skew.md) - Batch Processing, advanced
+- [ ] [Spark Memory and Performance Tuning](../08-Batch-Processing/06-Spark-Memory-and-Performance-Tuning.md) - Batch Processing, advanced
+- [ ] [PySpark in Practice](../08-Batch-Processing/07-PySpark-in-Practice.md) - Batch Processing, core
+- [ ] [Spark Deployment and Operations](../08-Batch-Processing/08-Spark-Deployment-and-Operations.md) - Batch Processing, advanced
+- [ ] [Distributed Query Engines: Trino and Presto](../08-Batch-Processing/09-Distributed-Query-Engines-Trino-and-Presto.md) - Batch Processing, advanced
+- [ ] [Single-Node Engines: DuckDB and Polars](../08-Batch-Processing/10-Single-Node-Engines-DuckDB-and-Polars.md) - Batch Processing, core
+- [ ] [DataFrame Libraries and Python Parallelism](../08-Batch-Processing/11-DataFrame-Libraries-and-Python-Parallelism.md) - Batch Processing, core
+- [ ] [MPP Warehouse Query Execution](../08-Batch-Processing/12-MPP-Warehouse-Query-Execution.md) - Batch Processing, advanced
+- [ ] [Streaming Fundamentals](../09-Stream-Processing/01-Streaming-Fundamentals.md) - Stream Processing, core
+- [ ] [Lambda and Kappa Architectures](../06-Data-Architecture/06-Lambda-and-Kappa-Architectures.md) - Data Architecture, core
+- [ ] [Batch vs Streaming Decision Framework](../06-Data-Architecture/12-Batch-vs-Streaming-Decision-Framework.md) - Data Architecture, core
+- [ ] [Windows, Watermarks and Late Data](../09-Stream-Processing/02-Windows-Watermarks-and-Late-Data.md) - Stream Processing, core
+- [ ] [Stateful Stream Processing](../09-Stream-Processing/03-Stateful-Stream-Processing.md) - Stream Processing, advanced
+- [ ] [Exactly Once Processing](../09-Stream-Processing/04-Exactly-Once-Processing.md) - Stream Processing, advanced
+- [ ] [Kafka Producers and Consumers](../09-Stream-Processing/05-Kafka-Producers-and-Consumers.md) - Stream Processing, core
+- [ ] [Event Driven Architecture and Event Sourcing](../06-Data-Architecture/11-Event-Driven-Architecture-and-Event-Sourcing.md) - Data Architecture, advanced
+- [ ] [Debezium and Kafka Connect](../07-Ingestion-and-Integration/04-Debezium-and-Kafka-Connect.md) - Ingestion and Integration, advanced
+- [ ] [Kafka Operations and Tuning](../09-Stream-Processing/06-Kafka-Operations-and-Tuning.md) - Stream Processing, advanced
+- [ ] [Schema Registry and Stream Serialization](../09-Stream-Processing/07-Schema-Registry-and-Stream-Serialization.md) - Stream Processing, core
+- [ ] [Apache Flink Deep Dive](../09-Stream-Processing/08-Apache-Flink-Deep-Dive.md) - Stream Processing, advanced
+- [ ] [Spark Structured Streaming](../09-Stream-Processing/09-Spark-Structured-Streaming.md) - Stream Processing, advanced
+- [ ] [Kafka Streams and ksqlDB](../09-Stream-Processing/10-Kafka-Streams-and-ksqlDB.md) - Stream Processing, advanced
+- [ ] [Stream-Table Duality and Streaming Joins](../09-Stream-Processing/11-Stream-Table-Duality-and-Streaming-Joins.md) - Stream Processing, advanced
+- [ ] [Managed Streaming Services](../09-Stream-Processing/12-Managed-Streaming-Services.md) - Stream Processing, core
+- [ ] [Streaming Databases and Incremental Views](../09-Stream-Processing/13-Streaming-Databases-and-Incremental-Views.md) - Stream Processing, senior
+- [ ] [Orchestration Fundamentals](../10-Orchestration/01-Orchestration-Fundamentals.md) - Orchestration, core
+- [ ] [Apache Airflow Architecture](../10-Orchestration/02-Apache-Airflow-Architecture.md) - Orchestration, core
+- [ ] [Airflow DAG Authoring](../10-Orchestration/03-Airflow-DAG-Authoring.md) - Orchestration, core
+- [ ] [Airflow Best Practices and Anti-Patterns](../10-Orchestration/04-Airflow-Best-Practices-and-Anti-Patterns.md) - Orchestration, core
+- [ ] [Dagster and Asset Based Orchestration](../10-Orchestration/05-Dagster-and-Asset-Based-Orchestration.md) - Orchestration, core
+- [ ] [Prefect, Temporal and Other Orchestrators](../10-Orchestration/06-Prefect-Temporal-and-Other-Orchestrators.md) - Orchestration, advanced
+- [ ] [Scheduling, Backfills and Dependencies](../10-Orchestration/07-Scheduling-Backfills-and-Dependencies.md) - Orchestration, core
+- [ ] [Workflow Design Patterns](../10-Orchestration/08-Workflow-Design-Patterns.md) - Orchestration, advanced
+- [ ] [Analytics Engineering Overview](../11-Analytics-Engineering/01-Analytics-Engineering-Overview.md) - Analytics Engineering, core
+- [ ] [dbt Fundamentals](../11-Analytics-Engineering/02-dbt-Fundamentals.md) - Analytics Engineering, core
+- [ ] [dbt Incremental Models and Snapshots](../11-Analytics-Engineering/03-dbt-Incremental-Models-and-Snapshots.md) - Analytics Engineering, core
+- [ ] [dbt Testing and Documentation](../11-Analytics-Engineering/04-dbt-Testing-and-Documentation.md) - Analytics Engineering, core
+- [ ] [dbt Project Structure and Best Practices](../11-Analytics-Engineering/05-dbt-Project-Structure-and-Best-Practices.md) - Analytics Engineering, core
+- [ ] [Semantic Layer and Metrics](../11-Analytics-Engineering/06-Semantic-Layer-and-Metrics.md) - Analytics Engineering, advanced
+- [ ] [SQLMesh and Transformation Alternatives](../11-Analytics-Engineering/07-SQLMesh-and-Transformation-Alternatives.md) - Analytics Engineering, advanced
+- [ ] [BI and Dashboard Engineering](../11-Analytics-Engineering/08-BI-and-Dashboard-Engineering.md) - Analytics Engineering, core
+- [ ] [Metrics and Experimentation Data](../11-Analytics-Engineering/09-Metrics-and-Experimentation-Data.md) - Analytics Engineering, advanced
+- [ ] [AWS Data Services](../12-Cloud-Data-Platforms/01-AWS-Data-Services.md) - Cloud Data Platforms, core
+- [ ] [Google Cloud Data Services](../12-Cloud-Data-Platforms/02-Google-Cloud-Data-Services.md) - Cloud Data Platforms, core
+- [ ] [Azure Data Services](../12-Cloud-Data-Platforms/03-Azure-Data-Services.md) - Cloud Data Platforms, core
+- [ ] [Snowflake Deep Dive](../12-Cloud-Data-Platforms/04-Snowflake-Deep-Dive.md) - Cloud Data Platforms, advanced
+- [ ] [Databricks Deep Dive](../12-Cloud-Data-Platforms/05-Databricks-Deep-Dive.md) - Cloud Data Platforms, advanced
+- [ ] [Amazon Redshift Deep Dive](../12-Cloud-Data-Platforms/06-Amazon-Redshift-Deep-Dive.md) - Cloud Data Platforms, advanced
+- [ ] [Cloud Cost Optimization](../12-Cloud-Data-Platforms/07-Cloud-Cost-Optimization.md) - Cloud Data Platforms, core
+- [ ] [Data Quality Dimensions](../13-Data-Quality-and-Observability/01-Data-Quality-Dimensions.md) - Data Quality and Observability, core
+- [ ] [Data Testing Strategies](../13-Data-Quality-and-Observability/02-Data-Testing-Strategies.md) - Data Quality and Observability, core
+- [ ] [Validation Frameworks](../13-Data-Quality-and-Observability/03-Validation-Frameworks.md) - Data Quality and Observability, core
+- [ ] [Data Contracts](../13-Data-Quality-and-Observability/04-Data-Contracts.md) - Data Quality and Observability, core
+- [ ] [Data Observability](../13-Data-Quality-and-Observability/05-Data-Observability.md) - Data Quality and Observability, core
+- [ ] [Data Lineage and OpenLineage](../13-Data-Quality-and-Observability/06-Data-Lineage-and-OpenLineage.md) - Data Quality and Observability, advanced
+- [ ] [Anomaly Detection for Data](../13-Data-Quality-and-Observability/07-Anomaly-Detection-for-Data.md) - Data Quality and Observability, advanced
+- [ ] [SLAs, SLOs and Data Incident Management](../13-Data-Quality-and-Observability/08-SLAs-SLOs-and-Data-Incident-Management.md) - Data Quality and Observability, core
+- [ ] [Reconciliation and Write-Audit-Publish](../13-Data-Quality-and-Observability/09-Reconciliation-and-Write-Audit-Publish.md) - Data Quality and Observability, core
+- [ ] [Data Governance Fundamentals](../14-Governance-and-Security/01-Data-Governance-Fundamentals.md) - Governance and Security, core
+- [ ] [Metadata Management and Data Catalogs](../14-Governance-and-Security/02-Metadata-Management-and-Data-Catalogs.md) - Governance and Security, core
+- [ ] [Access Control and Row and Column Security](../14-Governance-and-Security/03-Access-Control-and-Row-and-Column-Security.md) - Governance and Security, core
+- [ ] [PII, Masking and Anonymization](../14-Governance-and-Security/04-PII-Masking-and-Anonymization.md) - Governance and Security, core
+- [ ] [Privacy Regulations for Data Engineers](../14-Governance-and-Security/05-Privacy-Regulations-for-Data-Engineers.md) - Governance and Security, core
+- [ ] [Data Retention and Deletion](../14-Governance-and-Security/06-Data-Retention-and-Deletion.md) - Governance and Security, core
+- [ ] [Master and Reference Data Management](../14-Governance-and-Security/07-Master-and-Reference-Data-Management.md) - Governance and Security, advanced
+- [ ] [DataOps Principles](../15-DataOps-and-Infrastructure/01-DataOps-Principles.md) - DataOps and Infrastructure, core
+- [ ] [CI/CD for Data Pipelines](../15-DataOps-and-Infrastructure/02-CI-CD-for-Data-Pipelines.md) - DataOps and Infrastructure, core
+- [ ] [Kubernetes for Data Engineers](../15-DataOps-and-Infrastructure/03-Kubernetes-for-Data-Engineers.md) - DataOps and Infrastructure, advanced
+- [ ] [Testing Data Pipeline Code](../15-DataOps-and-Infrastructure/04-Testing-Data-Pipeline-Code.md) - DataOps and Infrastructure, core
+- [ ] [Monitoring, Logging and Alerting](../15-DataOps-and-Infrastructure/05-Monitoring-Logging-and-Alerting.md) - DataOps and Infrastructure, core
+- [ ] [Environments and Data Versioning](../15-DataOps-and-Infrastructure/06-Environments-and-Data-Versioning.md) - DataOps and Infrastructure, advanced
+- [ ] [Software Engineering for Data Engineers](../15-DataOps-and-Infrastructure/07-Software-Engineering-for-Data-Engineers.md) - DataOps and Infrastructure, core
+- [ ] [Data System Design Framework](../17-System-Design/01-Data-System-Design-Framework.md) - Data System Design, core
+- [ ] [Back of the Envelope Estimation](../17-System-Design/02-Back-of-the-Envelope-Estimation.md) - Data System Design, core
+- [ ] [Case Study: Clickstream Analytics Platform](../17-System-Design/03-Case-Study-Clickstream-Analytics-Platform.md) - Data System Design, advanced
+- [ ] [Case Study: Real-Time Fraud Detection](../17-System-Design/04-Case-Study-Real-Time-Fraud-Detection.md) - Data System Design, advanced
+- [ ] [Case Study: CDC to Lakehouse](../17-System-Design/05-Case-Study-CDC-to-Lakehouse.md) - Data System Design, advanced
+- [ ] [Case Study: Ride-Sharing Data Platform](../17-System-Design/06-Case-Study-Ride-Sharing-Data-Platform.md) - Data System Design, advanced
+- [ ] [Case Study: Ad Click Aggregation](../17-System-Design/07-Case-Study-Ad-Click-Aggregation.md) - Data System Design, advanced
+- [ ] [Case Study: IoT Telemetry Platform](../17-System-Design/08-Case-Study-IoT-Telemetry-Platform.md) - Data System Design, advanced
+- [ ] [Case Study: Experimentation Platform](../17-System-Design/09-Case-Study-Experimentation-Platform.md) - Data System Design, senior
+- [ ] [Case Study: Warehouse Migration to the Cloud](../17-System-Design/10-Case-Study-Warehouse-Migration-to-the-Cloud.md) - Data System Design, advanced
+- [ ] [Case Study: Recommendation Feature Pipeline](../17-System-Design/11-Case-Study-Recommendation-Feature-Pipeline.md) - Data System Design, senior
+- [ ] [Case Study: Log Analytics Platform](../17-System-Design/12-Case-Study-Log-Analytics-Platform.md) - Data System Design, advanced
+- [ ] [Data Engineering Interview Guide](../18-Interview-Prep/01-Data-Engineering-Interview-Guide.md) - Interview Prep, core
+- [ ] [SQL Interview Problems](../18-Interview-Prep/02-SQL-Interview-Problems.md) - Interview Prep, core
+- [ ] [Python Interview Problems for Data Engineers](../18-Interview-Prep/03-Python-Interview-Problems-for-Data-Engineers.md) - Interview Prep, core
+- [ ] [Data Modeling Interview Problems](../18-Interview-Prep/04-Data-Modeling-Interview-Problems.md) - Interview Prep, core
+- [ ] [Spark and Distributed Processing Interview Questions](../18-Interview-Prep/05-Spark-and-Distributed-Processing-Interview-Questions.md) - Interview Prep, core
+- [ ] [Streaming and Kafka Interview Questions](../18-Interview-Prep/06-Streaming-and-Kafka-Interview-Questions.md) - Interview Prep, core
+- [ ] [System Design Interview Playbook](../18-Interview-Prep/07-System-Design-Interview-Playbook.md) - Interview Prep, core
+- [ ] [Behavioral Interviews for Data Engineers](../18-Interview-Prep/08-Behavioral-Interviews-for-Data-Engineers.md) - Interview Prep, core
+- [ ] [Take Home Assignments and Portfolio Projects](../18-Interview-Prep/09-Take-Home-Assignments-and-Portfolio-Projects.md) - Interview Prep, core
+
+### Analytics engineer
+
+97 topics, about 215 hours.
+
+- [ ] [Data Engineering Lifecycle](../01-Foundations/01-Data-Engineering-Lifecycle.md) - Foundations, core
+- [ ] [Roles, Teams and the Modern Data Stack](../01-Foundations/02-Roles-Teams-and-the-Modern-Data-Stack.md) - Foundations, core
+- [ ] [Computer Systems for Data Engineers](../01-Foundations/03-Computer-Systems-for-Data-Engineers.md) - Foundations, core
+- [ ] [Networking Essentials for Data Engineers](../01-Foundations/04-Networking-Essentials-for-Data-Engineers.md) - Foundations, core
+- [ ] [Git and Collaboration for Data Teams](../01-Foundations/05-Git-and-Collaboration-for-Data-Teams.md) - Foundations, core
+- [ ] [Python for Data Engineering](../01-Foundations/06-Python-for-Data-Engineering.md) - Foundations, core
+- [ ] [Algorithms and Data Structures for Data Engineering](../01-Foundations/07-Algorithms-and-Data-Structures-for-Data-Engineering.md) - Foundations, core
+- [ ] [Data Encoding and Serialization](../01-Foundations/08-Data-Encoding-and-Serialization.md) - Foundations, core
+- [ ] [Distributed Systems Fundamentals](../01-Foundations/09-Distributed-Systems-Fundamentals.md) - Foundations, core
+- [ ] [Time Clocks and Ordering](../01-Foundations/10-Time-Clocks-and-Ordering.md) - Foundations, advanced
+- [ ] [Delivery Semantics and Idempotency](../01-Foundations/11-Delivery-Semantics-and-Idempotency.md) - Foundations, core
+- [ ] [Relational Model and SQL Basics](../02-SQL/01-Relational-Model-and-SQL-Basics.md) - SQL, core
+- [ ] [NULLs and Three-Valued Logic](../02-SQL/02-NULLs-and-Three-Valued-Logic.md) - SQL, core
+- [ ] [Aggregation and Grouping](../02-SQL/03-Aggregation-and-Grouping.md) - SQL, core
+- [ ] [Joins Deep Dive](../02-SQL/04-Joins-Deep-Dive.md) - SQL, core
+- [ ] [Subqueries and CTEs](../02-SQL/05-Subqueries-and-CTEs.md) - SQL, core
+- [ ] [Set Operations](../02-SQL/06-Set-Operations.md) - SQL, core
+- [ ] [Window Functions](../02-SQL/07-Window-Functions.md) - SQL, core
+- [ ] [Recursive CTEs and Hierarchical Data](../02-SQL/08-Recursive-CTEs-and-Hierarchical-Data.md) - SQL, advanced
+- [ ] [Dates, Times and Time Zones in SQL](../02-SQL/09-Dates-Times-and-Time-Zones-in-SQL.md) - SQL, core
+- [ ] [Strings, JSON and Semi-Structured Data](../02-SQL/10-Strings-JSON-and-Semi-Structured-Data.md) - SQL, core
+- [ ] [DML, MERGE and Upserts](../02-SQL/11-DML-MERGE-and-Upserts.md) - SQL, core
+- [ ] [Query Plans and Optimization](../02-SQL/12-Query-Plans-and-Optimization.md) - SQL, core
+- [ ] [Indexing Strategies](../02-SQL/13-Indexing-Strategies.md) - SQL, core
+- [ ] [Views Stored Procedures and Triggers](../02-SQL/14-Views-Stored-Procedures-and-Triggers.md) - SQL, core
+- [ ] [SQL Patterns for Analytics](../02-SQL/15-SQL-Patterns-for-Analytics.md) - SQL, advanced
+- [ ] [SQL Dialects Compared](../02-SQL/16-SQL-Dialects-Compared.md) - SQL, advanced
+- [ ] [SQL Practice Workbook](../02-SQL/17-SQL-Practice-Workbook.md) - SQL, core
+- [ ] [Data Modeling Fundamentals](../04-Data-Modeling/01-Data-Modeling-Fundamentals.md) - Data Modeling, core
+- [ ] [Normalization and Denormalization](../04-Data-Modeling/02-Normalization-and-Denormalization.md) - Data Modeling, core
+- [ ] [Dimensional Modeling](../04-Data-Modeling/03-Dimensional-Modeling.md) - Data Modeling, core
+- [ ] [Fact Table Types](../04-Data-Modeling/04-Fact-Table-Types.md) - Data Modeling, core
+- [ ] [Dimension Design Patterns](../04-Data-Modeling/05-Dimension-Design-Patterns.md) - Data Modeling, core
+- [ ] [Slowly Changing Dimensions](../04-Data-Modeling/06-Slowly-Changing-Dimensions.md) - Data Modeling, core
+- [ ] [Enterprise Data Warehouse Design](../04-Data-Modeling/07-Enterprise-Data-Warehouse-Design.md) - Data Modeling, advanced
+- [ ] [Data Vault](../04-Data-Modeling/08-Data-Vault.md) - Data Modeling, advanced
+- [ ] [Wide Tables and One Big Table](../04-Data-Modeling/09-Wide-Tables-and-One-Big-Table.md) - Data Modeling, core
+- [ ] [Modeling in the Lakehouse](../04-Data-Modeling/10-Modeling-in-the-Lakehouse.md) - Data Modeling, advanced
+- [ ] [Event and Activity Modeling](../04-Data-Modeling/11-Event-and-Activity-Modeling.md) - Data Modeling, advanced
+- [ ] [Access-Pattern-Driven NoSQL Modeling](../04-Data-Modeling/12-Access-Pattern-Driven-NoSQL-Modeling.md) - Data Modeling, advanced
+- [ ] [Temporal and Bitemporal Modeling](../04-Data-Modeling/13-Temporal-and-Bitemporal-Modeling.md) - Data Modeling, senior
+- [ ] [Keys: Surrogate, Natural and Hash](../04-Data-Modeling/14-Keys-Surrogate-Natural-and-Hash.md) - Data Modeling, core
+- [ ] [Data Architecture Principles](../06-Data-Architecture/01-Data-Architecture-Principles.md) - Data Architecture, core
+- [ ] [Data Warehouse Architecture](../06-Data-Architecture/02-Data-Warehouse-Architecture.md) - Data Architecture, core
+- [ ] [Data Lake Architecture](../06-Data-Architecture/03-Data-Lake-Architecture.md) - Data Architecture, core
+- [ ] [Lakehouse Architecture](../06-Data-Architecture/04-Lakehouse-Architecture.md) - Data Architecture, core
+- [ ] [Medallion Architecture](../06-Data-Architecture/05-Medallion-Architecture.md) - Data Architecture, core
+- [ ] [Lambda and Kappa Architectures](../06-Data-Architecture/06-Lambda-and-Kappa-Architectures.md) - Data Architecture, core
+- [ ] [Data Mesh](../06-Data-Architecture/07-Data-Mesh.md) - Data Architecture, advanced
+- [ ] [Data Fabric and Data Virtualization](../06-Data-Architecture/08-Data-Fabric-and-Data-Virtualization.md) - Data Architecture, advanced
+- [ ] [Modern Data Stack Reference Architectures](../06-Data-Architecture/09-Modern-Data-Stack-Reference-Architectures.md) - Data Architecture, core
+- [ ] [Reverse ETL and Operational Analytics](../06-Data-Architecture/10-Reverse-ETL-and-Operational-Analytics.md) - Data Architecture, core
+- [ ] [Event Driven Architecture and Event Sourcing](../06-Data-Architecture/11-Event-Driven-Architecture-and-Event-Sourcing.md) - Data Architecture, advanced
+- [ ] [Batch vs Streaming Decision Framework](../06-Data-Architecture/12-Batch-vs-Streaming-Decision-Framework.md) - Data Architecture, core
+- [ ] [Data Sharing and Multi Tenancy](../06-Data-Architecture/13-Data-Sharing-and-Multi-Tenancy.md) - Data Architecture, advanced
+- [ ] [Orchestration Fundamentals](../10-Orchestration/01-Orchestration-Fundamentals.md) - Orchestration, core
+- [ ] [Apache Airflow Architecture](../10-Orchestration/02-Apache-Airflow-Architecture.md) - Orchestration, core
+- [ ] [Airflow DAG Authoring](../10-Orchestration/03-Airflow-DAG-Authoring.md) - Orchestration, core
+- [ ] [Airflow Best Practices and Anti-Patterns](../10-Orchestration/04-Airflow-Best-Practices-and-Anti-Patterns.md) - Orchestration, core
+- [ ] [Dagster and Asset Based Orchestration](../10-Orchestration/05-Dagster-and-Asset-Based-Orchestration.md) - Orchestration, core
+- [ ] [Prefect, Temporal and Other Orchestrators](../10-Orchestration/06-Prefect-Temporal-and-Other-Orchestrators.md) - Orchestration, advanced
+- [ ] [Scheduling, Backfills and Dependencies](../10-Orchestration/07-Scheduling-Backfills-and-Dependencies.md) - Orchestration, core
+- [ ] [Workflow Design Patterns](../10-Orchestration/08-Workflow-Design-Patterns.md) - Orchestration, advanced
+- [ ] [Analytics Engineering Overview](../11-Analytics-Engineering/01-Analytics-Engineering-Overview.md) - Analytics Engineering, core
+- [ ] [dbt Fundamentals](../11-Analytics-Engineering/02-dbt-Fundamentals.md) - Analytics Engineering, core
+- [ ] [dbt Incremental Models and Snapshots](../11-Analytics-Engineering/03-dbt-Incremental-Models-and-Snapshots.md) - Analytics Engineering, core
+- [ ] [dbt Testing and Documentation](../11-Analytics-Engineering/04-dbt-Testing-and-Documentation.md) - Analytics Engineering, core
+- [ ] [dbt Project Structure and Best Practices](../11-Analytics-Engineering/05-dbt-Project-Structure-and-Best-Practices.md) - Analytics Engineering, core
+- [ ] [Semantic Layer and Metrics](../11-Analytics-Engineering/06-Semantic-Layer-and-Metrics.md) - Analytics Engineering, advanced
+- [ ] [SQLMesh and Transformation Alternatives](../11-Analytics-Engineering/07-SQLMesh-and-Transformation-Alternatives.md) - Analytics Engineering, advanced
+- [ ] [BI and Dashboard Engineering](../11-Analytics-Engineering/08-BI-and-Dashboard-Engineering.md) - Analytics Engineering, core
+- [ ] [Metrics and Experimentation Data](../11-Analytics-Engineering/09-Metrics-and-Experimentation-Data.md) - Analytics Engineering, advanced
+- [ ] [Data Quality Dimensions](../13-Data-Quality-and-Observability/01-Data-Quality-Dimensions.md) - Data Quality and Observability, core
+- [ ] [Data Testing Strategies](../13-Data-Quality-and-Observability/02-Data-Testing-Strategies.md) - Data Quality and Observability, core
+- [ ] [Validation Frameworks](../13-Data-Quality-and-Observability/03-Validation-Frameworks.md) - Data Quality and Observability, core
+- [ ] [Data Contracts](../13-Data-Quality-and-Observability/04-Data-Contracts.md) - Data Quality and Observability, core
+- [ ] [Data Observability](../13-Data-Quality-and-Observability/05-Data-Observability.md) - Data Quality and Observability, core
+- [ ] [Data Lineage and OpenLineage](../13-Data-Quality-and-Observability/06-Data-Lineage-and-OpenLineage.md) - Data Quality and Observability, advanced
+- [ ] [Anomaly Detection for Data](../13-Data-Quality-and-Observability/07-Anomaly-Detection-for-Data.md) - Data Quality and Observability, advanced
+- [ ] [SLAs, SLOs and Data Incident Management](../13-Data-Quality-and-Observability/08-SLAs-SLOs-and-Data-Incident-Management.md) - Data Quality and Observability, core
+- [ ] [Reconciliation and Write-Audit-Publish](../13-Data-Quality-and-Observability/09-Reconciliation-and-Write-Audit-Publish.md) - Data Quality and Observability, core
+- [ ] [Data Governance Fundamentals](../14-Governance-and-Security/01-Data-Governance-Fundamentals.md) - Governance and Security, core
+- [ ] [Metadata Management and Data Catalogs](../14-Governance-and-Security/02-Metadata-Management-and-Data-Catalogs.md) - Governance and Security, core
+- [ ] [Access Control and Row and Column Security](../14-Governance-and-Security/03-Access-Control-and-Row-and-Column-Security.md) - Governance and Security, core
+- [ ] [PII, Masking and Anonymization](../14-Governance-and-Security/04-PII-Masking-and-Anonymization.md) - Governance and Security, core
+- [ ] [Privacy Regulations for Data Engineers](../14-Governance-and-Security/05-Privacy-Regulations-for-Data-Engineers.md) - Governance and Security, core
+- [ ] [Data Retention and Deletion](../14-Governance-and-Security/06-Data-Retention-and-Deletion.md) - Governance and Security, core
+- [ ] [Master and Reference Data Management](../14-Governance-and-Security/07-Master-and-Reference-Data-Management.md) - Governance and Security, advanced
+- [ ] [Data Engineering Interview Guide](../18-Interview-Prep/01-Data-Engineering-Interview-Guide.md) - Interview Prep, core
+- [ ] [SQL Interview Problems](../18-Interview-Prep/02-SQL-Interview-Problems.md) - Interview Prep, core
+- [ ] [Python Interview Problems for Data Engineers](../18-Interview-Prep/03-Python-Interview-Problems-for-Data-Engineers.md) - Interview Prep, core
+- [ ] [Data Modeling Interview Problems](../18-Interview-Prep/04-Data-Modeling-Interview-Problems.md) - Interview Prep, core
+- [ ] [Spark and Distributed Processing Interview Questions](../18-Interview-Prep/05-Spark-and-Distributed-Processing-Interview-Questions.md) - Interview Prep, core
+- [ ] [Streaming and Kafka Interview Questions](../18-Interview-Prep/06-Streaming-and-Kafka-Interview-Questions.md) - Interview Prep, core
+- [ ] [System Design Interview Playbook](../18-Interview-Prep/07-System-Design-Interview-Playbook.md) - Interview Prep, core
+- [ ] [Behavioral Interviews for Data Engineers](../18-Interview-Prep/08-Behavioral-Interviews-for-Data-Engineers.md) - Interview Prep, core
+- [ ] [Take Home Assignments and Portfolio Projects](../18-Interview-Prep/09-Take-Home-Assignments-and-Portfolio-Projects.md) - Interview Prep, core
+
+### Data platform engineer
+
+161 topics, about 357 hours.
+
+- [ ] [Data Engineering Lifecycle](../01-Foundations/01-Data-Engineering-Lifecycle.md) - Foundations, core
+- [ ] [Roles, Teams and the Modern Data Stack](../01-Foundations/02-Roles-Teams-and-the-Modern-Data-Stack.md) - Foundations, core
+- [ ] [Computer Systems for Data Engineers](../01-Foundations/03-Computer-Systems-for-Data-Engineers.md) - Foundations, core
+- [ ] [Networking Essentials for Data Engineers](../01-Foundations/04-Networking-Essentials-for-Data-Engineers.md) - Foundations, core
+- [ ] [Git and Collaboration for Data Teams](../01-Foundations/05-Git-and-Collaboration-for-Data-Teams.md) - Foundations, core
+- [ ] [Python for Data Engineering](../01-Foundations/06-Python-for-Data-Engineering.md) - Foundations, core
+- [ ] [Algorithms and Data Structures for Data Engineering](../01-Foundations/07-Algorithms-and-Data-Structures-for-Data-Engineering.md) - Foundations, core
+- [ ] [Data Encoding and Serialization](../01-Foundations/08-Data-Encoding-and-Serialization.md) - Foundations, core
+- [ ] [Distributed Systems Fundamentals](../01-Foundations/09-Distributed-Systems-Fundamentals.md) - Foundations, core
+- [ ] [Time Clocks and Ordering](../01-Foundations/10-Time-Clocks-and-Ordering.md) - Foundations, advanced
+- [ ] [Delivery Semantics and Idempotency](../01-Foundations/11-Delivery-Semantics-and-Idempotency.md) - Foundations, core
+- [ ] [Relational Model and SQL Basics](../02-SQL/01-Relational-Model-and-SQL-Basics.md) - SQL, core
+- [ ] [NULLs and Three-Valued Logic](../02-SQL/02-NULLs-and-Three-Valued-Logic.md) - SQL, core
+- [ ] [Aggregation and Grouping](../02-SQL/03-Aggregation-and-Grouping.md) - SQL, core
+- [ ] [Joins Deep Dive](../02-SQL/04-Joins-Deep-Dive.md) - SQL, core
+- [ ] [Subqueries and CTEs](../02-SQL/05-Subqueries-and-CTEs.md) - SQL, core
+- [ ] [Set Operations](../02-SQL/06-Set-Operations.md) - SQL, core
+- [ ] [Window Functions](../02-SQL/07-Window-Functions.md) - SQL, core
+- [ ] [Recursive CTEs and Hierarchical Data](../02-SQL/08-Recursive-CTEs-and-Hierarchical-Data.md) - SQL, advanced
+- [ ] [Dates, Times and Time Zones in SQL](../02-SQL/09-Dates-Times-and-Time-Zones-in-SQL.md) - SQL, core
+- [ ] [Strings, JSON and Semi-Structured Data](../02-SQL/10-Strings-JSON-and-Semi-Structured-Data.md) - SQL, core
+- [ ] [DML, MERGE and Upserts](../02-SQL/11-DML-MERGE-and-Upserts.md) - SQL, core
+- [ ] [Query Plans and Optimization](../02-SQL/12-Query-Plans-and-Optimization.md) - SQL, core
+- [ ] [Indexing Strategies](../02-SQL/13-Indexing-Strategies.md) - SQL, core
+- [ ] [Views Stored Procedures and Triggers](../02-SQL/14-Views-Stored-Procedures-and-Triggers.md) - SQL, core
+- [ ] [SQL Patterns for Analytics](../02-SQL/15-SQL-Patterns-for-Analytics.md) - SQL, advanced
+- [ ] [SQL Dialects Compared](../02-SQL/16-SQL-Dialects-Compared.md) - SQL, advanced
+- [ ] [SQL Practice Workbook](../02-SQL/17-SQL-Practice-Workbook.md) - SQL, core
+- [ ] [How a Database Works](../03-Database-Internals/01-How-a-Database-Works.md) - Database Internals, core
+- [ ] [B-Tree Storage Engines](../03-Database-Internals/02-B-Tree-Storage-Engines.md) - Database Internals, core
+- [ ] [LSM-Tree Storage Engines](../03-Database-Internals/03-LSM-Tree-Storage-Engines.md) - Database Internals, core
+- [ ] [Query Processing and Optimizers](../03-Database-Internals/04-Query-Processing-and-Optimizers.md) - Database Internals, advanced
+- [ ] [Row Stores vs Column Stores](../03-Database-Internals/05-Row-Stores-vs-Column-Stores.md) - Database Internals, core
+- [ ] [OLTP vs OLAP and HTAP](../03-Database-Internals/06-OLTP-vs-OLAP-and-HTAP.md) - Database Internals, core
+- [ ] [NoSQL Databases for Data Engineers](../03-Database-Internals/07-NoSQL-Databases-for-Data-Engineers.md) - Database Internals, core
+- [ ] [Graph Databases](../03-Database-Internals/08-Graph-Databases.md) - Database Internals, advanced
+- [ ] [Time Series Databases](../03-Database-Internals/09-Time-Series-Databases.md) - Database Internals, advanced
+- [ ] [Real-Time OLAP Engines](../03-Database-Internals/10-Real-Time-OLAP-Engines.md) - Database Internals, advanced
+- [ ] [Choosing a Database](../03-Database-Internals/11-Choosing-a-Database.md) - Database Internals, core
+- [ ] [Object Storage for Data Lakes](../05-Storage-and-File-Formats/01-Object-Storage-for-Data-Lakes.md) - Storage and File Formats, core
+- [ ] [Row-Oriented Formats: CSV, JSON and Avro](../05-Storage-and-File-Formats/02-Row-Oriented-Formats-CSV-JSON-and-Avro.md) - Storage and File Formats, core
+- [ ] [Parquet Deep Dive](../05-Storage-and-File-Formats/03-Parquet-Deep-Dive.md) - Storage and File Formats, core
+- [ ] [ORC and Format Comparison](../05-Storage-and-File-Formats/04-ORC-and-Format-Comparison.md) - Storage and File Formats, core
+- [ ] [Apache Arrow and In Memory Columnar Data](../05-Storage-and-File-Formats/05-Apache-Arrow-and-In-Memory-Columnar-Data.md) - Storage and File Formats, core
+- [ ] [Compression Codecs](../05-Storage-and-File-Formats/06-Compression-Codecs.md) - Storage and File Formats, core
+- [ ] [Partitioning Bucketing and Clustering](../05-Storage-and-File-Formats/07-Partitioning-Bucketing-and-Clustering.md) - Storage and File Formats, core
+- [ ] [Small Files and Compaction](../05-Storage-and-File-Formats/08-Small-Files-and-Compaction.md) - Storage and File Formats, core
+- [ ] [Open Table Formats](../05-Storage-and-File-Formats/09-Open-Table-Formats.md) - Storage and File Formats, core
+- [ ] [Apache Iceberg Deep Dive](../05-Storage-and-File-Formats/10-Apache-Iceberg-Deep-Dive.md) - Storage and File Formats, advanced
+- [ ] [Delta Lake Deep Dive](../05-Storage-and-File-Formats/11-Delta-Lake-Deep-Dive.md) - Storage and File Formats, advanced
+- [ ] [Apache Hudi Deep Dive](../05-Storage-and-File-Formats/12-Apache-Hudi-Deep-Dive.md) - Storage and File Formats, advanced
+- [ ] [Catalogs and Metastores](../05-Storage-and-File-Formats/13-Catalogs-and-Metastores.md) - Storage and File Formats, advanced
+- [ ] [Schema Evolution and Compatibility](../05-Storage-and-File-Formats/14-Schema-Evolution-and-Compatibility.md) - Storage and File Formats, core
+- [ ] [Data Architecture Principles](../06-Data-Architecture/01-Data-Architecture-Principles.md) - Data Architecture, core
+- [ ] [Data Warehouse Architecture](../06-Data-Architecture/02-Data-Warehouse-Architecture.md) - Data Architecture, core
+- [ ] [Data Lake Architecture](../06-Data-Architecture/03-Data-Lake-Architecture.md) - Data Architecture, core
+- [ ] [Lakehouse Architecture](../06-Data-Architecture/04-Lakehouse-Architecture.md) - Data Architecture, core
+- [ ] [Medallion Architecture](../06-Data-Architecture/05-Medallion-Architecture.md) - Data Architecture, core
+- [ ] [Data Mesh](../06-Data-Architecture/07-Data-Mesh.md) - Data Architecture, advanced
+- [ ] [Data Fabric and Data Virtualization](../06-Data-Architecture/08-Data-Fabric-and-Data-Virtualization.md) - Data Architecture, advanced
+- [ ] [Modern Data Stack Reference Architectures](../06-Data-Architecture/09-Modern-Data-Stack-Reference-Architectures.md) - Data Architecture, core
+- [ ] [Reverse ETL and Operational Analytics](../06-Data-Architecture/10-Reverse-ETL-and-Operational-Analytics.md) - Data Architecture, core
+- [ ] [Data Sharing and Multi Tenancy](../06-Data-Architecture/13-Data-Sharing-and-Multi-Tenancy.md) - Data Architecture, advanced
+- [ ] [Ingestion Patterns](../07-Ingestion-and-Integration/01-Ingestion-Patterns.md) - Ingestion and Integration, core
+- [ ] [Full and Incremental Loads](../07-Ingestion-and-Integration/02-Full-and-Incremental-Loads.md) - Ingestion and Integration, core
+- [ ] [Change Data Capture](../07-Ingestion-and-Integration/03-Change-Data-Capture.md) - Ingestion and Integration, core
+- [ ] [API Extraction Pipelines](../07-Ingestion-and-Integration/05-API-Extraction-Pipelines.md) - Ingestion and Integration, core
+- [ ] [File Based Ingestion](../07-Ingestion-and-Integration/06-File-Based-Ingestion.md) - Ingestion and Integration, core
+- [ ] [Managed ELT and Connector Frameworks](../07-Ingestion-and-Integration/07-Managed-ELT-and-Connector-Frameworks.md) - Ingestion and Integration, core
+- [ ] [Database Replication for Analytics](../07-Ingestion-and-Integration/08-Database-Replication-for-Analytics.md) - Ingestion and Integration, advanced
+- [ ] [Event Collection and Tracking](../07-Ingestion-and-Integration/09-Event-Collection-and-Tracking.md) - Ingestion and Integration, core
+- [ ] [Backfills and Reprocessing](../07-Ingestion-and-Integration/10-Backfills-and-Reprocessing.md) - Ingestion and Integration, core
+- [ ] [Deduplication and Late Arriving Data](../07-Ingestion-and-Integration/11-Deduplication-and-Late-Arriving-Data.md) - Ingestion and Integration, core
+- [ ] [Hadoop Ecosystem](../08-Batch-Processing/01-Hadoop-Ecosystem.md) - Batch Processing, core
+- [ ] [Spark RDDs, DataFrames and Datasets](../08-Batch-Processing/02-Spark-RDDs-DataFrames-and-Datasets.md) - Batch Processing, core
+- [ ] [Spark SQL, Catalyst and Tungsten](../08-Batch-Processing/03-Spark-SQL-Catalyst-and-Tungsten.md) - Batch Processing, advanced
+- [ ] [Spark Shuffles and Partitioning](../08-Batch-Processing/04-Spark-Shuffles-and-Partitioning.md) - Batch Processing, advanced
+- [ ] [Spark Joins and Data Skew](../08-Batch-Processing/05-Spark-Joins-and-Data-Skew.md) - Batch Processing, advanced
+- [ ] [Spark Memory and Performance Tuning](../08-Batch-Processing/06-Spark-Memory-and-Performance-Tuning.md) - Batch Processing, advanced
+- [ ] [PySpark in Practice](../08-Batch-Processing/07-PySpark-in-Practice.md) - Batch Processing, core
+- [ ] [Spark Deployment and Operations](../08-Batch-Processing/08-Spark-Deployment-and-Operations.md) - Batch Processing, advanced
+- [ ] [Distributed Query Engines: Trino and Presto](../08-Batch-Processing/09-Distributed-Query-Engines-Trino-and-Presto.md) - Batch Processing, advanced
+- [ ] [Single-Node Engines: DuckDB and Polars](../08-Batch-Processing/10-Single-Node-Engines-DuckDB-and-Polars.md) - Batch Processing, core
+- [ ] [DataFrame Libraries and Python Parallelism](../08-Batch-Processing/11-DataFrame-Libraries-and-Python-Parallelism.md) - Batch Processing, core
+- [ ] [MPP Warehouse Query Execution](../08-Batch-Processing/12-MPP-Warehouse-Query-Execution.md) - Batch Processing, advanced
+- [ ] [Streaming Fundamentals](../09-Stream-Processing/01-Streaming-Fundamentals.md) - Stream Processing, core
+- [ ] [Lambda and Kappa Architectures](../06-Data-Architecture/06-Lambda-and-Kappa-Architectures.md) - Data Architecture, core
+- [ ] [Batch vs Streaming Decision Framework](../06-Data-Architecture/12-Batch-vs-Streaming-Decision-Framework.md) - Data Architecture, core
+- [ ] [Windows, Watermarks and Late Data](../09-Stream-Processing/02-Windows-Watermarks-and-Late-Data.md) - Stream Processing, core
+- [ ] [Stateful Stream Processing](../09-Stream-Processing/03-Stateful-Stream-Processing.md) - Stream Processing, advanced
+- [ ] [Exactly Once Processing](../09-Stream-Processing/04-Exactly-Once-Processing.md) - Stream Processing, advanced
+- [ ] [Kafka Producers and Consumers](../09-Stream-Processing/05-Kafka-Producers-and-Consumers.md) - Stream Processing, core
+- [ ] [Event Driven Architecture and Event Sourcing](../06-Data-Architecture/11-Event-Driven-Architecture-and-Event-Sourcing.md) - Data Architecture, advanced
+- [ ] [Debezium and Kafka Connect](../07-Ingestion-and-Integration/04-Debezium-and-Kafka-Connect.md) - Ingestion and Integration, advanced
+- [ ] [Kafka Operations and Tuning](../09-Stream-Processing/06-Kafka-Operations-and-Tuning.md) - Stream Processing, advanced
+- [ ] [Schema Registry and Stream Serialization](../09-Stream-Processing/07-Schema-Registry-and-Stream-Serialization.md) - Stream Processing, core
+- [ ] [Apache Flink Deep Dive](../09-Stream-Processing/08-Apache-Flink-Deep-Dive.md) - Stream Processing, advanced
+- [ ] [Spark Structured Streaming](../09-Stream-Processing/09-Spark-Structured-Streaming.md) - Stream Processing, advanced
+- [ ] [Kafka Streams and ksqlDB](../09-Stream-Processing/10-Kafka-Streams-and-ksqlDB.md) - Stream Processing, advanced
+- [ ] [Stream-Table Duality and Streaming Joins](../09-Stream-Processing/11-Stream-Table-Duality-and-Streaming-Joins.md) - Stream Processing, advanced
+- [ ] [Managed Streaming Services](../09-Stream-Processing/12-Managed-Streaming-Services.md) - Stream Processing, core
+- [ ] [Streaming Databases and Incremental Views](../09-Stream-Processing/13-Streaming-Databases-and-Incremental-Views.md) - Stream Processing, senior
+- [ ] [Orchestration Fundamentals](../10-Orchestration/01-Orchestration-Fundamentals.md) - Orchestration, core
+- [ ] [Apache Airflow Architecture](../10-Orchestration/02-Apache-Airflow-Architecture.md) - Orchestration, core
+- [ ] [Airflow DAG Authoring](../10-Orchestration/03-Airflow-DAG-Authoring.md) - Orchestration, core
+- [ ] [Airflow Best Practices and Anti-Patterns](../10-Orchestration/04-Airflow-Best-Practices-and-Anti-Patterns.md) - Orchestration, core
+- [ ] [Dagster and Asset Based Orchestration](../10-Orchestration/05-Dagster-and-Asset-Based-Orchestration.md) - Orchestration, core
+- [ ] [Prefect, Temporal and Other Orchestrators](../10-Orchestration/06-Prefect-Temporal-and-Other-Orchestrators.md) - Orchestration, advanced
+- [ ] [Scheduling, Backfills and Dependencies](../10-Orchestration/07-Scheduling-Backfills-and-Dependencies.md) - Orchestration, core
+- [ ] [Workflow Design Patterns](../10-Orchestration/08-Workflow-Design-Patterns.md) - Orchestration, advanced
+- [ ] [AWS Data Services](../12-Cloud-Data-Platforms/01-AWS-Data-Services.md) - Cloud Data Platforms, core
+- [ ] [Google Cloud Data Services](../12-Cloud-Data-Platforms/02-Google-Cloud-Data-Services.md) - Cloud Data Platforms, core
+- [ ] [Azure Data Services](../12-Cloud-Data-Platforms/03-Azure-Data-Services.md) - Cloud Data Platforms, core
+- [ ] [Snowflake Deep Dive](../12-Cloud-Data-Platforms/04-Snowflake-Deep-Dive.md) - Cloud Data Platforms, advanced
+- [ ] [Databricks Deep Dive](../12-Cloud-Data-Platforms/05-Databricks-Deep-Dive.md) - Cloud Data Platforms, advanced
+- [ ] [Amazon Redshift Deep Dive](../12-Cloud-Data-Platforms/06-Amazon-Redshift-Deep-Dive.md) - Cloud Data Platforms, advanced
+- [ ] [Cloud Cost Optimization](../12-Cloud-Data-Platforms/07-Cloud-Cost-Optimization.md) - Cloud Data Platforms, core
+- [ ] [Data Quality Dimensions](../13-Data-Quality-and-Observability/01-Data-Quality-Dimensions.md) - Data Quality and Observability, core
+- [ ] [Data Testing Strategies](../13-Data-Quality-and-Observability/02-Data-Testing-Strategies.md) - Data Quality and Observability, core
+- [ ] [Validation Frameworks](../13-Data-Quality-and-Observability/03-Validation-Frameworks.md) - Data Quality and Observability, core
+- [ ] [Data Contracts](../13-Data-Quality-and-Observability/04-Data-Contracts.md) - Data Quality and Observability, core
+- [ ] [Data Observability](../13-Data-Quality-and-Observability/05-Data-Observability.md) - Data Quality and Observability, core
+- [ ] [Data Lineage and OpenLineage](../13-Data-Quality-and-Observability/06-Data-Lineage-and-OpenLineage.md) - Data Quality and Observability, advanced
+- [ ] [Anomaly Detection for Data](../13-Data-Quality-and-Observability/07-Anomaly-Detection-for-Data.md) - Data Quality and Observability, advanced
+- [ ] [SLAs, SLOs and Data Incident Management](../13-Data-Quality-and-Observability/08-SLAs-SLOs-and-Data-Incident-Management.md) - Data Quality and Observability, core
+- [ ] [Reconciliation and Write-Audit-Publish](../13-Data-Quality-and-Observability/09-Reconciliation-and-Write-Audit-Publish.md) - Data Quality and Observability, core
+- [ ] [Data Governance Fundamentals](../14-Governance-and-Security/01-Data-Governance-Fundamentals.md) - Governance and Security, core
+- [ ] [Metadata Management and Data Catalogs](../14-Governance-and-Security/02-Metadata-Management-and-Data-Catalogs.md) - Governance and Security, core
+- [ ] [Access Control and Row and Column Security](../14-Governance-and-Security/03-Access-Control-and-Row-and-Column-Security.md) - Governance and Security, core
+- [ ] [PII, Masking and Anonymization](../14-Governance-and-Security/04-PII-Masking-and-Anonymization.md) - Governance and Security, core
+- [ ] [Privacy Regulations for Data Engineers](../14-Governance-and-Security/05-Privacy-Regulations-for-Data-Engineers.md) - Governance and Security, core
+- [ ] [Data Retention and Deletion](../14-Governance-and-Security/06-Data-Retention-and-Deletion.md) - Governance and Security, core
+- [ ] [Master and Reference Data Management](../14-Governance-and-Security/07-Master-and-Reference-Data-Management.md) - Governance and Security, advanced
+- [ ] [DataOps Principles](../15-DataOps-and-Infrastructure/01-DataOps-Principles.md) - DataOps and Infrastructure, core
+- [ ] [CI/CD for Data Pipelines](../15-DataOps-and-Infrastructure/02-CI-CD-for-Data-Pipelines.md) - DataOps and Infrastructure, core
+- [ ] [Kubernetes for Data Engineers](../15-DataOps-and-Infrastructure/03-Kubernetes-for-Data-Engineers.md) - DataOps and Infrastructure, advanced
+- [ ] [Testing Data Pipeline Code](../15-DataOps-and-Infrastructure/04-Testing-Data-Pipeline-Code.md) - DataOps and Infrastructure, core
+- [ ] [Monitoring, Logging and Alerting](../15-DataOps-and-Infrastructure/05-Monitoring-Logging-and-Alerting.md) - DataOps and Infrastructure, core
+- [ ] [Environments and Data Versioning](../15-DataOps-and-Infrastructure/06-Environments-and-Data-Versioning.md) - DataOps and Infrastructure, advanced
+- [ ] [Software Engineering for Data Engineers](../15-DataOps-and-Infrastructure/07-Software-Engineering-for-Data-Engineers.md) - DataOps and Infrastructure, core
+- [ ] [Data System Design Framework](../17-System-Design/01-Data-System-Design-Framework.md) - Data System Design, core
+- [ ] [Back of the Envelope Estimation](../17-System-Design/02-Back-of-the-Envelope-Estimation.md) - Data System Design, core
+- [ ] [Case Study: Clickstream Analytics Platform](../17-System-Design/03-Case-Study-Clickstream-Analytics-Platform.md) - Data System Design, advanced
+- [ ] [Case Study: Real-Time Fraud Detection](../17-System-Design/04-Case-Study-Real-Time-Fraud-Detection.md) - Data System Design, advanced
+- [ ] [Case Study: CDC to Lakehouse](../17-System-Design/05-Case-Study-CDC-to-Lakehouse.md) - Data System Design, advanced
+- [ ] [Case Study: Ride-Sharing Data Platform](../17-System-Design/06-Case-Study-Ride-Sharing-Data-Platform.md) - Data System Design, advanced
+- [ ] [Case Study: Ad Click Aggregation](../17-System-Design/07-Case-Study-Ad-Click-Aggregation.md) - Data System Design, advanced
+- [ ] [Case Study: IoT Telemetry Platform](../17-System-Design/08-Case-Study-IoT-Telemetry-Platform.md) - Data System Design, advanced
+- [ ] [Case Study: Experimentation Platform](../17-System-Design/09-Case-Study-Experimentation-Platform.md) - Data System Design, senior
+- [ ] [Case Study: Warehouse Migration to the Cloud](../17-System-Design/10-Case-Study-Warehouse-Migration-to-the-Cloud.md) - Data System Design, advanced
+- [ ] [Case Study: Recommendation Feature Pipeline](../17-System-Design/11-Case-Study-Recommendation-Feature-Pipeline.md) - Data System Design, senior
+- [ ] [Case Study: Log Analytics Platform](../17-System-Design/12-Case-Study-Log-Analytics-Platform.md) - Data System Design, advanced
+- [ ] [Data Engineering Interview Guide](../18-Interview-Prep/01-Data-Engineering-Interview-Guide.md) - Interview Prep, core
+- [ ] [SQL Interview Problems](../18-Interview-Prep/02-SQL-Interview-Problems.md) - Interview Prep, core
+- [ ] [Python Interview Problems for Data Engineers](../18-Interview-Prep/03-Python-Interview-Problems-for-Data-Engineers.md) - Interview Prep, core
+- [ ] [Data Modeling Interview Problems](../18-Interview-Prep/04-Data-Modeling-Interview-Problems.md) - Interview Prep, core
+- [ ] [Spark and Distributed Processing Interview Questions](../18-Interview-Prep/05-Spark-and-Distributed-Processing-Interview-Questions.md) - Interview Prep, core
+- [ ] [Streaming and Kafka Interview Questions](../18-Interview-Prep/06-Streaming-and-Kafka-Interview-Questions.md) - Interview Prep, core
+- [ ] [System Design Interview Playbook](../18-Interview-Prep/07-System-Design-Interview-Playbook.md) - Interview Prep, core
+- [ ] [Behavioral Interviews for Data Engineers](../18-Interview-Prep/08-Behavioral-Interviews-for-Data-Engineers.md) - Interview Prep, core
+- [ ] [Take Home Assignments and Portfolio Projects](../18-Interview-Prep/09-Take-Home-Assignments-and-Portfolio-Projects.md) - Interview Prep, core
+
+### Streaming engineer
+
+120 topics, about 270 hours.
+
+- [ ] [Data Engineering Lifecycle](../01-Foundations/01-Data-Engineering-Lifecycle.md) - Foundations, core
+- [ ] [Roles, Teams and the Modern Data Stack](../01-Foundations/02-Roles-Teams-and-the-Modern-Data-Stack.md) - Foundations, core
+- [ ] [Computer Systems for Data Engineers](../01-Foundations/03-Computer-Systems-for-Data-Engineers.md) - Foundations, core
+- [ ] [Networking Essentials for Data Engineers](../01-Foundations/04-Networking-Essentials-for-Data-Engineers.md) - Foundations, core
+- [ ] [Git and Collaboration for Data Teams](../01-Foundations/05-Git-and-Collaboration-for-Data-Teams.md) - Foundations, core
+- [ ] [Python for Data Engineering](../01-Foundations/06-Python-for-Data-Engineering.md) - Foundations, core
+- [ ] [Algorithms and Data Structures for Data Engineering](../01-Foundations/07-Algorithms-and-Data-Structures-for-Data-Engineering.md) - Foundations, core
+- [ ] [Data Encoding and Serialization](../01-Foundations/08-Data-Encoding-and-Serialization.md) - Foundations, core
+- [ ] [Distributed Systems Fundamentals](../01-Foundations/09-Distributed-Systems-Fundamentals.md) - Foundations, core
+- [ ] [Time Clocks and Ordering](../01-Foundations/10-Time-Clocks-and-Ordering.md) - Foundations, advanced
+- [ ] [Delivery Semantics and Idempotency](../01-Foundations/11-Delivery-Semantics-and-Idempotency.md) - Foundations, core
+- [ ] [Relational Model and SQL Basics](../02-SQL/01-Relational-Model-and-SQL-Basics.md) - SQL, core
+- [ ] [NULLs and Three-Valued Logic](../02-SQL/02-NULLs-and-Three-Valued-Logic.md) - SQL, core
+- [ ] [Aggregation and Grouping](../02-SQL/03-Aggregation-and-Grouping.md) - SQL, core
+- [ ] [Joins Deep Dive](../02-SQL/04-Joins-Deep-Dive.md) - SQL, core
+- [ ] [Subqueries and CTEs](../02-SQL/05-Subqueries-and-CTEs.md) - SQL, core
+- [ ] [Set Operations](../02-SQL/06-Set-Operations.md) - SQL, core
+- [ ] [Window Functions](../02-SQL/07-Window-Functions.md) - SQL, core
+- [ ] [Recursive CTEs and Hierarchical Data](../02-SQL/08-Recursive-CTEs-and-Hierarchical-Data.md) - SQL, advanced
+- [ ] [Dates, Times and Time Zones in SQL](../02-SQL/09-Dates-Times-and-Time-Zones-in-SQL.md) - SQL, core
+- [ ] [Strings, JSON and Semi-Structured Data](../02-SQL/10-Strings-JSON-and-Semi-Structured-Data.md) - SQL, core
+- [ ] [DML, MERGE and Upserts](../02-SQL/11-DML-MERGE-and-Upserts.md) - SQL, core
+- [ ] [Query Plans and Optimization](../02-SQL/12-Query-Plans-and-Optimization.md) - SQL, core
+- [ ] [Indexing Strategies](../02-SQL/13-Indexing-Strategies.md) - SQL, core
+- [ ] [Views Stored Procedures and Triggers](../02-SQL/14-Views-Stored-Procedures-and-Triggers.md) - SQL, core
+- [ ] [SQL Patterns for Analytics](../02-SQL/15-SQL-Patterns-for-Analytics.md) - SQL, advanced
+- [ ] [SQL Dialects Compared](../02-SQL/16-SQL-Dialects-Compared.md) - SQL, advanced
+- [ ] [SQL Practice Workbook](../02-SQL/17-SQL-Practice-Workbook.md) - SQL, core
+- [ ] [How a Database Works](../03-Database-Internals/01-How-a-Database-Works.md) - Database Internals, core
+- [ ] [B-Tree Storage Engines](../03-Database-Internals/02-B-Tree-Storage-Engines.md) - Database Internals, core
+- [ ] [LSM-Tree Storage Engines](../03-Database-Internals/03-LSM-Tree-Storage-Engines.md) - Database Internals, core
+- [ ] [Query Processing and Optimizers](../03-Database-Internals/04-Query-Processing-and-Optimizers.md) - Database Internals, advanced
+- [ ] [Row Stores vs Column Stores](../03-Database-Internals/05-Row-Stores-vs-Column-Stores.md) - Database Internals, core
+- [ ] [OLTP vs OLAP and HTAP](../03-Database-Internals/06-OLTP-vs-OLAP-and-HTAP.md) - Database Internals, core
+- [ ] [NoSQL Databases for Data Engineers](../03-Database-Internals/07-NoSQL-Databases-for-Data-Engineers.md) - Database Internals, core
+- [ ] [Graph Databases](../03-Database-Internals/08-Graph-Databases.md) - Database Internals, advanced
+- [ ] [Time Series Databases](../03-Database-Internals/09-Time-Series-Databases.md) - Database Internals, advanced
+- [ ] [Real-Time OLAP Engines](../03-Database-Internals/10-Real-Time-OLAP-Engines.md) - Database Internals, advanced
+- [ ] [Choosing a Database](../03-Database-Internals/11-Choosing-a-Database.md) - Database Internals, core
+- [ ] [Object Storage for Data Lakes](../05-Storage-and-File-Formats/01-Object-Storage-for-Data-Lakes.md) - Storage and File Formats, core
+- [ ] [Row-Oriented Formats: CSV, JSON and Avro](../05-Storage-and-File-Formats/02-Row-Oriented-Formats-CSV-JSON-and-Avro.md) - Storage and File Formats, core
+- [ ] [Parquet Deep Dive](../05-Storage-and-File-Formats/03-Parquet-Deep-Dive.md) - Storage and File Formats, core
+- [ ] [ORC and Format Comparison](../05-Storage-and-File-Formats/04-ORC-and-Format-Comparison.md) - Storage and File Formats, core
+- [ ] [Apache Arrow and In Memory Columnar Data](../05-Storage-and-File-Formats/05-Apache-Arrow-and-In-Memory-Columnar-Data.md) - Storage and File Formats, core
+- [ ] [Compression Codecs](../05-Storage-and-File-Formats/06-Compression-Codecs.md) - Storage and File Formats, core
+- [ ] [Partitioning Bucketing and Clustering](../05-Storage-and-File-Formats/07-Partitioning-Bucketing-and-Clustering.md) - Storage and File Formats, core
+- [ ] [Small Files and Compaction](../05-Storage-and-File-Formats/08-Small-Files-and-Compaction.md) - Storage and File Formats, core
+- [ ] [Open Table Formats](../05-Storage-and-File-Formats/09-Open-Table-Formats.md) - Storage and File Formats, core
+- [ ] [Apache Iceberg Deep Dive](../05-Storage-and-File-Formats/10-Apache-Iceberg-Deep-Dive.md) - Storage and File Formats, advanced
+- [ ] [Delta Lake Deep Dive](../05-Storage-and-File-Formats/11-Delta-Lake-Deep-Dive.md) - Storage and File Formats, advanced
+- [ ] [Apache Hudi Deep Dive](../05-Storage-and-File-Formats/12-Apache-Hudi-Deep-Dive.md) - Storage and File Formats, advanced
+- [ ] [Catalogs and Metastores](../05-Storage-and-File-Formats/13-Catalogs-and-Metastores.md) - Storage and File Formats, advanced
+- [ ] [Schema Evolution and Compatibility](../05-Storage-and-File-Formats/14-Schema-Evolution-and-Compatibility.md) - Storage and File Formats, core
+- [ ] [Data Architecture Principles](../06-Data-Architecture/01-Data-Architecture-Principles.md) - Data Architecture, core
+- [ ] [Data Warehouse Architecture](../06-Data-Architecture/02-Data-Warehouse-Architecture.md) - Data Architecture, core
+- [ ] [Data Lake Architecture](../06-Data-Architecture/03-Data-Lake-Architecture.md) - Data Architecture, core
+- [ ] [Lakehouse Architecture](../06-Data-Architecture/04-Lakehouse-Architecture.md) - Data Architecture, core
+- [ ] [Medallion Architecture](../06-Data-Architecture/05-Medallion-Architecture.md) - Data Architecture, core
+- [ ] [Data Mesh](../06-Data-Architecture/07-Data-Mesh.md) - Data Architecture, advanced
+- [ ] [Data Fabric and Data Virtualization](../06-Data-Architecture/08-Data-Fabric-and-Data-Virtualization.md) - Data Architecture, advanced
+- [ ] [Modern Data Stack Reference Architectures](../06-Data-Architecture/09-Modern-Data-Stack-Reference-Architectures.md) - Data Architecture, core
+- [ ] [Reverse ETL and Operational Analytics](../06-Data-Architecture/10-Reverse-ETL-and-Operational-Analytics.md) - Data Architecture, core
+- [ ] [Data Sharing and Multi Tenancy](../06-Data-Architecture/13-Data-Sharing-and-Multi-Tenancy.md) - Data Architecture, advanced
+- [ ] [Ingestion Patterns](../07-Ingestion-and-Integration/01-Ingestion-Patterns.md) - Ingestion and Integration, core
+- [ ] [Full and Incremental Loads](../07-Ingestion-and-Integration/02-Full-and-Incremental-Loads.md) - Ingestion and Integration, core
+- [ ] [Change Data Capture](../07-Ingestion-and-Integration/03-Change-Data-Capture.md) - Ingestion and Integration, core
+- [ ] [API Extraction Pipelines](../07-Ingestion-and-Integration/05-API-Extraction-Pipelines.md) - Ingestion and Integration, core
+- [ ] [File Based Ingestion](../07-Ingestion-and-Integration/06-File-Based-Ingestion.md) - Ingestion and Integration, core
+- [ ] [Managed ELT and Connector Frameworks](../07-Ingestion-and-Integration/07-Managed-ELT-and-Connector-Frameworks.md) - Ingestion and Integration, core
+- [ ] [Database Replication for Analytics](../07-Ingestion-and-Integration/08-Database-Replication-for-Analytics.md) - Ingestion and Integration, advanced
+- [ ] [Event Collection and Tracking](../07-Ingestion-and-Integration/09-Event-Collection-and-Tracking.md) - Ingestion and Integration, core
+- [ ] [Backfills and Reprocessing](../07-Ingestion-and-Integration/10-Backfills-and-Reprocessing.md) - Ingestion and Integration, core
+- [ ] [Deduplication and Late Arriving Data](../07-Ingestion-and-Integration/11-Deduplication-and-Late-Arriving-Data.md) - Ingestion and Integration, core
+- [ ] [Streaming Fundamentals](../09-Stream-Processing/01-Streaming-Fundamentals.md) - Stream Processing, core
+- [ ] [Lambda and Kappa Architectures](../06-Data-Architecture/06-Lambda-and-Kappa-Architectures.md) - Data Architecture, core
+- [ ] [Batch vs Streaming Decision Framework](../06-Data-Architecture/12-Batch-vs-Streaming-Decision-Framework.md) - Data Architecture, core
+- [ ] [Windows, Watermarks and Late Data](../09-Stream-Processing/02-Windows-Watermarks-and-Late-Data.md) - Stream Processing, core
+- [ ] [Stateful Stream Processing](../09-Stream-Processing/03-Stateful-Stream-Processing.md) - Stream Processing, advanced
+- [ ] [Exactly Once Processing](../09-Stream-Processing/04-Exactly-Once-Processing.md) - Stream Processing, advanced
+- [ ] [Kafka Producers and Consumers](../09-Stream-Processing/05-Kafka-Producers-and-Consumers.md) - Stream Processing, core
+- [ ] [Event Driven Architecture and Event Sourcing](../06-Data-Architecture/11-Event-Driven-Architecture-and-Event-Sourcing.md) - Data Architecture, advanced
+- [ ] [Debezium and Kafka Connect](../07-Ingestion-and-Integration/04-Debezium-and-Kafka-Connect.md) - Ingestion and Integration, advanced
+- [ ] [Kafka Operations and Tuning](../09-Stream-Processing/06-Kafka-Operations-and-Tuning.md) - Stream Processing, advanced
+- [ ] [Schema Registry and Stream Serialization](../09-Stream-Processing/07-Schema-Registry-and-Stream-Serialization.md) - Stream Processing, core
+- [ ] [Apache Flink Deep Dive](../09-Stream-Processing/08-Apache-Flink-Deep-Dive.md) - Stream Processing, advanced
+- [ ] [Spark Structured Streaming](../09-Stream-Processing/09-Spark-Structured-Streaming.md) - Stream Processing, advanced
+- [ ] [Kafka Streams and ksqlDB](../09-Stream-Processing/10-Kafka-Streams-and-ksqlDB.md) - Stream Processing, advanced
+- [ ] [Stream-Table Duality and Streaming Joins](../09-Stream-Processing/11-Stream-Table-Duality-and-Streaming-Joins.md) - Stream Processing, advanced
+- [ ] [Managed Streaming Services](../09-Stream-Processing/12-Managed-Streaming-Services.md) - Stream Processing, core
+- [ ] [Streaming Databases and Incremental Views](../09-Stream-Processing/13-Streaming-Databases-and-Incremental-Views.md) - Stream Processing, senior
+- [ ] [Data Quality Dimensions](../13-Data-Quality-and-Observability/01-Data-Quality-Dimensions.md) - Data Quality and Observability, core
+- [ ] [Data Testing Strategies](../13-Data-Quality-and-Observability/02-Data-Testing-Strategies.md) - Data Quality and Observability, core
+- [ ] [Validation Frameworks](../13-Data-Quality-and-Observability/03-Validation-Frameworks.md) - Data Quality and Observability, core
+- [ ] [Data Contracts](../13-Data-Quality-and-Observability/04-Data-Contracts.md) - Data Quality and Observability, core
+- [ ] [Data Observability](../13-Data-Quality-and-Observability/05-Data-Observability.md) - Data Quality and Observability, core
+- [ ] [Data Lineage and OpenLineage](../13-Data-Quality-and-Observability/06-Data-Lineage-and-OpenLineage.md) - Data Quality and Observability, advanced
+- [ ] [Anomaly Detection for Data](../13-Data-Quality-and-Observability/07-Anomaly-Detection-for-Data.md) - Data Quality and Observability, advanced
+- [ ] [SLAs, SLOs and Data Incident Management](../13-Data-Quality-and-Observability/08-SLAs-SLOs-and-Data-Incident-Management.md) - Data Quality and Observability, core
+- [ ] [Reconciliation and Write-Audit-Publish](../13-Data-Quality-and-Observability/09-Reconciliation-and-Write-Audit-Publish.md) - Data Quality and Observability, core
+- [ ] [Data System Design Framework](../17-System-Design/01-Data-System-Design-Framework.md) - Data System Design, core
+- [ ] [Back of the Envelope Estimation](../17-System-Design/02-Back-of-the-Envelope-Estimation.md) - Data System Design, core
+- [ ] [Case Study: Clickstream Analytics Platform](../17-System-Design/03-Case-Study-Clickstream-Analytics-Platform.md) - Data System Design, advanced
+- [ ] [Case Study: Real-Time Fraud Detection](../17-System-Design/04-Case-Study-Real-Time-Fraud-Detection.md) - Data System Design, advanced
+- [ ] [Case Study: CDC to Lakehouse](../17-System-Design/05-Case-Study-CDC-to-Lakehouse.md) - Data System Design, advanced
+- [ ] [Case Study: Ride-Sharing Data Platform](../17-System-Design/06-Case-Study-Ride-Sharing-Data-Platform.md) - Data System Design, advanced
+- [ ] [Case Study: Ad Click Aggregation](../17-System-Design/07-Case-Study-Ad-Click-Aggregation.md) - Data System Design, advanced
+- [ ] [Case Study: IoT Telemetry Platform](../17-System-Design/08-Case-Study-IoT-Telemetry-Platform.md) - Data System Design, advanced
+- [ ] [Case Study: Experimentation Platform](../17-System-Design/09-Case-Study-Experimentation-Platform.md) - Data System Design, senior
+- [ ] [Case Study: Warehouse Migration to the Cloud](../17-System-Design/10-Case-Study-Warehouse-Migration-to-the-Cloud.md) - Data System Design, advanced
+- [ ] [Case Study: Recommendation Feature Pipeline](../17-System-Design/11-Case-Study-Recommendation-Feature-Pipeline.md) - Data System Design, senior
+- [ ] [Case Study: Log Analytics Platform](../17-System-Design/12-Case-Study-Log-Analytics-Platform.md) - Data System Design, advanced
+- [ ] [Data Engineering Interview Guide](../18-Interview-Prep/01-Data-Engineering-Interview-Guide.md) - Interview Prep, core
+- [ ] [SQL Interview Problems](../18-Interview-Prep/02-SQL-Interview-Problems.md) - Interview Prep, core
+- [ ] [Python Interview Problems for Data Engineers](../18-Interview-Prep/03-Python-Interview-Problems-for-Data-Engineers.md) - Interview Prep, core
+- [ ] [Data Modeling Interview Problems](../18-Interview-Prep/04-Data-Modeling-Interview-Problems.md) - Interview Prep, core
+- [ ] [Spark and Distributed Processing Interview Questions](../18-Interview-Prep/05-Spark-and-Distributed-Processing-Interview-Questions.md) - Interview Prep, core
+- [ ] [Streaming and Kafka Interview Questions](../18-Interview-Prep/06-Streaming-and-Kafka-Interview-Questions.md) - Interview Prep, core
+- [ ] [System Design Interview Playbook](../18-Interview-Prep/07-System-Design-Interview-Playbook.md) - Interview Prep, core
+- [ ] [Behavioral Interviews for Data Engineers](../18-Interview-Prep/08-Behavioral-Interviews-for-Data-Engineers.md) - Interview Prep, core
+- [ ] [Take Home Assignments and Portfolio Projects](../18-Interview-Prep/09-Take-Home-Assignments-and-Portfolio-Projects.md) - Interview Prep, core
+
+### ML and AI data engineer
+
+103 topics, about 234.5 hours.
+
+- [ ] [Data Engineering Lifecycle](../01-Foundations/01-Data-Engineering-Lifecycle.md) - Foundations, core
+- [ ] [Roles, Teams and the Modern Data Stack](../01-Foundations/02-Roles-Teams-and-the-Modern-Data-Stack.md) - Foundations, core
+- [ ] [Computer Systems for Data Engineers](../01-Foundations/03-Computer-Systems-for-Data-Engineers.md) - Foundations, core
+- [ ] [Networking Essentials for Data Engineers](../01-Foundations/04-Networking-Essentials-for-Data-Engineers.md) - Foundations, core
+- [ ] [Git and Collaboration for Data Teams](../01-Foundations/05-Git-and-Collaboration-for-Data-Teams.md) - Foundations, core
+- [ ] [Python for Data Engineering](../01-Foundations/06-Python-for-Data-Engineering.md) - Foundations, core
+- [ ] [Algorithms and Data Structures for Data Engineering](../01-Foundations/07-Algorithms-and-Data-Structures-for-Data-Engineering.md) - Foundations, core
+- [ ] [Data Encoding and Serialization](../01-Foundations/08-Data-Encoding-and-Serialization.md) - Foundations, core
+- [ ] [Distributed Systems Fundamentals](../01-Foundations/09-Distributed-Systems-Fundamentals.md) - Foundations, core
+- [ ] [Time Clocks and Ordering](../01-Foundations/10-Time-Clocks-and-Ordering.md) - Foundations, advanced
+- [ ] [Delivery Semantics and Idempotency](../01-Foundations/11-Delivery-Semantics-and-Idempotency.md) - Foundations, core
+- [ ] [Relational Model and SQL Basics](../02-SQL/01-Relational-Model-and-SQL-Basics.md) - SQL, core
+- [ ] [NULLs and Three-Valued Logic](../02-SQL/02-NULLs-and-Three-Valued-Logic.md) - SQL, core
+- [ ] [Aggregation and Grouping](../02-SQL/03-Aggregation-and-Grouping.md) - SQL, core
+- [ ] [Joins Deep Dive](../02-SQL/04-Joins-Deep-Dive.md) - SQL, core
+- [ ] [Subqueries and CTEs](../02-SQL/05-Subqueries-and-CTEs.md) - SQL, core
+- [ ] [Set Operations](../02-SQL/06-Set-Operations.md) - SQL, core
+- [ ] [Window Functions](../02-SQL/07-Window-Functions.md) - SQL, core
+- [ ] [Recursive CTEs and Hierarchical Data](../02-SQL/08-Recursive-CTEs-and-Hierarchical-Data.md) - SQL, advanced
+- [ ] [Dates, Times and Time Zones in SQL](../02-SQL/09-Dates-Times-and-Time-Zones-in-SQL.md) - SQL, core
+- [ ] [Strings, JSON and Semi-Structured Data](../02-SQL/10-Strings-JSON-and-Semi-Structured-Data.md) - SQL, core
+- [ ] [DML, MERGE and Upserts](../02-SQL/11-DML-MERGE-and-Upserts.md) - SQL, core
+- [ ] [Query Plans and Optimization](../02-SQL/12-Query-Plans-and-Optimization.md) - SQL, core
+- [ ] [Indexing Strategies](../02-SQL/13-Indexing-Strategies.md) - SQL, core
+- [ ] [Views Stored Procedures and Triggers](../02-SQL/14-Views-Stored-Procedures-and-Triggers.md) - SQL, core
+- [ ] [SQL Patterns for Analytics](../02-SQL/15-SQL-Patterns-for-Analytics.md) - SQL, advanced
+- [ ] [SQL Dialects Compared](../02-SQL/16-SQL-Dialects-Compared.md) - SQL, advanced
+- [ ] [SQL Practice Workbook](../02-SQL/17-SQL-Practice-Workbook.md) - SQL, core
+- [ ] [Data Modeling Fundamentals](../04-Data-Modeling/01-Data-Modeling-Fundamentals.md) - Data Modeling, core
+- [ ] [Normalization and Denormalization](../04-Data-Modeling/02-Normalization-and-Denormalization.md) - Data Modeling, core
+- [ ] [Dimensional Modeling](../04-Data-Modeling/03-Dimensional-Modeling.md) - Data Modeling, core
+- [ ] [Fact Table Types](../04-Data-Modeling/04-Fact-Table-Types.md) - Data Modeling, core
+- [ ] [Dimension Design Patterns](../04-Data-Modeling/05-Dimension-Design-Patterns.md) - Data Modeling, core
+- [ ] [Slowly Changing Dimensions](../04-Data-Modeling/06-Slowly-Changing-Dimensions.md) - Data Modeling, core
+- [ ] [Enterprise Data Warehouse Design](../04-Data-Modeling/07-Enterprise-Data-Warehouse-Design.md) - Data Modeling, advanced
+- [ ] [Data Vault](../04-Data-Modeling/08-Data-Vault.md) - Data Modeling, advanced
+- [ ] [Wide Tables and One Big Table](../04-Data-Modeling/09-Wide-Tables-and-One-Big-Table.md) - Data Modeling, core
+- [ ] [Event and Activity Modeling](../04-Data-Modeling/11-Event-and-Activity-Modeling.md) - Data Modeling, advanced
+- [ ] [Access-Pattern-Driven NoSQL Modeling](../04-Data-Modeling/12-Access-Pattern-Driven-NoSQL-Modeling.md) - Data Modeling, advanced
+- [ ] [Temporal and Bitemporal Modeling](../04-Data-Modeling/13-Temporal-and-Bitemporal-Modeling.md) - Data Modeling, senior
+- [ ] [Keys: Surrogate, Natural and Hash](../04-Data-Modeling/14-Keys-Surrogate-Natural-and-Hash.md) - Data Modeling, core
+- [ ] [Object Storage for Data Lakes](../05-Storage-and-File-Formats/01-Object-Storage-for-Data-Lakes.md) - Storage and File Formats, core
+- [ ] [Row-Oriented Formats: CSV, JSON and Avro](../05-Storage-and-File-Formats/02-Row-Oriented-Formats-CSV-JSON-and-Avro.md) - Storage and File Formats, core
+- [ ] [Parquet Deep Dive](../05-Storage-and-File-Formats/03-Parquet-Deep-Dive.md) - Storage and File Formats, core
+- [ ] [ORC and Format Comparison](../05-Storage-and-File-Formats/04-ORC-and-Format-Comparison.md) - Storage and File Formats, core
+- [ ] [Apache Arrow and In Memory Columnar Data](../05-Storage-and-File-Formats/05-Apache-Arrow-and-In-Memory-Columnar-Data.md) - Storage and File Formats, core
+- [ ] [Compression Codecs](../05-Storage-and-File-Formats/06-Compression-Codecs.md) - Storage and File Formats, core
+- [ ] [Partitioning Bucketing and Clustering](../05-Storage-and-File-Formats/07-Partitioning-Bucketing-and-Clustering.md) - Storage and File Formats, core
+- [ ] [Small Files and Compaction](../05-Storage-and-File-Formats/08-Small-Files-and-Compaction.md) - Storage and File Formats, core
+- [ ] [Open Table Formats](../05-Storage-and-File-Formats/09-Open-Table-Formats.md) - Storage and File Formats, core
+- [ ] [Modeling in the Lakehouse](../04-Data-Modeling/10-Modeling-in-the-Lakehouse.md) - Data Modeling, advanced
+- [ ] [Apache Iceberg Deep Dive](../05-Storage-and-File-Formats/10-Apache-Iceberg-Deep-Dive.md) - Storage and File Formats, advanced
+- [ ] [Delta Lake Deep Dive](../05-Storage-and-File-Formats/11-Delta-Lake-Deep-Dive.md) - Storage and File Formats, advanced
+- [ ] [Apache Hudi Deep Dive](../05-Storage-and-File-Formats/12-Apache-Hudi-Deep-Dive.md) - Storage and File Formats, advanced
+- [ ] [Catalogs and Metastores](../05-Storage-and-File-Formats/13-Catalogs-and-Metastores.md) - Storage and File Formats, advanced
+- [ ] [Schema Evolution and Compatibility](../05-Storage-and-File-Formats/14-Schema-Evolution-and-Compatibility.md) - Storage and File Formats, core
+- [ ] [Data Architecture Principles](../06-Data-Architecture/01-Data-Architecture-Principles.md) - Data Architecture, core
+- [ ] [Data Warehouse Architecture](../06-Data-Architecture/02-Data-Warehouse-Architecture.md) - Data Architecture, core
+- [ ] [Data Lake Architecture](../06-Data-Architecture/03-Data-Lake-Architecture.md) - Data Architecture, core
+- [ ] [Lakehouse Architecture](../06-Data-Architecture/04-Lakehouse-Architecture.md) - Data Architecture, core
+- [ ] [Medallion Architecture](../06-Data-Architecture/05-Medallion-Architecture.md) - Data Architecture, core
+- [ ] [Lambda and Kappa Architectures](../06-Data-Architecture/06-Lambda-and-Kappa-Architectures.md) - Data Architecture, core
+- [ ] [Data Mesh](../06-Data-Architecture/07-Data-Mesh.md) - Data Architecture, advanced
+- [ ] [Data Fabric and Data Virtualization](../06-Data-Architecture/08-Data-Fabric-and-Data-Virtualization.md) - Data Architecture, advanced
+- [ ] [Modern Data Stack Reference Architectures](../06-Data-Architecture/09-Modern-Data-Stack-Reference-Architectures.md) - Data Architecture, core
+- [ ] [Reverse ETL and Operational Analytics](../06-Data-Architecture/10-Reverse-ETL-and-Operational-Analytics.md) - Data Architecture, core
+- [ ] [Event Driven Architecture and Event Sourcing](../06-Data-Architecture/11-Event-Driven-Architecture-and-Event-Sourcing.md) - Data Architecture, advanced
+- [ ] [Data Sharing and Multi Tenancy](../06-Data-Architecture/13-Data-Sharing-and-Multi-Tenancy.md) - Data Architecture, advanced
+- [ ] [Hadoop Ecosystem](../08-Batch-Processing/01-Hadoop-Ecosystem.md) - Batch Processing, core
+- [ ] [Spark RDDs, DataFrames and Datasets](../08-Batch-Processing/02-Spark-RDDs-DataFrames-and-Datasets.md) - Batch Processing, core
+- [ ] [Batch vs Streaming Decision Framework](../06-Data-Architecture/12-Batch-vs-Streaming-Decision-Framework.md) - Data Architecture, core
+- [ ] [Spark SQL, Catalyst and Tungsten](../08-Batch-Processing/03-Spark-SQL-Catalyst-and-Tungsten.md) - Batch Processing, advanced
+- [ ] [Spark Shuffles and Partitioning](../08-Batch-Processing/04-Spark-Shuffles-and-Partitioning.md) - Batch Processing, advanced
+- [ ] [Spark Joins and Data Skew](../08-Batch-Processing/05-Spark-Joins-and-Data-Skew.md) - Batch Processing, advanced
+- [ ] [Spark Memory and Performance Tuning](../08-Batch-Processing/06-Spark-Memory-and-Performance-Tuning.md) - Batch Processing, advanced
+- [ ] [PySpark in Practice](../08-Batch-Processing/07-PySpark-in-Practice.md) - Batch Processing, core
+- [ ] [Spark Deployment and Operations](../08-Batch-Processing/08-Spark-Deployment-and-Operations.md) - Batch Processing, advanced
+- [ ] [Distributed Query Engines: Trino and Presto](../08-Batch-Processing/09-Distributed-Query-Engines-Trino-and-Presto.md) - Batch Processing, advanced
+- [ ] [Single-Node Engines: DuckDB and Polars](../08-Batch-Processing/10-Single-Node-Engines-DuckDB-and-Polars.md) - Batch Processing, core
+- [ ] [DataFrame Libraries and Python Parallelism](../08-Batch-Processing/11-DataFrame-Libraries-and-Python-Parallelism.md) - Batch Processing, core
+- [ ] [MPP Warehouse Query Execution](../08-Batch-Processing/12-MPP-Warehouse-Query-Execution.md) - Batch Processing, advanced
+- [ ] [Data Quality Dimensions](../13-Data-Quality-and-Observability/01-Data-Quality-Dimensions.md) - Data Quality and Observability, core
+- [ ] [Data Testing Strategies](../13-Data-Quality-and-Observability/02-Data-Testing-Strategies.md) - Data Quality and Observability, core
+- [ ] [Validation Frameworks](../13-Data-Quality-and-Observability/03-Validation-Frameworks.md) - Data Quality and Observability, core
+- [ ] [Data Contracts](../13-Data-Quality-and-Observability/04-Data-Contracts.md) - Data Quality and Observability, core
+- [ ] [Data Observability](../13-Data-Quality-and-Observability/05-Data-Observability.md) - Data Quality and Observability, core
+- [ ] [Data Lineage and OpenLineage](../13-Data-Quality-and-Observability/06-Data-Lineage-and-OpenLineage.md) - Data Quality and Observability, advanced
+- [ ] [Anomaly Detection for Data](../13-Data-Quality-and-Observability/07-Anomaly-Detection-for-Data.md) - Data Quality and Observability, advanced
+- [ ] [SLAs, SLOs and Data Incident Management](../13-Data-Quality-and-Observability/08-SLAs-SLOs-and-Data-Incident-Management.md) - Data Quality and Observability, core
+- [ ] [Reconciliation and Write-Audit-Publish](../13-Data-Quality-and-Observability/09-Reconciliation-and-Write-Audit-Publish.md) - Data Quality and Observability, core
+- [ ] [Data Engineering for Machine Learning](../16-ML-and-AI-Data-Engineering/01-Data-Engineering-for-Machine-Learning.md) - ML and AI Data Engineering, core
+- [ ] [LLM Training Data Pipelines](../16-ML-and-AI-Data-Engineering/02-LLM-Training-Data-Pipelines.md) - ML and AI Data Engineering, senior
+- [ ] [Unstructured Data Processing](../16-ML-and-AI-Data-Engineering/03-Unstructured-Data-Processing.md) - ML and AI Data Engineering, advanced
+- [ ] [AI-Assisted Data Engineering](../16-ML-and-AI-Data-Engineering/04-AI-Assisted-Data-Engineering.md) - ML and AI Data Engineering, core
+- [ ] [Data Engineering Interview Guide](../18-Interview-Prep/01-Data-Engineering-Interview-Guide.md) - Interview Prep, core
+- [ ] [SQL Interview Problems](../18-Interview-Prep/02-SQL-Interview-Problems.md) - Interview Prep, core
+- [ ] [Python Interview Problems for Data Engineers](../18-Interview-Prep/03-Python-Interview-Problems-for-Data-Engineers.md) - Interview Prep, core
+- [ ] [Data Modeling Interview Problems](../18-Interview-Prep/04-Data-Modeling-Interview-Problems.md) - Interview Prep, core
+- [ ] [Spark and Distributed Processing Interview Questions](../18-Interview-Prep/05-Spark-and-Distributed-Processing-Interview-Questions.md) - Interview Prep, core
+- [ ] [Streaming and Kafka Interview Questions](../18-Interview-Prep/06-Streaming-and-Kafka-Interview-Questions.md) - Interview Prep, core
+- [ ] [System Design Interview Playbook](../18-Interview-Prep/07-System-Design-Interview-Playbook.md) - Interview Prep, core
+- [ ] [Behavioral Interviews for Data Engineers](../18-Interview-Prep/08-Behavioral-Interviews-for-Data-Engineers.md) - Interview Prep, core
+- [ ] [Take Home Assignments and Portfolio Projects](../18-Interview-Prep/09-Take-Home-Assignments-and-Portfolio-Projects.md) - Interview Prep, core
+<!-- de:paths:end -->

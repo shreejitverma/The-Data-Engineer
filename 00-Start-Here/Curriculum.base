@@ -1,0 +1,45 @@
+filters:
+  and:
+    - '!file.inFolder("_templates")'
+    - or:
+        - type == "concept"
+        - type == "problem-set"
+        - type == "playbook"
+        - type == "case-study"
+views:
+  - type: table
+    name: All topics
+    groupBy:
+      property: file.folder
+      direction: ASC
+    order:
+      - file.name
+      - tier
+      - status
+      - est_hours
+      - track
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Core tier
+    filters:
+      and:
+        - tier == "core"
+    groupBy:
+      property: file.folder
+      direction: ASC
+    order:
+      - file.name
+      - est_hours
+      - status
+  - type: table
+    name: Not yet solid
+    filters:
+      and:
+        - status != "solid"
+        - status != "canonical"
+    order:
+      - file.name
+      - file.folder
+      - status
