@@ -130,7 +130,7 @@ flowchart TB
     end
     subgraph Consensus and coordination
       C1[Kafka KRaft controller quorum]
-      C2[ZooKeeper in older Hadoop and Kafka]
+      C2[ZooKeeper in Hadoop HA and older Kafka]
       C3[etcd under Kubernetes]
       C4[Catalog compare-and-swap for table commits]
     end
@@ -142,7 +142,7 @@ flowchart TB
 - **Partitioning** buys parallelism and scale, and costs cross-partition coordination.
   Kafka orders messages only within a partition, Spark shuffles data so rows with the same key meet in one task, and a skewed key sends most of the work to one partition; see [Spark Shuffles and Partitioning](../08-Batch-Processing/04-Spark-Shuffles-and-Partitioning.md) and [Time Clocks and Ordering](10-Time-Clocks-and-Ordering.md).
 - **Consensus** lets a group of nodes agree on one value, such as who is the leader or which table version is current, despite failures.
-  Kafka 4.0 (March 2025) removed ZooKeeper and runs metadata entirely on its Raft-based KRaft controller quorum, older Hadoop and Kafka deployments depend on ZooKeeper, and Kubernetes stores cluster state in etcd.
+  Kafka 4.0 (March 2025) removed ZooKeeper and runs metadata entirely on its Raft-based KRaft controller quorum, older Kafka deployments and current Hadoop 3.x clusters (HDFS NameNode and YARN ResourceManager high availability) depend on ZooKeeper, and Kubernetes stores cluster state in etcd.
   Open table formats such as Iceberg rely on an atomic compare-and-swap in the catalog to commit a new table version, so two writers racing to commit cannot both succeed; see [Catalogs and Metastores](../05-Storage-and-File-Formats/13-Catalogs-and-Metastores.md).
   Consensus systems choose consistency: a minority partition stops accepting writes, which is why losing a quorum of controllers or of etcd members stalls the whole platform.
 
@@ -321,7 +321,7 @@ Walking it against this note's ideas finds four problems.
 > Then all attempts fail together, so retries need a budget or circuit breaker and the job needs alerting rather than more attempts.
 
 > [!question]- found-distsys-consensus-tools | Where does consensus appear in a typical data platform?
-> Kafka 4 runs its metadata on the Raft-based KRaft controller quorum, older Hadoop and Kafka use ZooKeeper, and Kubernetes stores state in etcd.
+> Kafka 4 runs its metadata on the Raft-based KRaft controller quorum, older Kafka and Hadoop 3.x HDFS and YARN high availability use ZooKeeper, and Kubernetes stores state in etcd.
 > Table formats such as Iceberg need an atomic compare-and-swap in the catalog so only one concurrent commit wins.
 
 > [!question]- found-distsys-min-isr | Why is acks=all not enough on its own for durability in Kafka?

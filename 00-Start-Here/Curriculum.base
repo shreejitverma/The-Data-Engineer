@@ -1,9 +1,11 @@
 filters:
-  or:
-    - type == "concept"
-    - type == "problem-set"
-    - type == "playbook"
-    - type == "case-study"
+  and:
+    - '!file.inFolder("_templates")'
+    - or:
+        - type == "concept"
+        - type == "problem-set"
+        - type == "playbook"
+        - type == "case-study"
 views:
   - type: table
     name: All topics

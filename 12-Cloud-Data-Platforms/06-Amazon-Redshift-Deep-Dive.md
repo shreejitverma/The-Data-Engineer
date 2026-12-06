@@ -82,7 +82,7 @@ The Redshift-specific operating rules (AWS documentation, checked 2026-12-06):
 | Query monitoring rules | Log, abort, change priority or hop queries matching predicates | Up to 25 rules, evaluated every 10 seconds |
 | Short query acceleration | Runs predicted-short queries in a dedicated space | On by default |
 | Concurrency scaling | Adds transient clusters when queues build | One free hour per cluster per day, accruing to 30; RG or RA3 only |
-| Manual WLM | You set slots and memory per queue | At most 50 slots per queue, 15 or fewer in total recommended |
+| Manual WLM | You set slots and memory per queue | At most 50 slots in total across all user-defined queues, 15 or fewer recommended |
 
 Design WLM around workload classes: ELT in a lower-priority queue, BI dashboards at higher priority with short query acceleration, and query monitoring rules aborting runaway ad hoc queries.
 On Serverless, the levers are base capacity, maximum capacity and usage limits rather than queues.

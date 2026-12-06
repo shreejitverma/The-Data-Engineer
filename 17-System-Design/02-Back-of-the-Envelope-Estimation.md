@@ -79,7 +79,7 @@ Scaling from one to twelve threads kept the per-thread rate within about 10 perc
 - Write every assumption as a named number with a unit, so a reviewer can change one and recompute.
 - Use averages for storage and cost, peaks for throughput and partition counts, and say which peak factor you used.
 - Round at the end, not at each step, and keep units through the arithmetic (events/s times bytes/event is bytes/s).
-- Distinguish decimal units (GB, TB, used by S3 pricing per GB) from binary units (GiB, TiB, used by BigQuery pricing per TiB); the gap is 10 percent at the terabyte scale.
+- Check which unit a price uses: S3 bills storage in binary GB of 1,073,741,824 bytes (a GiB under its usual label), and BigQuery quotes per TiB; the decimal-binary gap is 7 percent at the gigabyte scale and 10 percent at the terabyte scale.
 - State the bottleneck the estimate reveals, because that is what the interviewer or reviewer actually wants.
 
 The latency and throughput constants (disk, network, memory) live in [Latency and Throughput Numbers](../19-Resources/08-Latency-and-Throughput-Numbers.md); hardware background is in [Computer Systems for Data Engineers](../01-Foundations/03-Computer-Systems-for-Data-Engineers.md).
@@ -169,6 +169,7 @@ P05 90 days Standard + rest Standard-IA $/month: 8,285
 ```
 
 Standard is tiered: 51,200 GB at $0.023, the next 460,800 GB at $0.022 and the rest at $0.021.
+The script treats the lake's decimal GB as billed GB; S3 bills binary GB of 1,073,741,824 bytes, so the lake is 560,889 billed GB, the two bills are about $12,342 and $7,719, and the 37 percent saving holds.
 The lifecycle version keeps $0.75 \times 1.1 \times 90 = 74.25$ TB hot and moves 528,000 GB to IA at $0.0125.
 The saving is 37 percent, but IA charges $0.01 per GB retrieved, so a monthly full-history backfill of 528,000 GB would cost about $5,280 and erase most of it.
 Tiering decisions depend on read patterns, which is why [Cloud Cost Optimization](../12-Cloud-Data-Platforms/07-Cloud-Cost-Optimization.md) starts with access logs, not prices.
@@ -191,7 +192,7 @@ Cutting writers to 32 and committing every 5 minutes yields 81 MB files at the p
 ### Problem 7: Spark cluster for a 30-day rebuild
 
 Rebuild a 30-day aggregate over $6 \times 10^9$ events per day within 1 hour.
-Assume Spark sustains 500,000 rows per second per core for this scan, join and aggregate, between the two DuckDB calibration points and below DuckDB's simple-scan rate, and assume 60 percent cluster efficiency for scheduling, stragglers and shuffle waits.
+Assume Spark sustains 500,000 rows per second per core for this scan, join and aggregate, slightly below DuckDB's distinct-count rates and about 100 times below its simple-scan rate, and assume 60 percent cluster efficiency for scheduling, stragglers and shuffle waits.
 
 ```text
 P07 rows: 180,000,000,000

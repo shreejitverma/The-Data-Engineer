@@ -301,7 +301,8 @@ Group commit, Kafka producer batching and micro-batched loads are all this examp
 
 > [!question]- found-syscomp-kafka-durability | Kafka does not fsync each message by default. Where does its durability come from?
 > Replication: a write acknowledged with `acks=all` is in the page cache of every in-sync replica.
-> Losing it requires all those brokers to fail before write-back, which is far less likely than one disk losing a buffered write.
+> That set can shrink to the leader alone under the default `min.insync.replicas=1`, so set it to 2 with replication factor 3.
+> Then losing the write requires at least two brokers to fail before write-back, which is far less likely than one disk losing a buffered write.
 
 > [!question]- found-syscomp-fsync-retry | Why is retrying a failed fsync dangerous?
 > After a write-back failure the kernel may have dropped the dirty pages, so a retried fsync can succeed with the data gone.

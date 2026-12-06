@@ -151,8 +151,9 @@ In processing, Flink keeps dedup state keyed by `click_id` and window state in c
 Downstream consumers must read with `isolation.level=read_committed` or they see aborted output.
 At the serving sink, rows are upserts keyed by (`ad_id`, `minute`) with a version, so a re-delivered row overwrites instead of adding.
 
-Transactions add latency equal to the checkpoint interval, and their timeout must outlive checkpoint plus recovery time: Kafka 4.4 producers default `transaction.timeout.ms` to 1 minute and brokers cap it with `transaction.max.timeout.ms`, default 15 minutes.
-A transaction that times out during a long recovery is aborted by the broker, and the output it held is lost unless the job reprocesses from the checkpointed offsets, which it will, so the setting is about avoiding failed restarts rather than data loss.
+Transactions add latency equal to the checkpoint interval, and their timeout must outlive checkpoint plus recovery time: Flink's `KafkaSink` sets `transaction.timeout.ms` to 1 hour unless overridden (the plain Kafka 4.4 producer default is 1 minute), while brokers cap it with `transaction.max.timeout.ms`, default 15 minutes, so one of the two must be changed before the sink can start.
+A transaction that times out during a long recovery is aborted by the broker, and the output it held is lost, because the checkpointed source offsets have already moved past those records.
+So the timeout must exceed the longest checkpoint plus the longest restart, and the broker cap must be raised to allow it.
 [Exactly Once Processing](../09-Stream-Processing/04-Exactly-Once-Processing.md) covers the protocol; [Delivery Semantics and Idempotency](../01-Foundations/11-Delivery-Semantics-and-Idempotency.md) the general principle.
 
 ### Deduplication keys
@@ -274,8 +275,8 @@ Interval-join semantics in streams are covered in [Stream-Table Duality and Stre
 
 > [!question]- sd-ad-click-transaction-timeout | What does the Kafka transaction timeout have to do with a Flink exactly-once sink?
 > Transactions stay open until the checkpoint completes, so the timeout must exceed the checkpoint interval plus recovery time.
-> If it is too short the broker aborts the transaction and the restart fails or loses the pending output until replay.
-> Kafka 4.4 producers default to 1 minute and brokers cap it at 15 minutes by default.
+> If it is too short the broker aborts the transaction and the pending output is lost, because the checkpointed offsets are already past it.
+> Flink's `KafkaSink` defaults it to 1 hour, above the brokers' default 15-minute cap, so set it explicitly between recovery time and the broker cap.
 
 > [!question]- sd-ad-click-ivt | How does invalid-traffic filtering affect the architecture?
 > General invalid traffic can be filtered by rules in real time, but sophisticated invalid traffic needs models over hours of data.

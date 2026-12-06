@@ -15,7 +15,7 @@ sources: [SQLFluff documentation - Rules reference https://docs.sqlfluff.com/en/
 
 - Pipelines are long-lived production software whose bugs corrupt data silently, so they deserve the same engineering discipline as services: modules, interfaces, tests, linters, review and deliberate debt management.
 - Structure pipeline code as a pure core with thin I/O adapters behind small interfaces, and pass the logical date, configuration and dependencies in; that one design choice makes code testable, backfillable and portable.
-- Automate style with linters and formatters (sqlfluff for SQL, ruff for Python) in pre-commit and CI, so review time goes to semantics; in the example below, sqlfluff fixed 10 of 12 violations automatically and left the 2 that needed a human decision.
+- Automate style with linters and formatters (sqlfluff for SQL, ruff for Python) in pre-commit and CI, so review time goes to semantics; in the example below, sqlfluff fixed 8 of the 10 reported violations automatically and left the 2 that needed a human decision.
 - Review data code for grain, join cardinality, NULLs, time zones, idempotency, backfill safety, cost and privacy, with a data diff attached; those are the defects linters and unit tests miss.
 - Manage platform debt with an inventory built from metadata (untested, undocumented and unused models) and a deprecation process, not with periodic heroics.
 
@@ -189,7 +189,9 @@ L:   4 | P:  12 | LT01 | Expected single whitespace between comma ',' and numeri
 All Finished!
 ```
 
-`sqlfluff fix` reported `10 fixable linting violations found` and `[2 unfixable linting violations found]`, and rewrote the file to:
+`sqlfluff fix` reported `10 fixable linting violations found` and `[2 unfixable linting violations found]`.
+Its fixable count is 10, not 8, because inserting `AS` for `AL01` first produced 2 upper-case keyword (`CP01`) violations, which it then fixed as well.
+The rewritten file:
 
 ```sql
 select

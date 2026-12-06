@@ -87,7 +87,7 @@ When members join, leave or fail, partitions must be reassigned, which is a reba
 | Protocol | Who computes the assignment | What stops during a rebalance | How to enable |
 | :--- | :--- | :--- | :--- |
 | Classic, eager (`RangeAssignor`, `RoundRobinAssignor`) | group leader client | every member revokes every partition, then waits for the new assignment | `group.protocol=classic` with an eager assignor |
-| Classic, cooperative (`CooperativeStickyAssignor`) | group leader client | only partitions that move, over two rebalance rounds | the default `partition.assignment.strategy` list is `RangeAssignor, CooperativeStickyAssignor` |
+| Classic, cooperative (`CooperativeStickyAssignor`) | group leader client | only partitions that move, over two rebalance rounds | `partition.assignment.strategy=CooperativeStickyAssignor` alone; the default list `RangeAssignor, CooperativeStickyAssignor` still rebalances eagerly with `RangeAssignor` and only allows the rolling upgrade that later drops it |
 | Consumer protocol (KIP-848) | the broker's group coordinator, with the `uniform` or `range` assignor | only partitions that move; members reconcile independently, no group-wide barrier | `group.protocol=consumer` on the client; enabled on 4.x brokers by default |
 
 KIP-848 became generally available in Kafka 4.0.

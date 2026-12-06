@@ -208,7 +208,8 @@ The same predicate a Type 2 dimension uses works on the derived history, so gold
 
 ### Example 4: partition granularity and small files
 
-Two million events over 90 days and 200 stores, written as Hive-partitioned Parquet two ways:
+Two million events over 90 days and 200 stores, written as Hive-partitioned Parquet two ways.
+Create the `out/` directory first (`mkdir out`), because DuckDB creates partition directories but not their missing parent:
 
 ```sql
 CREATE TABLE events AS

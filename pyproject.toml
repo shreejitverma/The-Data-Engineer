@@ -4,6 +4,9 @@ version = "0.1.0"
 description = "Checks and generators for The-Data-Engineer Obsidian vault"
 requires-python = ">=3.11"
 
+[dependency-groups]
+dev = ["ruff==0.16.10"]  # keep in step with the pin in .github/workflows/ci.yml
+
 [tool.ruff]
 line-length = 120
 target-version = "py311"

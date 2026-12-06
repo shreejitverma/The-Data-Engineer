@@ -234,7 +234,7 @@ If the same company later needs the data in an open lakehouse for ML and in Kafk
 > Use a limited role with a statement timeout, chunk by primary-key ranges, run off-peak with throttling, read incrementally on an indexed column, and avoid long transactions that block vacuum.
 
 > [!question]- ingest-repl-failover-slots | Why was database failover painful for logical replication consumers, and what changed in PostgreSQL 17?
-> Logical slots existed only on the primary, so after failover the consumer had no slot and needed a new snapshot.
+> Before PostgreSQL 17, logical slots were never synchronized to physical standbys (PostgreSQL 16 allows decoding on a standby, but from that standby's own slot), so after failover the promoted server had no slot at the consumer's position and the consumer needed a new snapshot.
 > PostgreSQL 17 can synchronize failover-enabled logical slots to standbys, so consumers can continue from the promoted standby.
 
 ## Further reading

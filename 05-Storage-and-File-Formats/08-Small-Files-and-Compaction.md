@@ -187,7 +187,8 @@ Counting, with `parquet_metadata`, the row groups whose `l_shipdate` range overl
 
 Bin-packing removed 99.9% of the files and 40% of the bytes (all of it per-file overhead) but left the rows in their original order, so a date filter still touches every row group.
 Sort compaction cost a full sort and gave the same file count, 3% fewer bytes and 1 row group to read instead of 49 for a one-month filter.
-`FILE_SIZE_BYTES` is a threshold checked as data is written, so files came out near 50 MB rather than exactly 64 MB; table-format compaction has the same behavior around its target size.
+`FILE_SIZE_BYTES` is a threshold checked as data is written, so a file is closed only after it crosses 64 MB: the bin-packed files were 67.2, 67.2 and 14.6 MB and the sorted ones 65.1, 64.8 and 14.2 MB, and the average of about 50 MB in the table hides that remainder file.
+Table-format compaction behaves the same way around its target size.
 
 ### Example 4: Delta OPTIMIZE
 

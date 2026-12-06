@@ -130,7 +130,7 @@ The data engineer's main job with these stores is usually that bridge: change st
 
 DuckDB has no DynamoDB semantics, so these examples emulate the table with a composite primary key `(pk, sk)` and restrict every query to the shape DynamoDB allows: an equality on the partition key and at most one sort-key condition from the permitted set.
 The point is to prove each access pattern is a single contiguous key range.
-They run in the `duckdb` CLI (v2.0.1); Example 4 is Python.
+They run in the `duckdb` CLI (v2.0.1); Example 5 is Python.
 
 ### Example 1: the item collection
 

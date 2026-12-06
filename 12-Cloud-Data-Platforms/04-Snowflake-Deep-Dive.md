@@ -293,7 +293,7 @@ Design notes: the task consumes the stream inside its `MERGE`, which advances th
 
 > [!question]- cloud-snowflake-clustering-cost | When is a clustering key worth it?
 > On large tables queried far more often than they change, filtered on columns that do not follow load order.
-> Reclustering is billed serverless compute, so frequently updated or rarely queried tables rarely repay it.
+> Reclustering bills continuously (per GB ingested under Optima Clustering for tables clustered since 2026-09-01, serverless compute under Clustering Classic before that), so frequently updated or rarely queried tables rarely repay it.
 
 > [!question]- cloud-snowflake-scale-up-vs-out | A dashboard is slow every morning at 9:00. Bigger warehouse or multi-cluster?
 > If queries are queueing, multi-cluster, which adds clusters of the same size for concurrency.

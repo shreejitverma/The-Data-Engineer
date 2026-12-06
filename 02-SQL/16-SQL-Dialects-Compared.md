@@ -270,7 +270,7 @@ ERROR:  MERGE command cannot affect row a second time
 HINT:  Ensure that not more than one source row matches any one target row.
 ```
 
-The same load is a silent last-writer-wins on one engine and a failed job on the other; neither is safe until the source is deduplicated with a deterministic `ROW_NUMBER`.
+The same load silently keeps one of the duplicate rows on one engine (here the first, `v = 10`, not the last) and fails the job on the other; neither is safe until the source is deduplicated with a deterministic `ROW_NUMBER`.
 
 ### Example 3: what SQLGlot gets right
 
@@ -300,7 +300,7 @@ tsql SELECT id, ts FROM (SELECT id AS id, ts AS ts, ROW_NUMBER() OVER (PARTITION
 bigquery SELECT id, ts FROM events QUALIFY ROW_NUMBER() OVER (PARTITION BY id ORDER BY ts DESC) = 1
 ```
 
-SQLGlot knows DuckDB's `/` is floating-point and casts for the two targets where integer division would truncate, adds `NULLS LAST` only where the target's descending default differs from DuckDB's (PostgreSQL here; Snowflake in the syntax table), and rewrites `QUALIFY` into a subquery for engines without it.
+SQLGlot knows DuckDB's `/` is floating-point and casts for the two targets where integer division would truncate, adds `NULLS LAST` only where the target's default null order differs from DuckDB's (PostgreSQL for this descending sort; BigQuery and Spark SQL for the ascending sort in the syntax table, with a `CASE` emulation for T-SQL and MySQL), and rewrites `QUALIFY` into a subquery for engines without it.
 These are exactly the semantic gaps from the tables above, which is why a transpiler beats find-and-replace.
 
 ### Example 4: where SQLGlot is lossy

@@ -82,7 +82,7 @@ With $M$ map tasks and $R$ reducers there are $M \times R$ blocks: 2,000 map tas
 **Serving.**
 By default an executor serves its own shuffle files, so losing the executor loses its map output.
 The external shuffle service (`spark.shuffle.service.enabled`, default `false`) is a long-running per-node process, for example a YARN NodeManager auxiliary service, that serves the files after the executor exits; it is what lets dynamic allocation remove executors safely on YARN and standalone clusters.
-On Kubernetes, dynamic allocation instead relies on shuffle tracking (`spark.dynamicAllocation.shuffleTracking.enabled`, default `true` since 3.0), which keeps executors holding live shuffle data alive (see [Spark Deployment and Operations](08-Spark-Deployment-and-Operations.md)).
+On Kubernetes, dynamic allocation instead relies on shuffle tracking (`spark.dynamicAllocation.shuffleTracking.enabled`, added in 3.0 and default `true` since 3.4), which keeps executors holding live shuffle data alive (see [Spark Deployment and Operations](08-Spark-Deployment-and-Operations.md)).
 Push-based shuffle (`spark.shuffle.push.enabled`, from LinkedIn's Magnet design) merges small blocks into per-reducer files on the shuffle service, but in Spark 4.3.0 it is supported only on YARN with the external shuffle service.
 Remote shuffle services such as Apache Celeborn move shuffle data off executors entirely, which matters on Kubernetes and spot capacity.
 
@@ -192,7 +192,7 @@ Only `coalesce` has no `Exchange`, and its `Project` and `Range` share codegen s
 
 ### Example 3: hash partitioning a low-cardinality key
 
-With AQE coalescing turned off so the raw layout is visible, six million rows hashed by `region_id` into 200 partitions:
+With AQE coalescing turned off so the raw layout is visible, the two million rows of `base` hashed by `region_id` into 200 partitions:
 
 ```python
 rows = (base.repartition("region_id")
@@ -201,7 +201,7 @@ rows = (base.repartition("region_id")
 ```
 
 ```text
-non-empty partitions: 3 [Row(pid=5, count=2000000), Row(pid=69, count=2000000), Row(pid=128, count=2000000)]
+non-empty partitions: 3 [Row(pid=5, count=666667), Row(pid=69, count=666667), Row(pid=128, count=666666)]
 ```
 
 A key with three values can occupy at most three partitions, whatever the partition count, so 197 tasks are empty and three do all the work.
@@ -227,7 +227,7 @@ Hashing by `(region_id, spread)` into four partitions places twelve key combinat
 
 ### Example 5: spill and the partition count
 
-Sorting six million rows (about 255 MB of shuffle data) on a 512 MB driver in local mode, AQE coalescing off, metrics read from the Spark status REST API (`/api/v1/applications/<id>/stages`):
+Sorting a six-million-row version of `base` (about 255 MB of shuffle data) on a 512 MB driver in local mode, AQE coalescing off, metrics read from the Spark status REST API (`/api/v1/applications/<id>/stages`):
 
 ```text
 sort-8  stage 1 tasks 8  shuffleWrite MB 258.7 shuffleRead MB 0.0   memSpill MB 0.0   diskSpill MB 0.0   secs 20.8
@@ -252,7 +252,7 @@ The REST API fields used above map to Spark UI columns, and they are the first t
 | `shuffleWriteBytes` | Shuffle Write | Data leaving the map stage; size the next stage's partitions from it |
 | `shuffleReadBytes` | Shuffle Read | Data entering the reduce stage; compare max and median per task for skew |
 | `memoryBytesSpilled`, `diskBytesSpilled` | Spill (Memory), Spill (Disk) | Partitions too big for execution memory |
-| `executorRunTime` | Duration | Summed task time; compare with wall time to see parallelism |
+| `executorRunTime` | Total Time Across All Tasks (stage detail page) | Summed task time; compare with the stage's Duration column, which is wall-clock time, to see parallelism |
 
 The same per-task distribution is available from `/stages/<id>/<attempt>/taskSummary?quantiles=0.5,1.0`, which [Spark Joins and Data Skew](05-Spark-Joins-and-Data-Skew.md) uses to show a skewed task.
 
@@ -301,7 +301,7 @@ The same per-task distribution is available from `/stages/<id>/<attempt>/taskSum
 > The service serves shuffle files after an executor exits, so idle executors can be removed without losing map output.
 > On Kubernetes, shuffle tracking keeps executors that hold live shuffle data until it is no longer needed.
 
-> [!question]- batch-shuffle-low-cardinality | You hash-partition 6 million rows on a key with three values into 200 partitions. How many partitions get data?
+> [!question]- batch-shuffle-low-cardinality | You hash-partition 2 million rows on a key with three values into 200 partitions. How many partitions get data?
 > At most three.
 > Hash partitioning distributes distinct keys, not rows, so adding partitions does not help a low-cardinality or skewed key.
 

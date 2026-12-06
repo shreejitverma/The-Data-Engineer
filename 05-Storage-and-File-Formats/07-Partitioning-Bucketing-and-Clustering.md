@@ -74,7 +74,7 @@ Iceberg's hidden partitioning stores transforms such as `month(l_shipdate)` in t
 
 Sorting rows by a column before writing makes each row group and each file cover a narrow range of that column, so min and max statistics exclude most of them.
 Example 3: TPC-H `lineitem` in its generated order (by `l_orderkey`) has every one of its 49 row groups spanning almost the full ship-date range, so a one-month filter reads all 49; the same data sorted by `l_shipdate` reads 1.
-Sorting usually also improves compression (here 147.4 MB to 143.2 MB), because runs of similar values encode better.
+Sorting usually also improves compression (here a 148.9 MB file became 144.1 MB), because runs of similar values encode better.
 
 Linear sort order favors its first column: data sorted by `(a, b)` skips well on `a` and barely at all on `b`.
 That is the problem multi-dimensional curves address.
@@ -221,7 +221,7 @@ GROUP BY file_name ORDER BY file_name;
 | by_shipdate.parquet | 49 | 1 |
 
 `EXPLAIN ANALYZE` of `SELECT sum(l_extendedprice) ... WHERE l_shipdate BETWEEN DATE '1995-06-01' AND DATE '1995-06-30'` confirmed it: `Row Groups Scanned: 49 / 49` and `Data Read: 30.7 MB` on the first file, `Row Groups Scanned: 1 / 49` and `Data Read: 693.1 kB` on the second, both returning 75,292 rows.
-Same data, same codec, same row-group size; only the order differs, and the sorted file is also 3% smaller (147.4 MB versus 143.2 MB).
+Same data, same codec, same row-group size; only the order differs, and the sorted file is also 3% smaller (144.1 MB versus 148.9 MB on disk, from `read_blob`).
 
 ### Example 4: linear sort versus Z-order on two columns
 

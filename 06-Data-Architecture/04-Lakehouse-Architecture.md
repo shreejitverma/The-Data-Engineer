@@ -227,7 +227,8 @@ A streaming job commits to a table every minute, adding about 20 small files per
 
 - That is $20 \times 60 \times 24 = 28{,}800$ new files per day, so planning cost and query latency grow every day unless files are compacted.
 - Each commit also creates a snapshot, so $60 \times 24 = 1{,}440$ snapshots accumulate per day until expired.
-- Compaction rewrites small files into larger ones, which creates new snapshots and leaves the old files referenced by history until snapshot expiry, after which orphan-file cleanup can reclaim them.
+- Compaction rewrites small files into larger ones, which creates new snapshots and leaves the old files referenced by history until snapshot expiry; Iceberg `expire_snapshots` itself deletes files no remaining snapshot references, and Delta needs a `VACUUM`.
+- Orphan-file cleanup is a separate job for files no snapshot ever referenced, such as the output of failed or abandoned writes.
 
 These jobs are routine, but they are compute you pay for and operations you own; see [Small Files and Compaction](../05-Storage-and-File-Formats/08-Small-Files-and-Compaction.md).
 Managed services run them automatically, which is a large part of what you pay a vendor for.

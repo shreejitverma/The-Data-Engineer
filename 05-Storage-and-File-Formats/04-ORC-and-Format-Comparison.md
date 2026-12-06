@@ -214,7 +214,7 @@ Library reads into an Arrow table (pyarrow 26.0.1 for ORC, Parquet and Arrow IPC
 | Avro deflate | polars | 43.49 | 4.141 | 1.028 | 0.986 |
 
 - Text formats are expensive to read even uncompressed: DuckDB spent 0.491 s scanning CSV and 0.720 s scanning JSON Lines, against 0.042 to 0.128 s for Parquet with any codec, because every value must be parsed from text.
-- Projection is where columnar formats win most: summing one column cost 0.347 s on CSV and 0.005 to 0.023 s on Parquet, 15 to 64 times less, because Parquet reads only that column chunk while CSV must parse every line.
+- Projection is where columnar formats win most: summing one column cost 0.347 s on CSV and 0.005 to 0.023 s on Parquet, 15 to 69 times less, because Parquet reads only that column chunk while CSV must parse every line.
 - Whole-file gzip was the costliest write in both families (8.4 s for CSV, 9.9 s for JSON Lines, 4.1 s for Avro deflate, 3.8 s for Parquet gzip); zstd wrote Parquet at 0.605 s with the same size as gzip (24.85 versus 24.82 MB).
 - ORC and Parquet were close in pyarrow (zstd: 27.23 versus 27.05 MB; full read 0.208 versus 0.244 s CPU), so engine and ecosystem, not raw speed, should decide between them.
 - Arrow IPC uncompressed was the cheapest to write and read (0.035 s and 0.027 s) and the largest on disk (172.81 MB), which is the trade it is designed for.

@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import os
+import subprocess
 import sys
 import tempfile
 import textwrap
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -197,6 +200,45 @@ class CheckTests(VaultTestCase):
         self.index()
         errs = [e for e in self.errors() if "sentence" in e]
         self.assertEqual(errs, [])
+
+
+class SiblingLinkTests(VaultTestCase):
+    URL = "https://github.com/shreejitverma/The-Quant-Prep/blob/main/"
+
+    def link_note(self, rel: str, target: str) -> None:
+        body = f"# Sib\n\n## Learning objectives\n\nSee [x]({self.URL}{target}).\n"
+        self.write(rel, note_text("Sib", status="seed", body=body))
+
+    def strict_errors(self, siblings: Path) -> list[str]:
+        with mock.patch.dict(os.environ, {"DE_SIBLINGS": str(siblings)}):
+            v = vault.load(self.root)
+            vault.check(v, strict_siblings=True)
+        return [e for e in v.errors if "generated content is stale" not in e]
+
+    def test_missing_clone_is_reported_once_with_its_path(self) -> None:
+        self.link_note("02-SQL/03-A.md", "a.md")
+        self.link_note("02-SQL/04-B.md", "b.md")
+        siblings = self.root / "no-siblings"
+        errs = self.strict_errors(siblings)
+        self.assertEqual(len(errs), 1, errs)
+        self.assertIn(str(siblings / "The-Quant-Prep"), errs[0])
+
+    def test_links_are_checked_against_the_clone_origin_main(self) -> None:
+        clone = self.root / "siblings" / "The-Quant-Prep"
+        (clone / "docs").mkdir(parents=True)
+        (clone / "docs" / "a.md").write_text("a\n")
+
+        def git(*args: str) -> None:
+            subprocess.run(["git", "-C", str(clone), *args], check=True, capture_output=True)
+
+        git("init", "-q")
+        git("add", ".")
+        git("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "init")
+        git("update-ref", "refs/remotes/origin/main", "HEAD")
+        self.link_note("02-SQL/03-A.md", "docs/a.md")
+        self.link_note("02-SQL/04-B.md", "docs/missing.md")
+        errs = self.strict_errors(self.root / "siblings")
+        self.assertEqual(errs, ["02-SQL/04-B.md:15: The-Quant-Prep has no 'docs/missing.md' on origin/main"])
 
 
 class GenerationTests(VaultTestCase):

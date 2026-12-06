@@ -206,7 +206,7 @@ Writing the table forces the important follow-up questions: who retries on failu
 ### Example 3: sizing raw retention
 
 A source lands 40 GB of compressed JSON per day and finance wants the ability to rebuild 13 months of history.
-Retaining $40 \times 396 = 15{,}840$ GB, about 15.5 TiB, is the raw footprint.
+Retaining $40 \times 396 = 15{,}840$ GB, about 15.8 TB or 14.4 TiB, is the raw footprint.
 If only the latest 30 days are reprocessed routinely, the remaining $40 \times 366 = 14{,}640$ GB can sit in an infrequent-access storage class, which keeps the rebuild possible while cutting the storage bill for most of the footprint; check your provider's current storage class prices and retrieval charges before committing.
 
 ## Pitfalls

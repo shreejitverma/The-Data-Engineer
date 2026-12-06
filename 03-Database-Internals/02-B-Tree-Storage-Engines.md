@@ -76,7 +76,7 @@ Internal pages are built at a fixed 70% fill factor in PostgreSQL (`BTREE_NONLEA
 | 1,000,000,000 | 2,732,241 | 9,656 | 4 | 75.4 MiB |
 | 10,000,000,000 | 27,322,405 | 96,548 | 5 | 754.3 MiB |
 
-The table comes from a short Python model (`n02_fanout.py` below), and the model matches the database: the 2,000,000-row primary key built in [How a Database Works](01-How-a-Database-Works.md) has exactly 5,465 leaf pages and 21 non-leaf pages (20 internal plus the root) according to `pgstatindex`, and `bt_metap` reports `level = 2`, meaning three levels.
+The table comes from a short Python model (`n02_fanout.py` below), and the model is close to the database: the 2,000,000-row primary key built in [How a Database Works](01-How-a-Database-Works.md) has exactly the predicted 5,465 leaf pages and 20 non-leaf pages (19 internal plus the root, one fewer than the model's 21) according to `pgstatindex`, and `bt_metap` reports `level = 2`, meaning three levels.
 Two consequences follow.
 First, depth barely moves: a thousandfold growth from one million to one billion rows adds one level.
 Second, the internal levels of even a billion-row index are about 75 MiB, so they stay in the buffer pool and a point lookup typically pays one physical read for the leaf and one for the row.
@@ -191,7 +191,16 @@ for n in [10**6, 2*10**6, 10**8, 10**9, 10**10]:
     print(n, math.ceil(n / leaf), total_internal, levels)
 ```
 
-It prints `entries per page at 100%: 407; leaf at 90%: 366; internal at 70%: 284` and the depth table in Core concepts.
+With 407 entries per page at 100%, 366 per leaf at 90% and 284 per internal page at 70%, it prints one line per size (rows, leaf pages, internal pages, levels), which is the depth table in Core concepts:
+
+```text
+1000000 2733 11 3
+2000000 5465 21 3
+100000000 273225 968 4
+1000000000 2732241 9656 4
+10000000000 27322405 96548 5
+```
+
 Checking it against the real 2,000,000-row primary key:
 
 ```sql
@@ -204,7 +213,8 @@ FROM pgstatindex('orders_pkey');
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2 | 2 | 44941312 | 5465 | 20 | 90.03 | 0 |
 
-The index is 5,486 pages: one metapage, one root, 20 internal and 5,465 leaves, so the model's 21 non-leaf pages and 5,465 leaves match exactly.
+The index is 5,486 pages (44,941,312 / 8,192): one metapage, 20 non-leaf pages (`internal_pages` counts the root) and 5,465 leaves.
+The leaves match the model exactly; the real tree needs one non-leaf page fewer than the model's 21 because 19 level-1 pages hold about 288 children each, slightly more than the model's 284.
 A warm point lookup on this table showed `Buffers: shared hit=4`: three index levels plus one heap page, as the cost formula predicts.
 
 ### Example 2: insert order decides density and fragmentation

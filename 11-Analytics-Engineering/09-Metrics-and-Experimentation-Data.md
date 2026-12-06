@@ -191,7 +191,7 @@ for i in range(N_USERS):
     platform = rng.choice(["ios", "android", "web"], p=[0.35, 0.35, 0.30])
     assigned_at = START + timedelta(minutes=int(rng.integers(0, 14 * 24 * 60)))
     assign_rows.append((uid, "checkout_v2", v, assigned_at))
-    # Bug 1: 60 users get re-assigned to the other arm by a cache bug.
+    # Bug 1: 61 users get re-assigned to the other arm by a cache bug.
     if i % 333 == 0:
         other = "control" if v == "treatment" else "treatment"
         assign_rows.append((uid, "checkout_v2", other, assigned_at + timedelta(hours=1)))

@@ -316,8 +316,15 @@ def check_links(v: Vault, path: Path, body: str, offset: int, strict_siblings: b
                 repo, sub = sib.group(1), sib.group(2).split("#")[0]
                 if repo not in SIBLING_REPOS:
                     continue
-                if strict_siblings and not sibling_has(repo, sub):
-                    v.err(where, f"{repo} has no '{sub}' on origin/main")
+                if strict_siblings:
+                    base = sibling_dir(repo)
+                    tree = sibling_tree(base)
+                    if tree is None:
+                        missing = f"{base}: no clone of {repo} with origin/main; clone it there or set DE_SIBLINGS"
+                        if missing not in v.errors:
+                            v.errors.append(missing)
+                    elif urllib.parse.unquote(sub.rstrip("/")) not in tree:
+                        v.err(where, f"{repo} has no '{sub}' on origin/main")
                 continue
             if re.match(r"^[a-z][a-z0-9+.-]*:", target) or target.startswith("#"):
                 continue
@@ -332,9 +339,12 @@ def check_links(v: Vault, path: Path, body: str, offset: int, strict_siblings: b
                 v.err(where, f"broken link '{target}'")
 
 
+def sibling_dir(repo: str) -> Path:
+    return Path(os.environ.get("DE_SIBLINGS", ROOT.parent)) / repo
+
+
 @cache
-def sibling_tree(repo: str) -> frozenset[str] | None:
-    base = Path(os.environ.get("DE_SIBLINGS", ROOT.parent)) / repo
+def sibling_tree(base: Path) -> frozenset[str] | None:
     try:
         out = subprocess.run(
             [
@@ -354,13 +364,6 @@ def sibling_tree(repo: str) -> frozenset[str] | None:
     except (OSError, subprocess.CalledProcessError):
         return None
     return frozenset(out.splitlines())
-
-
-def sibling_has(repo: str, sub: str) -> bool:
-    tree = sibling_tree(repo)
-    if tree is None:
-        return False
-    return urllib.parse.unquote(sub.rstrip("/")) in tree
 
 
 def headings(body: str) -> list[str]:
@@ -766,12 +769,6 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="verify sibling-repo links against local clones",
     )
-    c.add_argument(
-        "--only",
-        nargs="+",
-        metavar="PATH",
-        help="report only errors under these paths; skips generated-index freshness",
-    )
     sub.add_parser("index", help="regenerate generated blocks and the canvas")
     sub.add_parser("cards", help="export question cards for the Spaced Repetition plugin")
     sub.add_parser("stats", help="progress summary")
@@ -779,9 +776,6 @@ def main(argv: list[str] | None = None) -> int:
     v = load()
     if args.cmd == "check":
         check(v, strict_siblings=args.strict_siblings)
-        if args.only:
-            prefixes = tuple(p.rstrip("/") for p in args.only)
-            v.errors = [e for e in v.errors if e.startswith(prefixes) and "generated content is stale" not in e]
         for e in v.errors:
             print(e)
         print(f"check: {len(v.notes)} notes, {len(v.errors)} error(s)")

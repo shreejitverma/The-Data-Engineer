@@ -18,7 +18,7 @@ It builds directly on [Stream-Table Duality and Streaming Joins](11-Stream-Table
 
 ## TL;DR
 
-- Incremental view maintenance represents changes as weighted rows (+1 insert, -1 delete, update as both) and derives each operator's output delta from its input deltas; linear operators (filter, project, union, SUM, COUNT) need no state, joins need indexed state of both inputs, and non-invertible aggregates (MIN, MAX, distinct) need the full multiset.
+- Incremental view maintenance represents changes as weighted rows (+1 insert, -1 delete, update as both) and derives each operator's output delta from its input deltas; filter, project and union need no state, linear aggregates (SUM, COUNT) need one small record per group, joins need indexed state of both inputs, and non-invertible aggregates (MIN, MAX, distinct) need the full multiset.
 - Materialize builds on Timely and Differential Dataflow with separate storage, compute and adapter layers, durable timestamped changelogs in object storage, and strict serializable reads by default.
 - RisingWave is a PostgreSQL-wire-compatible streaming database that keeps operator state and materialized views in an LSM store (Hummock) on object storage, checkpointed by barriers like Flink.
 - Compared with "Flink plus an OLAP store", a streaming database removes a hop and a second copy, and makes the view and its serving layer consistent with each other; it is weaker at ad hoc scans over huge history and at arbitrary non-SQL logic.

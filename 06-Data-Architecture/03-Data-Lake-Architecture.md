@@ -200,7 +200,8 @@ Each consumer of the raw zone would repeat this discovery, which is why raw data
 
 ### Example 2: promoting raw to curated with an enforced schema
 
-The staging pipeline applies the schema once and writes partitioned Parquet:
+The staging pipeline applies the schema once and writes partitioned Parquet.
+A partitioned `COPY` creates only the last directory level, so create the parent first (`mkdir -p lake/curated`); otherwise it fails with `IO Error: Failed to create directory "lake/curated/app_events"`.
 
 ```sql
 COPY (

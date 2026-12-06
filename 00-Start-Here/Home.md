@@ -40,7 +40,7 @@ SORT key ASC
 
 ```dataview
 TABLE WITHOUT ID file.link AS "Topic", est_hours AS "Hours", status AS "Status"
-FROM -"00-Start-Here" AND -"90-Archive"
+FROM -"00-Start-Here" AND -"90-Archive" AND -"_templates"
 WHERE tier = "core" AND (type = "concept" OR type = "problem-set")
 SORT est_hours DESC
 LIMIT 15

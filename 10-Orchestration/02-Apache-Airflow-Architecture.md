@@ -122,7 +122,7 @@ Workers heartbeat while running; a task with no heartbeat for `[scheduler] task_
 - Scheduler-managed backfills, created through the UI, REST API or `airflow backfill create`.
 - DAG runs can have no logical date (`logical_date=None`) for asset-triggered and manual runs.
 - Removed: SubDAGs, SLA misses, pickling, `SequentialExecutor`, `DebugExecutor`, the `execution_date` context variable, `schedule_interval` and `timetable` arguments (use `schedule`).
-- New defaults: `catchup_by_default=False`, default schedule `None` instead of `@once`, `create_cron_data_intervals=False` so plain cron strings use `CronTriggerTimetable`, and `SimpleAuthManager` instead of FAB.
+- New defaults: `catchup_by_default=False`, default schedule `None` instead of Airflow 2's implicit `timedelta(days=1)`, `create_cron_data_intervals=False` so plain cron strings use `CronTriggerTimetable`, and `SimpleAuthManager` instead of FAB.
 
 **3.1 (2025-09-25):** human-in-the-loop operators (`HITLOperator`, `ApprovalOperator`, `HITLEntryOperator`) in the standard provider; experimental Deadline Alerts as the replacement for SLAs; UI internationalization and a React plugin system; Python 3.10 to 3.13.
 

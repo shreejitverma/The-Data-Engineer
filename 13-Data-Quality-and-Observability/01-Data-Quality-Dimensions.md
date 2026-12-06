@@ -250,7 +250,7 @@ A reasoned prioritization, scoring cost of a missed defect from 1 (annoyance) to
 | partition loaded by 06:00 | timeliness | revenue dashboard | 3 | page during business hours |
 | `status` in known set | validity | dashboard | 2 | warning |
 
-The two blocking checks at the top are also the two most expensive to run, which is the normal case.
+The two top checks differ sharply in cost to run: uniqueness is a cheap single-table scan, while the ledger reconciliation needs a second system, so priority follows the cost of a missed defect, not the cost of the check.
 Cheap checks are worth having, but the budget goes first to the checks that protect money and customers.
 Blocking versus warning is developed in [Data Testing Strategies](02-Data-Testing-Strategies.md).
 

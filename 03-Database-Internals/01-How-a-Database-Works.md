@@ -286,7 +286,7 @@ At production scale the same message appears when a backfill fans out to more wo
 
 ## Pitfalls
 
-- Treating the database as row-addressed: cost is pages touched, so a query that reads 4,000 rows from 4,000 different pages is a thousand times slower than one that reads them from 48 pages, as [B-Tree Storage Engines](02-B-Tree-Storage-Engines.md) measures.
+- Treating the database as row-addressed: cost is pages touched, so a query whose 4,000 rows are scattered over 3,886 pages touches about 80 times as many pages as one that reads them from 48 to 51 pages, as [B-Tree Storage Engines](02-B-Tree-Storage-Engines.md) measures.
 - Reading `read=` in `EXPLAIN BUFFERS` as disk I/O; on PostgreSQL it means a buffer-pool miss, which may be an OS page-cache hit.
 - Giving every Airflow task, Spark partition or Kubernetes pod its own connection pool and multiplying them past `max_connections`.
 - Running CDC, `COPY` streams or snapshot-consistent extracts through a transaction-mode pooler, which silently loses session state.
@@ -338,7 +338,7 @@ At production scale the same message appears when a backfill fans out to more wo
 > Raising `max_connections` only moves the bottleneck into memory and lock contention, because every connection is a process.
 
 > [!question]- dbi-how-long-snapshot | Why does a six-hour extract query on a PostgreSQL primary hurt the OLTP workload even if it reads few pages per second?
-> It holds a snapshot for six hours, so vacuum cannot remove row versions newer than that snapshot anywhere in the database.
+> It holds a snapshot for six hours, so vacuum cannot remove any row version that was updated or deleted after the snapshot was taken, anywhere in the database, because the snapshot might still need to see it.
 > Tables bloat and index scans slow down until the extract finishes.
 
 ## Further reading

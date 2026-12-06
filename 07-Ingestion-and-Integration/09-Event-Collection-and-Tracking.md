@@ -170,7 +170,8 @@ ORDER BY message_id;
 Ran on DuckDB v2.0.1.
 The two-hour skew on `d2` is removed, landing the event at 10:05 server time.
 The offline event on `d3` keeps its true time of 08:00 instead of being stamped at 18:30, because the device-side gap between recording and sending is preserved.
-Each corrected time is one second later than the true time because the formula folds network transit into the event, which is the documented limitation.
+The corrected times for `m1` to `m3` are one second later than the true times because the formula folds network transit into the event, which is the documented limitation.
+`m4` shows a zero offset only because its `sent_at` equals its `received_at`, so no transit time was folded in.
 The retried `m3` appears once, and the crawler is flagged, not deleted.
 
 ### Example 2: deciding where an event should come from

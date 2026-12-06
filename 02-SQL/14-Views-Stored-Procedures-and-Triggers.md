@@ -88,7 +88,7 @@ Scalar functions written in a procedural language can be optimization fences: th
 DuckDB has no procedural language at all; its `CREATE MACRO` defines scalar and table macros that are expanded into the calling query (Example 2).
 
 A stored procedure is invoked with `CALL` (PostgreSQL, Snowflake, BigQuery scripting, MySQL) or `EXEC` (T-SQL) and returns nothing or result sets.
-Its distinguishing power is transaction control: a PostgreSQL procedure can `COMMIT` inside a loop, so a large archive or backfill runs in batches that each release their locks (Example 5).
+Its distinguishing power is transaction control: a PostgreSQL procedure can `COMMIT` inside a loop, so a large archive or backfill runs in batches that each release their locks (Example 6).
 The PostgreSQL documentation restricts this to procedures called from the top level or through nested `CALL`s; functions cannot do it, and a procedure called inside an explicit transaction block fails at its first `COMMIT`.
 
 Procedures fit maintenance work close to the data.
@@ -111,7 +111,7 @@ The design axes are:
 The costs are why data engineers treat triggers with suspicion:
 
 - **Write amplification.**
-  Every row written now does extra work in the same transaction; Example 4 measures a simple row-level audit trigger making a 200,000-row insert roughly ten times slower.
+  Every row written now does extra work in the same transaction; Example 5 measures a simple row-level audit trigger making a 200,000-row insert roughly ten times slower.
 - **Hidden behavior.**
   The `INSERT` you read in a pipeline is not everything that happens; side effects live in another object, often in another repository.
 - **Bypass paths.**
@@ -180,7 +180,7 @@ SELECT * FROM customer_revenue;
 
 ```text
 Binder Error: Referenced column "amount" not found in FROM clause!
-Candidate bindings: "status", "customer_id"
+Candidate bindings: "status", "channel", "customer_id"
 ```
 
 The same sequence on PostgreSQL 18.7 behaves the other way round: after `ADD COLUMN`, `SELECT * FROM paid_orders` still returns only `order_id`, `customer_id`, `amount` and `status`, and the drop is refused at DDL time:

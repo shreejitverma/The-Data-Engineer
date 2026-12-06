@@ -286,7 +286,7 @@ Buffers: shared hit=9949 read=26386, temp read=10687 written=10687
 | Chosen by optimizer | 10,000 rows | no | 594.930 ms | 321.396 ms |
 | Written order forced | 3,000,000 rows | yes, 8 batches | 7853.887 ms | 7430.035 ms |
 
-Same query, same data, same machine: the written order is more than 20 times slower because it builds a million-row hash table that spills to disk and produces a three-million-row intermediate result that the last join throws away.
+Same query, same data, same machine: the written order is 13 to 23 times slower across the two runs because it builds a million-row hash table that spills to disk and produces a three-million-row intermediate result that the last join throws away.
 This is exactly the plan an engine without join reordering, such as Spark with CBO off, would run for this query as written.
 
 ## Pitfalls

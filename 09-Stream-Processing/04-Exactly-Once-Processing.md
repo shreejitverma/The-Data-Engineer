@@ -158,7 +158,9 @@ KafkaSink<Payment> sink = KafkaSink.<Payment>builder()
 ```
 
 The Flink documentation makes three requirements explicit: `EXACTLY_ONCE` needs checkpointing and a `transactionalIdPrefix`, the prefix must be unique across applications on the same cluster, and `transaction.timeout.ms` should exceed the maximum checkpoint duration plus the maximum restart duration "or data loss may happen when Kafka expires an uncommitted transaction".
-That last point is the classic trap: the producer default is 1 minute, so a job that takes 10 minutes to restart after a failure finds its pre-committed transaction already aborted by the broker, and the records in it are gone, because the source offsets in the checkpoint have already moved past them.
+The timeout has a trap on each side.
+Unless you override it, `KafkaSinkBuilder` sets `transaction.timeout.ms` to 1 hour, above the broker's default 15-minute `transaction.max.timeout.ms`, so an untuned exactly-once sink fails when it initialises transactions until one of the two settings is changed.
+Set it too low instead, for example to the plain producer default of 1 minute, and a job that takes 10 minutes to restart after a failure finds its pre-committed transaction already aborted by the broker, and the records in it are gone, because the source offsets in the checkpoint have already moved past them.
 
 Latency is the other cost.
 Output becomes visible to `read_committed` readers only when the checkpoint completes, so a 1-minute checkpoint interval means up to a minute of end-to-end delay plus checkpoint duration.
@@ -261,7 +263,8 @@ A job checkpoints every 60 seconds; the 99th-percentile checkpoint duration is 4
 
 ## Pitfalls
 
-- Leaving `transaction.timeout.ms` at its 1-minute producer default with a Flink exactly-once Kafka sink, and losing data after a slow restart.
+- Leaving `transaction.timeout.ms` at the Flink `KafkaSink` default of 1 hour against a broker whose `transaction.max.timeout.ms` is still the 15-minute default, so the exactly-once sink fails at startup.
+- Setting `transaction.timeout.ms` below checkpoint plus restart time with a Flink exactly-once Kafka sink, and losing data after a slow restart.
 - Forgetting `isolation.level=read_committed` downstream, so aborted records leak into consumers and dashboards.
 - Reusing the same `transactionalIdPrefix` for two jobs on one cluster, so they fence each other.
 - Calling external services inside a map function and assuming the job's exactly-once covers them.

@@ -6,7 +6,7 @@ status: solid
 prereqs: [how-a-database-works, lsm-tree-storage-engines]
 est_hours: 2.5
 aliases: [NoSQL, Key-value store, Wide-column store, Document database, DynamoDB export, Change streams]
-sources: [Kleppmann - Designing Data-Intensive Applications ch. 2 and 11, DeCandia et al. - Dynamo Amazon's Highly Available Key-value Store (SOSP 2007), Lakshman and Malik - Cassandra A Decentralized Structured Storage System (2010), AWS documentation - DynamoDB data export to Amazon S3 https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataExport.HowItWorks.html, AWS documentation - Requesting a table export in DynamoDB https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataExport_Requesting.html, AWS documentation - Change data capture with Amazon DynamoDB https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/streamsmain.html, Apache Cassandra 5.0 documentation - Change Data Capture https://cassandra.apache.org/doc/latest/cassandra/managing/operating/cdc.html, Spark Cassandra Connector FAQ https://github.com/apache/cassandra-spark-connector/blob/trunk/doc/FAQ.md, MongoDB 9.0 manual - Change Streams https://www.mongodb.com/docs/manual/changeStreams/, Examples executed on DuckDB v2.0.1]
+sources: [Kleppmann - Designing Data-Intensive Applications ch. 2 and 11, DeCandia et al. - Dynamo Amazon's Highly Available Key-value Store (SOSP 2007), Lakshman and Malik - Cassandra A Decentralized Structured Storage System (2010), AWS documentation - DynamoDB data export to Amazon S3 https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataExport.HowItWorks.html, AWS documentation - Requesting a table export in DynamoDB https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataExport_Requesting.html, AWS documentation - Change data capture with Amazon DynamoDB https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/streamsmain.html, Apache Cassandra 5.0 documentation - Change Data Capture https://cassandra.apache.org/doc/latest/cassandra/managing/operating/cdc.html, Spark Cassandra Connector FAQ https://github.com/apache/cassandra-spark-connector/blob/trunk/doc/FAQ.md, Spark Cassandra Connector configuration reference https://github.com/apache/cassandra-spark-connector/blob/trunk/doc/reference.md, MongoDB 9.0 manual - Change Streams https://www.mongodb.com/docs/manual/changeStreams/, Examples executed on DuckDB v2.0.1]
 ---
 
 # NoSQL Databases for Data Engineers
@@ -102,7 +102,7 @@ The silver layer splits entities by key pattern and unwraps type descriptors, as
 ### Cassandra
 
 **Bulk snapshot: token-range scans.**
-The Spark Cassandra Connector splits a table into Spark partitions along token ranges, sized from `system.size_estimates` by `spark.cassandra.input.split.size_in_mb` (64 MB by default), and each task reads whole Cassandra partitions.
+The Spark Cassandra Connector splits a table into Spark partitions along token ranges, sized from `system.size_estimates` by `spark.cassandra.input.split.sizeInMB` (512 MB by default; older releases called it `spark.cassandra.input.split.size_in_mb` with a 64 MB default), and each task reads whole Cassandra partitions.
 Point the job at a dedicated analytics datacenter or replicas with `LOCAL_ONE` reads so the scan does not compete with the serving datacenter.
 Alternatives are reading SSTable snapshots directly (taken with `nodetool snapshot`) with bulk-reader tools, which avoids the read path entirely but must reconcile the replication factor's duplicate copies and tombstones.
 

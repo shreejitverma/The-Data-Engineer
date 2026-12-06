@@ -15,7 +15,7 @@ sources: [ISO/IEC 9075-2 SQL standard (NULL and three-valued logic), PostgreSQL 
 
 - `NULL` means "value unknown or absent", so any comparison with `NULL` is `UNKNOWN`, and `WHERE`, `ON`, `HAVING` and `CASE WHEN` keep a row only when the predicate is `TRUE`.
 - `NOT UNKNOWN` is still `UNKNOWN`, so a filter and its negation together can miss rows: count both sides plus `IS NULL` when you reconcile.
-- Aggregates skip `NULL`s, `COUNT(*)` does not, and `SUM` over zero non-null rows returns `NULL`, not 0.
+- Value aggregates such as `SUM` and `COUNT(col)` skip `NULL`s, `COUNT(*)` and collecting aggregates such as `array_agg` do not, and `SUM` over zero non-null rows returns `NULL`, not 0.
 - `GROUP BY`, `DISTINCT`, set operations and `IS NOT DISTINCT FROM` treat `NULL`s as equal, while `=` and joins do not.
 - `x NOT IN (subquery)` returns no rows if the subquery yields a single `NULL`; use `NOT EXISTS` or an anti join.
 - `NULL` sort position differs by engine and direction, so write `NULLS FIRST` or `NULLS LAST` whenever position matters.
@@ -74,6 +74,7 @@ Any partition of a table by a predicate needs a third bucket for `IS NULL`.
 | Arithmetic and `\|\|` concatenation | `NULL` in, `NULL` out |
 | `SUM`, `AVG`, `MIN`, `MAX`, `COUNT(col)` | Ignore `NULL`s; return `NULL` (or 0 for `COUNT`) when no non-null input exists |
 | `COUNT(*)` | Counts rows, including all-`NULL` rows |
+| `array_agg`, DuckDB `list` | Keep `NULL`s as elements: DuckDB returns `[1, NULL, 2]` for the inputs 1, `NULL`, 2 |
 | `GROUP BY`, `DISTINCT`, `UNION`, `INTERSECT`, `EXCEPT` | All `NULL`s form one group or one distinct value |
 | Join `ON a.k = b.k` | `NULL` keys never match, including `NULL` to `NULL` |
 | `UNIQUE` constraint | PostgreSQL and DuckDB allow many `NULL`s; SQL Server allows one |
@@ -226,7 +227,7 @@ FROM accounts;
 | 2 | 3 |
 
 `GROUP BY` puts the `NULL` tier in its own group, and `SELECT DISTINCT` returns `NULL` as one of three values.
-`COUNT(DISTINCT country)` returns 2 because, like every aggregate over a column, it ignores `NULL`.
+`COUNT(DISTINCT country)` returns 2 because, like `COUNT(col)`, `SUM` and the other value aggregates, it ignores `NULL`.
 That mismatch is a frequent cause of "the distinct count does not match the row count of the distinct query" tickets.
 
 ### Example 5: CASE, COALESCE, NULLIF and concatenation
@@ -372,7 +373,8 @@ Add `NOT NULL` wherever absence is not a legal state.
 > Add an `IS NULL` bucket whenever you partition rows by a predicate.
 
 > [!question]- sql-null-count | Why can SELECT DISTINCT col return one more row than COUNT(DISTINCT col)?
-> `DISTINCT` treats all `NULL`s as one group and returns it as a row, while `COUNT(DISTINCT col)` skips `NULL`s like every aggregate except `COUNT(*)`.
+> `DISTINCT` treats all `NULL`s as one group and returns it as a row, while `COUNT(DISTINCT col)` skips `NULL`s like `COUNT(col)`, `SUM` and the other value aggregates.
+> Only `COUNT(*)` and collecting aggregates such as `array_agg` keep `NULL`s.
 > The two differ by exactly one when the column contains at least one `NULL`.
 
 > [!question]- sql-null-sum-empty | What does SUM return when no rows qualify, and why does it matter?

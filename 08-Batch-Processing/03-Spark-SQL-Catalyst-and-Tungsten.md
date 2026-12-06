@@ -84,7 +84,7 @@ Casting the column side of a predicate, for example filtering `CAST(event_date A
 Two optimizations push filters discovered at runtime from one side of a join into the scan of the other.
 
 - **Dynamic partition pruning** (`spark.sql.optimizer.dynamicPartitionPruning.enabled`, default `true`) applies when the large side is partitioned on the join key: the filtered small side's keys become a `dynamicpruningexpression` in the large side's `PartitionFilters`, so whole directories are skipped (Example 5).
-- **Runtime bloom filters** (`spark.sql.optimizer.runtime.bloomFilter.enabled`, default `true` since 3.3) insert a bloom filter built from the selective side into the other side of a shuffle join, to cut shuffle volume when the key is not a partition column.
+- **Runtime bloom filters** (`spark.sql.optimizer.runtime.bloomFilter.enabled`, added in 3.3 and default `true` since 3.4) insert a bloom filter built from the selective side into the other side of a shuffle join, to cut shuffle volume when the key is not a partition column.
 
 Both exist because star-schema queries usually filter the dimension (`WHERE dow = 'Sunday'`) and not the fact table, so static pushdown alone reads every fact partition.
 

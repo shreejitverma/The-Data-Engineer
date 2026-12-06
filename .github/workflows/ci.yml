@@ -22,6 +22,6 @@ jobs:
         run: python3 -m unittest discover -s tools/tests -t .
       - name: Ruff
         run: |
-          pip install ruff
+          pip install ruff==0.16.10
           ruff check .
           ruff format --check .

@@ -32,7 +32,7 @@ sources: [RFC 7323 - TCP Extensions for High Performance https://www.rfc-editor.
 The protocols themselves (TCP handshakes and TIME-WAIT, TLS 1.3, DNS, HTTP/2 and HTTP/3, VPC routing) are covered in depth in The-Distinguished-Engineer and linked in Related in the library.
 This note keeps the parts a data engineer computes or debugs: how long a copy takes, what it costs, and why a connection fails.
 
-### Three limits on throughput
+### Four limits on throughput
 
 A bulk transfer over TCP runs at the smallest of several ceilings:
 
@@ -157,7 +157,7 @@ At 80% link efficiency, $t = \frac{10^{13} \times 8}{B \times 0.8}$:
 | 10 Gbit/s | 2.8 | 0.12 |
 | 100 Gbit/s | 0.3 | 0.01 |
 
-Memorize one anchor: 1 Gbit/s moves about 10 TB per day at good efficiency, and every other row scales from it.
+Memorize one anchor: 1 Gbit/s moves about 8.6 TB per day at 80% efficiency (10.8 TB at full line rate), so 10 TB does not fit in a day, and every other row scales from it.
 
 ### Example 2: one stream across an ocean
 
@@ -280,7 +280,7 @@ Port 5432 is not refused but silently dropped, which points to filtering on the 
 > It falls linearly with RTT, so at the same loss rate a 70 ms path gets one seventieth of the throughput of a 1 ms path.
 
 > [!question]- found-net-10tb-day | Roughly how much data can a 1 Gbit/s link move per day?
-> About 10 TB at 80% efficiency, since 10 TB takes 27.8 hours.
+> About 8.6 TB at 80% efficiency (1 Gbit/s for 86,400 s is 10.8 TB at line rate), so 10 TB takes 27.8 hours and does not fit in a day.
 > Scale linearly from that anchor for other link speeds.
 
 > [!question]- found-net-cross-az | Why can cross-AZ traffic cost more than a cross-region migration?

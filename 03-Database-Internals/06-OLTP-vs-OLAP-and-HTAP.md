@@ -57,7 +57,7 @@ It fails for four separate reasons, and each one alone is often enough:
    A large aggregation uses parallel workers, large sort and hash memory and full-table scans, all of which compete with the latency-sensitive transactions the business depends on.
    The database cannot tell a revenue-critical checkout from a curious analyst.
 2. **Long snapshots.**
-   A one-hour analytical query holds an MVCC snapshot for an hour, so PostgreSQL cannot vacuum row versions newer than it, and tables and indexes bloat for every user; see [How a Database Works](01-How-a-Database-Works.md).
+   A one-hour analytical query holds an MVCC snapshot for an hour, so PostgreSQL cannot vacuum any row version that was updated or deleted after the snapshot was taken, and tables and indexes bloat for every user; see [How a Database Works](01-How-a-Database-Works.md).
 3. **The wrong layout.**
    A row store reads every column of every row for a three-column aggregate, and the B-tree indexes that make OLTP fast do not help scans.
 4. **The wrong scope.**

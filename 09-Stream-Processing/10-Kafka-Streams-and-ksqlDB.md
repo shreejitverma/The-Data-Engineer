@@ -186,7 +186,8 @@ orders.join(customers, (order, customer) -> new CountryAmount(customer.country()
 new KafkaStreams(builder.build(props), props).start();
 ```
 
-- The stream-table join requires `orders` and `customers` to be co-partitioned: same key, same partition count, same partitioner; otherwise the application fails its co-partitioning check at startup, and you must repartition one side first.
+- The stream-table join requires `orders` and `customers` to be co-partitioned: same key, same partition count, same partitioner.
+- The startup co-partitioning check compares only partition counts and fails the application if they differ; a different partitioner or key serialisation passes the check and silently loses joins, so repartition one side first in either case.
 - `selectKey` changes the key, so the following `groupByKey` writes through a repartition topic, doubling Kafka traffic for this stream.
 - Without a versioned store on `customers`, a replay joins each order with the customer row present at processing time, not at order time; with one, the join is timestamp-correct.
 - `suppress` emits exactly one record per country per minute, after stream time passes the window end plus 30 seconds.

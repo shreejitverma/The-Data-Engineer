@@ -289,7 +289,7 @@ Decisions are recorded in the platform (ship, iterate, abandon, with the rationa
 
 > [!question]- sd-experimentation-pre-exposure | Why must metrics count only events after first exposure?
 > Events before exposure cannot be caused by the treatment and add noise or bias.
-> In the example a 50.0 purchase before exposure would have doubled control revenue.
+> In the example counting a 50.0 purchase before exposure would have raised control revenue from 20.0 to 70.0, 3.5 times the true value.
 > First exposure per unit per experiment is the cut-off for every metric.
 
 > [!question]- sd-experimentation-scaling | How do you compute 40 metrics for 1,000 experiments every day?

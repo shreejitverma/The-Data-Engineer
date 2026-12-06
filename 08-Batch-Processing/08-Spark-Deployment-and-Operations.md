@@ -69,7 +69,7 @@ These commands are illustrative; the flags and configuration keys are from the S
 - **Client mode** runs the driver where you submit (a notebook, an orchestrator worker, an edge node); executors must be able to reach that host, and the job dies with it.
 - On YARN, `--master yarn` reads the ResourceManager address from `HADOOP_CONF_DIR`, and in cluster mode the driver's memory is `spark.driver.memory` while `spark.yarn.am.memory` sizes the ApplicationMaster only in client mode.
 - On Kubernetes, the driver pod creates executor pods with owner references, so deleting the driver pod deletes the executors; pod templates (`spark.kubernetes.driver.podTemplateFile`, `spark.kubernetes.executor.podTemplateFile`) carry node selectors, tolerations, sidecars and volumes that Spark settings do not cover.
-- The separate Apache Spark Kubernetes Operator project adds `SparkApp` and `SparkCluster` custom resources for declarative deployment on the same scheduler backend.
+- The separate Apache Spark Kubernetes Operator project adds `SparkApplication` (short name `sparkapp`) and `SparkCluster` custom resources for declarative deployment on the same scheduler backend.
 
 ### Dynamic allocation
 

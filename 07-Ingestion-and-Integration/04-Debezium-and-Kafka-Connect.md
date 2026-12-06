@@ -189,7 +189,7 @@ Two habits prevent most incidents: alert on retained WAL or binlog lag at the so
 
 ### Failover of the source database
 
-A logical replication slot historically lived only on the primary, so after failover to a replica the connector had no slot and needed a new snapshot.
+Before PostgreSQL 17, a logical replication slot was never copied to physical standbys (PostgreSQL 16 allows decoding on a standby, but only from a slot created there), so after failover to a replica the connector had no slot at its position and needed a new snapshot.
 PostgreSQL 17 added failover-enabled logical slots that are synchronized to standbys (`sync_replication_slots` and `synchronized_standby_slots`), and the Debezium PostgreSQL connector exposes this as `slot.failover` (default `false`).
 On managed services, check whether the provider supports slot synchronization before relying on it.
 

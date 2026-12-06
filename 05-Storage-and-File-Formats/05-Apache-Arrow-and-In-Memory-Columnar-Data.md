@@ -156,16 +156,22 @@ That fixed stride is what gives O(1) access and vectorized arithmetic that ignor
 ```python
 s = pa.array(["ab", None, "", "xyz"])
 v, offsets, data = s.buffers()
+print("offsets (int32):", np.frombuffer(offsets, dtype=np.int32)[:5].tolist())
+print("data bytes:", data.to_pybytes()[:5])
+
+sv = pa.array(["ab", None, "", "xyz", "a string longer than twelve bytes"], type=pa.string_view())
+bufs = sv.buffers()
+print("string_view buffers:", len(bufs), "| views buffer bytes:", bufs[1].size, "| data buffer bytes:", bufs[2].size)
 ```
 
 ```text
 offsets (int32): [0, 2, 2, 2, 5]
 data bytes: b'abxyz'
-string_view buffers: 3 | view struct size 16 bytes x 5 = 80 bytes
+string_view buffers: 3 | views buffer bytes: 80 | data buffer bytes: 33
 ```
 
 Value $i$ is `data[offsets[i]:offsets[i+1]]`: the null and the empty string both have zero length and are distinguished only by the validity bitmap.
-The `string_view` version of a five-string array has a 16-byte view per value plus a data buffer for the one string longer than 12 bytes.
+The `string_view` array adds a fifth, 33-byte string: it has a 16-byte view per value (5 x 16 = 80 bytes), and only that string, the one longer than 12 bytes, goes to the data buffer; the shorter ones are inlined in their views.
 
 ### Example 3: what is and is not zero-copy
 

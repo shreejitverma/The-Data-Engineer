@@ -80,6 +80,7 @@ Kafka records carry one timestamp whose meaning a topic sets with `message.times
 In the Kafka 4.4 documentation, `message.timestamp.after.max.ms` defaults to one hour, so a producer whose clock runs more than an hour ahead has its `CreateTime` records rejected, which makes a skewed producer visible as errors rather than as silent future-dated data.
 
 Keeping all three times is cheap and makes most incidents diagnosable: lag is ingestion time minus event time, backlog is processing time minus ingestion time, and incremental loads should key on ingestion time (which only moves forward on one clock) rather than on event time (which can arrive late).
+Ingestion time is stamped before the row commits, so with concurrent loaders a row stamped earlier can become visible after a later one has already been read; re-read an overlap window behind the mark and deduplicate, or key on a commit-ordered sequence such as an LSN or Kafka offset.
 Streaming engines formalize the event-time side with windows and watermarks, a watermark being the engine's estimate that no more events older than a given event time will arrive; [Windows, Watermarks and Late Data](../09-Stream-Processing/02-Windows-Watermarks-and-Late-Data.md) owns that machinery, and [Deduplication and Late-Arriving Data](../07-Ingestion-and-Integration/11-Deduplication-and-Late-Arriving-Data.md) covers batch handling of late rows.
 
 ### Ordering: what is guaranteed and what is not
@@ -338,7 +339,8 @@ Every script in this section ran twice with identical output.
 
 > [!question]- found-time-incremental-watermark | Why should an incremental batch load not use event time as its high-water mark?
 > Late events have event times below the mark already processed, so they are skipped forever.
-> Ingestion time or a source sequence number only moves forward on one clock, so nothing slips behind it.
+> Ingestion time only moves forward on one clock, but concurrent loaders can commit a row stamped earlier after a later one was read, so re-read an overlap window behind the mark and deduplicate.
+> A commit-ordered sequence such as an LSN or Kafka offset avoids even that gap.
 
 > [!question]- found-time-cross-partition-order | Does Kafka guarantee the order of events for one customer?
 > Only if all of that customer's events share a key and therefore a partition.

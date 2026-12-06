@@ -40,7 +40,7 @@ Most of the bugs here do not raise errors: a regex that does not match returns a
 | Task | DuckDB | PostgreSQL | Snowflake | BigQuery | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | Trim and case | `trim`, `lower` | same | same | same | normalize before comparing or joining |
-| Split on delimiter | `split_part(s, ',', n)`, `string_split` | `split_part`, `string_to_array` | `split_part`, `split` | `SPLIT(s, ',')[OFFSET(n)]` | indexes are 1-based except BigQuery `OFFSET` |
+| Split on delimiter | `split_part(s, ',', n)`, `string_split` | `split_part`, `string_to_array` | `split_part`, `split` | `SPLIT(s, ',')[OFFSET(n)]` | `split_part` is 1-based, as are DuckDB and PostgreSQL arrays; Snowflake `split(s, ',')[n]` and BigQuery `OFFSET` are 0-based |
 | Regex test | `regexp_matches` | `~` | `REGEXP_LIKE` | `REGEXP_CONTAINS` | anchor with `^...$` to validate a whole value |
 | Regex extract | `regexp_extract(s, re, group)` | `substring(s from re)`, `regexp_match` | `REGEXP_SUBSTR` | `REGEXP_EXTRACT` | DuckDB returns `''` on no match, PostgreSQL `NULL` |
 | Regex replace | `regexp_replace(s, re, r, 'g')` | same with `'g'` | `REGEXP_REPLACE` (all by default) | `REGEXP_REPLACE` (all) | first-only versus global differs by engine |

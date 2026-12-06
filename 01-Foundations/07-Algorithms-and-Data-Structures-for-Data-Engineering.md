@@ -132,7 +132,8 @@ Storing HLL sketches per day lets you compute distinct users for any date range 
 **t-digest** (Dunning and Ertl 2019) answers quantile queries by clustering values into weighted centroids that are kept small near the extremes and allowed to grow in the middle of the distribution.
 That shape spends accuracy where latency and size percentiles need it: p99 and p999 are far more accurate than p50 relative to how much the value can move.
 It has no worst-case guarantee, so when a provable rank error matters use a KLL sketch instead.
-DuckDB's `approx_quantile` is built on it; on the integers 0 to 999,999 it returns 989999.51 for p99 against an exact 989999.01, and 499999.5 for p50, from a bounded set of centroids instead of a million stored values.
+DuckDB's `approx_quantile` is built on it; on the integers 0 to 999,999 cast to `DOUBLE` it returns 989999.51 for p99 against an exact 989999.01, and 499999.5 for p50, from a bounded set of centroids instead of a million stored values.
+On the uncast `BIGINT` column the result keeps the input type, so the same query returns 990000 and 500000.
 Like HyperLogLog, per-partition digests merge, which is why time-series stores keep a digest per bucket rather than a precomputed p99 that cannot be combined.
 
 **Count-Min Sketch** (Cormode and Muthukrishnan 2005) keeps $d$ rows of $w$ counters, each row with its own hash; an insert increments one counter per row and a query returns the minimum across rows.
@@ -147,7 +148,8 @@ The full algorithm, virtual nodes and ring implementations are covered in The-Di
 The data-engineering angle is the cost of moving data.
 Adding the 11th node to 10 should move only $1/11 \approx 9.1\%$ of the keys; `mod n` moves $1 - 1/11 \approx 90.9\%$, because a key stays put only when $h \bmod 10 = h \bmod 11$ (Example 6).
 For a 100 TB store that is the difference between moving 9 TB and 91 TB across the network.
-Virtual nodes (many ring positions per physical node) are needed for both balance and minimal movement; with one position per node the arcs are uneven.
+The expected movement is $1/(n+1)$ even with one ring position per node, but the arcs are then uneven, so both the load and the fraction actually moved vary widely around that expectation.
+Virtual nodes (many ring positions per physical node) shrink that variance, which keeps load balanced and movement close to the expected minimum.
 Cassandra and DynamoDB-style stores use token rings this way.
 Kafka does not: a record's partition is a hash of its key modulo the partition count, so adding partitions to a topic changes the partition of existing keys and breaks per-key ordering across the change, which is why topics are created with enough partitions up front.
 
@@ -286,7 +288,8 @@ ring,   1 vnodes: moved 15.2% of keys (ideal 1/11 = 9.1%), max/mean load = 3.40
 ring, 100 vnodes: moved 9.0% of keys (ideal 1/11 = 9.1%), max/mean load = 1.17
 ```
 
-With 100 virtual nodes per node, the ring moves the theoretical minimum and keeps the most loaded node within 17% of the mean; with one position per node it moves more than necessary and one node carries 3.4 times the mean load.
+With 100 virtual nodes per node, the ring moves close to the expected 1/11 and keeps the most loaded node within 17% of the mean.
+With one position per node the expectation is the same, but uneven arcs made this run move 15.2% and left one node with 3.4 times the mean load.
 
 ## Pitfalls
 
@@ -339,7 +342,7 @@ With 100 virtual nodes per node, the ring moves the theoretical minimum and keep
 
 > [!question]- found-algo-consistent-hash | Adding an 11th node to 10, how much data moves with mod-N hashing versus consistent hashing?
 > Mod-N moves about 90.9% of keys, consistent hashing about 1/11 or 9.1%.
-> Virtual nodes are needed to get both that minimum movement and balanced load.
+> Virtual nodes do not change that expected fraction; they reduce its variance, so the actual movement stays near 1/11 and load stays balanced.
 
 > [!question]- found-algo-snapshot-diff | A source only provides daily full extracts. How do you derive inserts, updates and deletes efficiently?
 > Sort both snapshots by primary key and merge them with two pointers, or run a FULL OUTER JOIN on the key.

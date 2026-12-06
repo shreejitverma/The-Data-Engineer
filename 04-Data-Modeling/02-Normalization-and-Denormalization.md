@@ -285,7 +285,8 @@ The measured sizes sit within a few percent of the $\lceil \log_2(d) \rceil$ est
 > That makes it the right shape for systems that write and for integration layers that must absorb corrections in one place.
 
 > [!question]- model-norm-3nf-vs-bcnf | When can a 3NF table still violate BCNF?
-> When a non-key attribute determines part of a candidate key, so a determinant is not a superkey.
+> When an attribute set that is not a superkey determines part of a candidate key, which 3NF allows because the determined attribute is prime.
+> Example: with candidate keys (student, course) and (student, teacher), the dependency teacher -> course is allowed by 3NF but violates BCNF.
 > It needs overlapping composite candidate keys, which is rare in practice, so 3NF is the usual target.
 
 > [!question]- model-norm-observed-fd | Profiling shows product_id always determines unit_price. Should price move to the product table?

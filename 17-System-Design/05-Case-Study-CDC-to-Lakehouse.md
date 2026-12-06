@@ -196,9 +196,9 @@ stateDiagram-v2
     Clean --> WithDeletes: upsert commits add equality or position deletes
     WithDeletes --> WithDeletes: more commits, read amplification grows
     WithDeletes --> Clean: rewrite_data_files applies deletes
-    Clean --> Expired: snapshot expiry after retention
-    WithDeletes --> Expired: snapshot expiry after retention
-    Expired --> [*]: orphan cleanup removes files
+    Clean --> Expired: replaced and older than snapshot retention
+    WithDeletes --> Expired: replaced and older than snapshot retention
+    Expired --> [*]: expire_snapshots deletes files no snapshot references
 ```
 
 Compaction policy per table class:

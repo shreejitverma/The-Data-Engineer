@@ -60,7 +60,7 @@ Parquet and ORC compress each page or compression chunk independently after enco
 Two consequences:
 
 - **The codec sees easier data.**
-  Dictionary-encoded and bit-packed columns are already dense, so codecs gain little on them (the dictionary columns in [Parquet Deep Dive](03-Parquet-Deep-Dive.md) compressed by a factor of 1.0 to 1.6), and the codec's work concentrates on plain-encoded columns such as free text and high-cardinality numbers.
+  Dictionary-encoded and bit-packed columns are already dense, so codecs gain little on them (most dictionary columns in [Parquet Deep Dive](03-Parquet-Deep-Dive.md) compressed by a factor of 1.0 to 1.6, and the best, `l_linenumber`, by 2.26), and the codec's work concentrates on plain-encoded columns such as free text and high-cardinality numbers.
 - **Sorting helps more than a stronger codec.**
   Runs of similar values compress far better under any codec, which is why clustering a table often shrinks it more than switching from Snappy to zstd.
 
@@ -113,7 +113,6 @@ All examples ran on the Apple M3 Pro machine used throughout this section; codec
 ### Example 1: raw codec speed and ratio
 
 pyarrow 26.0.1's codec bindings (`pa.Codec(name, compression_level=...)`) on two 16 MiB inputs: the first 16 MiB of `lineitem` as CSV text, and the first 16 MiB of `l_extendedprice` cast to `DOUBLE` as raw little-endian bytes.
-Median of 5 runs (1 run for zstd 19 and Brotli 11).
 
 | Codec | Level | CSV ratio | CSV compress MB/s | CSV decompress MB/s | Doubles ratio | Doubles compress MB/s | Doubles decompress MB/s |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |

@@ -103,7 +103,7 @@ All three warehouses keep small per-block statistics and skip blocks that cannot
 The mechanism is identical and so is its weakness: if values of the filter column are spread randomly across blocks, every block's min-max range covers the predicate and nothing is skipped.
 Snowflake's documentation names the symptom: when a filter above the table scan removes many rows but partitions scanned stays close to partitions total, the data's organization does not match the query.
 The fixes are to load or rewrite data in an order correlated with common filters (time is the usual one), define clustering keys or sort keys, and filter directly on the stored column rather than on an expression of it.
-Example 1 shows a 50-fold difference in bytes read from the same data in two orders, using DuckDB and Parquet as a stand-in.
+Example 1 shows a roughly 150-fold difference in bytes read (337.5 MB against 2.2 MB) from the same data in two orders, using DuckDB and Parquet as a stand-in.
 Snowflake measures how well a table is ordered for given columns with clustering depth, the average number of overlapping micro-partitions; smaller is better.
 
 ### Caches

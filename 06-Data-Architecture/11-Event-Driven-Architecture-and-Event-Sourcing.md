@@ -212,14 +212,15 @@ That choice is a business definition, so it belongs in the read model for each a
 
 ### Example 4: optimistic concurrency on append
 
-Two writers both read account 1 at version 2 and both try to append version 3:
+Two writers both read account 1 at version 2 and both try to append version 3.
+A separate `account_events` table keeps this example runnable in the same session as Example 1:
 
 ```sql
-CREATE TABLE event_store (stream_id VARCHAR, version INTEGER, event_type VARCHAR,
-                          PRIMARY KEY (stream_id, version));
-INSERT INTO event_store VALUES ('acct-1', 1, 'AccountOpened'), ('acct-1', 2, 'MoneyDeposited');
-INSERT INTO event_store VALUES ('acct-1', 3, 'MoneyWithdrawn');
-INSERT INTO event_store VALUES ('acct-1', 3, 'MoneyWithdrawn');
+CREATE TABLE account_events (stream_id VARCHAR, version INTEGER, event_type VARCHAR,
+                             PRIMARY KEY (stream_id, version));
+INSERT INTO account_events VALUES ('acct-1', 1, 'AccountOpened'), ('acct-1', 2, 'MoneyDeposited');
+INSERT INTO account_events VALUES ('acct-1', 3, 'MoneyWithdrawn');
+INSERT INTO account_events VALUES ('acct-1', 3, 'MoneyWithdrawn');
 ```
 
 ```text

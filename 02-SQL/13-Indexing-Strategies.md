@@ -67,7 +67,7 @@ Rules that follow:
 - Order equality columns so that the index serves the most queries; selectivity of the leading column matters less than whether queries constrain it.
 - One composite index on `(a, b)` makes a separate index on `(a)` redundant, but not one on `(b)`.
 
-PostgreSQL 18 added B-tree skip scan, which relaxes the rule when the leading column has few distinct values: the executor runs one search per distinct leading value, which Example 2 shows as `Index Searches: 52`.
+PostgreSQL 18 added B-tree skip scan, which relaxes the rule when an unconstrained leading or middle column has few distinct values: the executor runs one search per distinct value of the skipped column, which Example 2 shows as `Index Searches: 52`.
 With a high-cardinality leading column, the skip scan would need too many searches and the planner falls back to a sequential scan.
 MySQL 8.0 has a similar skip-scan access method, but PostgreSQL 17 and earlier do not, and skip scan is always slower than a direct seek, so design for the leftmost prefix anyway.
 
@@ -108,7 +108,7 @@ Their scans are already fast and compressed, and their storage is immutable and 
   They only prune when data is sorted or clustered on the filter column, which makes sort order the main physical-design decision; see [Partitioning, Bucketing and Clustering](../05-Storage-and-File-Formats/07-Partitioning-Bucketing-and-Clustering.md) and [Parquet Deep Dive](../05-Storage-and-File-Formats/03-Parquet-Deep-Dive.md).
 - **DuckDB ART indexes.**
   DuckDB builds an Adaptive Radix Tree for every `PRIMARY KEY`, `UNIQUE` and `FOREIGN KEY` constraint and for explicit `CREATE INDEX`.
-  Its documentation says ART speeds up point and very selective queries (below about 0.1 percent of rows), is used for index scans only when it covers a single column with no expression, does not help joins, aggregations or sorts, and slows loads; it recommends creating indexes after bulk loading, and only when needed (Example 6).
+  Its documentation says ART speeds up point and very selective queries (below about 0.1 percent of rows), is used for index scans only when it covers a single column with no expression, does not help joins, aggregations or sorts, and slows loads; it recommends creating indexes after bulk loading, and only when needed (Example 8).
 - **Cloud warehouses.**
   Snowflake standard tables, BigQuery and Redshift prune with clustering keys, sort keys and partitioning rather than B-tree secondary indexes; their specialised lookup features, such as Snowflake search optimization and BigQuery search indexes, are separate services with their own cost.
   See [Snowflake Deep Dive](../12-Cloud-Data-Platforms/04-Snowflake-Deep-Dive.md) and [Amazon Redshift Deep Dive](../12-Cloud-Data-Platforms/06-Amazon-Redshift-Deep-Dive.md).
@@ -383,7 +383,8 @@ Sorting by `user_id` gets almost the same pruning with no index at all, and it a
 ## Interview questions
 
 > [!question]- sql-idx-leftmost-prefix | Which of these can use an index on (a, b, c) for a direct seek: WHERE a = 1, WHERE b = 2, WHERE a = 1 AND c = 3?
-> `a = 1` can, and so can `a = 1 AND c = 3`, but only the `a` part narrows the seek; `c` is then checked on each entry.
+> `a = 1` can, and so can `a = 1 AND c = 3`; before PostgreSQL 18 only the `a` part narrows the seek and `c` is checked on each entry.
+> PostgreSQL 18 skip scan can also seek on `c` by running one search per distinct `b` within `a = 1` when `b` has few distinct values.
 > `b = 2` alone cannot seek, because `b` is sorted only within each value of `a`; PostgreSQL 18 skip scan can still use the index if `a` has few distinct values.
 
 > [!question]- sql-idx-column-order | How do you order columns in a composite index for WHERE account_id = ? AND traded_at BETWEEN ? AND ?

@@ -81,7 +81,7 @@ PySpark code is testable like any Python code if transformations are pure functi
 - One `SparkSession` per test session (a `scope="session"` pytest fixture), because JVM start-up takes seconds.
 - `local[2]` rather than `local[1]`, so code that only works with one partition fails in tests.
 - Small `spark.sql.shuffle.partitions` (for example 2) so tests do not schedule 200 empty tasks per shuffle.
-- A fixed `spark.sql.session.timeZone` (for example UTC), so timestamp tests do not depend on the laptop.
+- A fixed `spark.sql.session.timeZone` (for example UTC) and a fixed `TZ` for the test process, so timestamp tests do not depend on the laptop; the session setting alone is not enough, because naive Python `datetime` values in test data are converted to `TimestampType` using the Python process's local time zone.
 - `pyspark.testing.assertDataFrameEqual` compares schema and rows and ignores row order by default; `assertSchemaEqual` checks schemas alone.
 - Test data built inline with an explicit DDL schema string, so a test documents its input.
 

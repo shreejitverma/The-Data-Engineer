@@ -162,10 +162,11 @@ for page_no, offset in enumerate(range(0, 10, 3)):
 ```
 
 ```text
-offset paging saw ids: [1, 2, 3, 5, 6, 7, 8, 9, 10] missing: [4]
+offset paging saw ids: [1, 2, 3, 5, 6, 7, 8, 9, 10, 2] missing: [4]
 ```
 
 Record 2 moved behind the current offset, every later record shifted left by one, and record 4 fell into the gap between pages.
+Record 2 was also returned a second time on the last page, so offset paging both skips and duplicates under concurrent updates.
 
 Part 2 extracts with keyset pagination, lands each page atomically, checkpoints after landing, and crashes after two pages.
 While it is down, record 2 changes again.

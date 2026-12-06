@@ -325,7 +325,10 @@ def total_by_currency(orders: pandera.typing.DataFrame[Order]) -> pd.Series:
 
 good = pd.DataFrame({"order_id": [1, 2], "currency": ["USD", "USD"], "amount": [1.5, 2.5]})
 print(total_by_currency(good).to_dict())
-total_by_currency(good.assign(currency=["USD", "XXX"]))
+try:
+    total_by_currency(good.assign(currency=["USD", "XXX"]))
+except pa.errors.SchemaError as exc:
+    print(f"rejected: {type(exc).__name__} - {exc}")
 ```
 
 ```text
