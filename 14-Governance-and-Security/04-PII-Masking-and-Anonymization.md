@@ -346,3 +346,4 @@ The last line is the operational catch: twenty modest queries spend a budget of 
 ## Related in the library
 
 - [The-Distinguished-Engineer: Structured Log Redaction and Preventing PII and Token Leaks](https://github.com/shreejitverma/The-Distinguished-Engineer/blob/main/20-API-Engineering/15-API-Authorization-and-OWASP-Security/Structured-Log-Redaction-and-Preventing-PII-and-Token-Leaks.md) - keeping PII and secrets out of application logs.
+- [The-Data-Scientist: Privacy-Preserving Data Science](https://github.com/shreejitverma/The-Data-Scientist/blob/main/17-ML-in-Production/07-Privacy-Preserving-Data-Science.md) - privacy techniques applied to analysis and model training; this note covers protecting data inside the platform.

@@ -282,3 +282,7 @@ A systematic diagnosis:
 - Evidence, [repository](https://github.com/evidence-dev/evidence); Lightdash, [repository](https://github.com/lightdash/lightdash).
 - [Dimensional Modeling](../04-Data-Modeling/03-Dimensional-Modeling.md) and [Wide Tables and One Big Table](../04-Data-Modeling/09-Wide-Tables-and-One-Big-Table.md) - the table shapes BI reads best.
 - [Real-Time OLAP Engines](../03-Database-Internals/10-Real-Time-OLAP-Engines.md) - when dashboards need sub-second answers on fresh event data.
+
+## Related in the library
+
+- [The-Data-Scientist: Dashboards and Data Apps](https://github.com/shreejitverma/The-Data-Scientist/blob/main/05-EDA-and-Visualization/08-Dashboards-and-Data-Apps.md) - dashboard design and code-based data apps; this note covers the engineering behind BI: access modes, performance, BI as code and metric drift.

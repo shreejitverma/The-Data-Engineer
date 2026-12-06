@@ -554,3 +554,7 @@ In a pipeline the tiebreaker should be an ingestion sequence number, as in [Dedu
 - [Metrics and Experimentation Data](../11-Analytics-Engineering/09-Metrics-and-Experimentation-Data.md) and [Semantic Layer and Metrics](../11-Analytics-Engineering/06-Semantic-Layer-and-Metrics.md) - where these metric definitions should live once they are agreed.
 - [SQL Practice Workbook](17-SQL-Practice-Workbook.md) - timed problems on streaks, overlap, top-N, dedup and growth.
 - Practice drills: the archived [Time Series Analysis in SQL Server](../90-Archive/DataCamp-SQL/Time-Series-Analysis-in-SQL-Server) and [PostgreSQL Summary Stats and Window Functions](../90-Archive/DataCamp-SQL/PostgreSQL-Summary-Stats-and-Window-Functions) courses.
+
+## Related in the library
+
+- [The-Data-Scientist: Funnels, Cohorts and Retention Analysis](https://github.com/shreejitverma/The-Data-Scientist/blob/main/16-Product-Analytics/02-Funnels-Cohorts-and-Retention-Analysis.md) - interpreting funnels and retention for product decisions; this note owns the SQL that computes them.

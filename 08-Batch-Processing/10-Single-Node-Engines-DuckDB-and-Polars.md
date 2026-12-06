@@ -370,3 +370,4 @@ The same answer from all three is the check that the optimization did not change
 
 - [The-Distinguished-Engineer: DuckDB from the Shell](https://github.com/shreejitverma/The-Distinguished-Engineer/blob/main/19-Shell-and-Unix-Engineering/09-Structured-Data-and-HTTP/DuckDB-from-the-Shell.md) - DuckDB over CSV, Parquet and remote files from the command line.
 - [The-Distinguished-Engineer: When to Stop Using Text Tools](https://github.com/shreejitverma/The-Distinguished-Engineer/blob/main/19-Shell-and-Unix-Engineering/09-Structured-Data-and-HTTP/When-to-Stop-Using-Text-Tools.md) - the point at which awk and sort give way to a columnar engine.
+- [The-Data-Scientist: Polars, DuckDB and Arrow](https://github.com/shreejitverma/The-Data-Scientist/blob/main/03-Python-Data-Stack/08-Polars-DuckDB-and-Arrow.md) - the analyst's introduction to the same engines and their APIs; this note covers internals, memory limits, spilling and when a single node beats a cluster.

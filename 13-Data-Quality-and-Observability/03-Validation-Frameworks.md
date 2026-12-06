@@ -422,3 +422,7 @@ A failed contract makes `validate_staging` fail, so with the default trigger rul
 - dbt, [unit tests](https://docs.getdbt.com/docs/build/unit-tests) - fixture-based tests inside dbt.
 - [Data Contracts](04-Data-Contracts.md) - what the rules in these frameworks should be agreed with producers.
 - [Data Observability](05-Data-Observability.md) - monitoring for the failures no one wrote a rule for.
+
+## Related in the library
+
+- [The-Data-Scientist: Data Validation and Contracts](https://github.com/shreejitverma/The-Data-Scientist/blob/main/04-Data-Acquisition-and-Wrangling/10-Data-Validation-and-Contracts.md) - validating a dataset inside an analysis; this note covers frameworks running inside production pipelines.
