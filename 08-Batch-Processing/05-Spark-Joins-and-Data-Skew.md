@@ -75,7 +75,7 @@ Both shuffle both sides by the join key.
 Sort-merge join then sorts each partition and merges two sorted streams; sorting is $O(n \log n)$ but spills gracefully, so it is the safe default for two large inputs.
 Shuffled hash join builds a hash table from one side of each partition and probes it with the other; it skips the sort but needs the build partition to fit in memory.
 AQE chooses SHJ when every post-shuffle partition of the build side is below `spark.sql.adaptive.maxShuffledHashJoinLocalMapThreshold` (default 0, meaning off unless you set it).
-Spark 4.3 moved the conversion into the separate rule described above but kept this threshold, so at default settings AQE still never converts a sort-merge join: the final plan stays `SortMergeJoin` until you raise the threshold, for example to `64MB`.
+Spark 4.3 moved the conversion into the separate rule described above but kept this threshold, so at default settings AQE still never converts a sort-merge join to a shuffled hash join: the final plan stays `SortMergeJoin` rather than `ShuffledHashJoin` until you raise the threshold, for example to `64MB`.
 
 ### What skew looks like
 
