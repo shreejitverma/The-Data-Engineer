@@ -6,7 +6,7 @@ status: solid
 prereqs: [apache-airflow-architecture]
 est_hours: 3
 aliases: [TaskFlow API, Airflow operators, Dynamic task mapping, Airflow assets, Deferrable operators, XCom]
-sources: [Apache Airflow 3.4 documentation - Dynamic Task Mapping https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/dynamic-task-mapping.html, Apache Airflow documentation - XComs https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/xcoms.html, Apache Airflow documentation - Assets https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/assets.html, Apache Airflow documentation - Asset-aware scheduling https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/asset-scheduling.html, Apache Airflow documentation - Event-driven scheduling https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/event-scheduling.html, Apache Airflow documentation - Best practices https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html, Examples parsed and run on Apache Airflow 3.4.0 with Task SDK 1.4.0 and apache-airflow-providers-standard 1.21.0]
+sources: [Apache Airflow 3.4 documentation - Dynamic Task Mapping https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/dynamic-task-mapping.html, Apache Airflow documentation - XComs https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/xcoms.html, Apache Airflow documentation - Assets https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/assets.html, Apache Airflow documentation - Asset-aware scheduling https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/asset-scheduling.html, Apache Airflow 3.4.0 release notes https://airflow.apache.org/docs/apache-airflow/stable/release_notes.html, Apache Airflow documentation - Event-driven scheduling https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/event-scheduling.html, Apache Airflow documentation - Best practices https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html, Examples parsed and run on Apache Airflow 3.4.0 with Task SDK 1.4.0 and apache-airflow-providers-standard 1.21.0]
 ---
 
 # Airflow DAG Authoring
@@ -162,7 +162,8 @@ A time schedule says when to run; an asset schedule says after which data has ch
 - **Mixing with time.**
   `AssetOrTimeSchedule` runs on a timetable and on asset updates; `AssetAndTimeSchedule` runs on the timetable only after the assets were updated.
 - **Event batching.**
-  Since 3.4, asset-triggered DAGs create one run per asset event by default; set `batch_asset_events=True` on the timetable (or the deployment-wide setting) to combine events that arrived before the run was created.
+  Since 3.4, single-asset schedules and `|` expressions (and `AssetOrTimeSchedule` and `PartitionedAssetTimetable`) create one run per asset event by default; set `batch_asset_events=True` on the timetable (or `[scheduler] batch_asset_events` for the deployment) to combine events that arrived before the run was created.
+  Schedules that need several events (`schedule=[asset_a, asset_b]`, `&` expressions and `RollupMapper` partitioned timetables) still batch by default and reject `batch_asset_events=False`.
 - **Aliases.**
   An `AssetAlias` lets a task decide at run time which asset it produced, for example one per partner, while downstream DAGs schedule on the alias.
 - **External events.**
@@ -289,7 +290,8 @@ The fix is to return chunks of 100 file paths (30 mapped instances) and set `max
 
 > [!question]- orch-dag-asset-semantics | A DAG has schedule=[a, b]. When does it run, and what changed in 3.4?
 > It runs after both a and b have been updated since its last run; `|` would make either sufficient.
-> Since 3.4 asset-triggered DAGs create one run per asset event by default unless batching is enabled on the timetable.
+> In 3.4 single-asset and `|` schedules switched to one run per asset event by default unless `batch_asset_events=True` is set.
+> This AND schedule is unchanged: it still batches its events into one run and rejects `batch_asset_events=False`.
 
 > [!question]- orch-dag-manual-ds | Why can ds and data_interval_start differ for the same timetable?
 > For scheduled interval-timetable runs the logical date is the interval start, but a manual run keeps the requested logical date and infers the interval as the last complete one ending at it.

@@ -350,7 +350,7 @@ ORDER BY x;
 | 3 |
 | 4 |
 
-Without the parentheses the `ORDER BY` and `LIMIT` would attach to the whole union and return one row.
+The parentheses are required: without them DuckDB rejects the query with `Parser Error: syntax error at or near "UNION"`, because `ORDER BY` and `LIMIT` may only follow the last branch, where they apply to the whole union.
 
 ## Pitfalls
 

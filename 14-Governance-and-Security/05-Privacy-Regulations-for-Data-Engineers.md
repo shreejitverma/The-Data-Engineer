@@ -6,7 +6,7 @@ status: solid
 prereqs: [pii-masking-and-anonymization]
 est_hours: 1.5
 aliases: [GDPR, CCPA, CPRA, HIPAA, DSAR, Data subject requests, Data residency, Records of processing]
-sources: [Regulation (EU) 2016/679 (GDPR) Articles 5 6 9 12 15 17 20 25 30 32 33 35 44-49 and 83 https://gdpr-info.eu/, Commission Implementing Decision (EU) 2023/1795 on the EU-US Data Privacy Framework (10 July 2023), EU General Court Case T-553/23 Latombe v Commission (3 September 2025) and appeal C-703/25 P, California Attorney General - CCPA overview https://oag.ca.gov/privacy/ccpa, California Privacy Protection Agency - CPI adjustments effective 1 January 2025 https://cppa.ca.gov/regulations/cpi_adjustment.html, California Civil Code 1798.140(d), 45 CFR 164.514 HIPAA de-identification and minimum necessary https://www.law.cornell.edu/cfr/text/45/164.514, 45 CFR 164.404 HIPAA breach notification to individuals, Examples executed on DuckDB v2.0.1]
+sources: [Regulation (EU) 2016/679 (GDPR) Articles 5 6 9 12 15 17 20 25 30 32 33 35 44-49 and 83 https://gdpr-info.eu/, Commission Implementing Decision (EU) 2023/1795 on the EU-US Data Privacy Framework (10 July 2023), EU General Court Case T-553/23 Latombe v Commission (3 September 2025) and appeal C-703/25 P, California Attorney General - CCPA overview https://oag.ca.gov/privacy/ccpa, California Privacy Protection Agency - CPI adjustments effective 1 January 2025 https://cppa.ca.gov/regulations/cpi_adjustment.html, California Civil Code 1798.140(d) and 1798.155(a), 45 CFR 164.514 HIPAA de-identification and minimum necessary https://www.law.cornell.edu/cfr/text/45/164.514, 45 CFR 164.404 HIPAA breach notification to individuals, Examples executed on DuckDB v2.0.1]
 ---
 
 # Privacy Regulations for Data Engineers
@@ -79,7 +79,7 @@ Consumer rights, as the California Attorney General summarizes them:
 - **Non-discrimination** for exercising these rights.
 
 Timelines: requests to know, delete and correct are answered within 45 calendar days, extendable by 45 more with notice; opt-out requests are honored as soon as feasibly possible and within 15 business days.
-The California Privacy Protection Agency, created by CPRA, enforces alongside the Attorney General; administrative fines are 2,663 dollars per violation and 7,988 dollars per intentional violation or violation involving consumers under 16, as adjusted from 1 January 2025.
+The California Privacy Protection Agency, created by CPRA, enforces alongside the Attorney General; administrative fines are up to 2,663 dollars per violation and up to 7,988 dollars per intentional violation or violation involving consumers the business knows are under 16, as adjusted from 1 January 2025.
 The engineering differences from GDPR are mostly the opt-out machinery: a consent and preference store that every downstream activation (ad audiences, reverse ETL to marketing tools) must check before sending data.
 
 ### HIPAA

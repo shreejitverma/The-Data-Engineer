@@ -6,7 +6,7 @@ status: solid
 prereqs: [dataops-principles]
 est_hours: 2
 aliases: [Pipeline monitoring, Pipeline observability, Data pipeline alerting]
-sources: [Prometheus documentation - Instrumentation best practices https://prometheus.io/docs/practices/instrumentation/, Prometheus documentation - When to use the Pushgateway https://prometheus.io/docs/practices/pushing/, Prometheus documentation - Unit testing for rules https://prometheus.io/docs/prometheus/latest/configuration/unit_testing_rules/, Prometheus documentation - Alertmanager inhibition https://prometheus.io/docs/alerting/latest/alertmanager/, OpenTelemetry documentation - Traces https://opentelemetry.io/docs/concepts/signals/traces/, Beyer et al. - Site Reliability Engineering ch. 6 Monitoring Distributed Systems, Examples executed with prometheus_client 0.26.0 and promtool 3.16.0 and DuckDB v2.0.1]
+sources: [Prometheus documentation - Instrumentation best practices https://prometheus.io/docs/practices/instrumentation/, Prometheus documentation - When to use the Pushgateway https://prometheus.io/docs/practices/pushing/, Prometheus Pushgateway README - not an aggregator or distributed counter https://github.com/prometheus/pushgateway/blob/master/README.md, Prometheus documentation - Unit testing for rules https://prometheus.io/docs/prometheus/latest/configuration/unit_testing_rules/, Prometheus documentation - Alertmanager inhibition https://prometheus.io/docs/alerting/latest/alertmanager/, OpenTelemetry documentation - Traces https://opentelemetry.io/docs/concepts/signals/traces/, Beyer et al. - Site Reliability Engineering ch. 6 Monitoring Distributed Systems, Examples executed with prometheus_client 0.26.0 and promtool 3.16.0 and DuckDB v2.0.1]
 ---
 
 # Monitoring, Logging and Alerting
@@ -15,7 +15,7 @@ sources: [Prometheus documentation - Instrumentation best practices https://prom
 
 - Monitor pipelines by what consumers experience: data freshness, completeness and correctness of published datasets, then by the run-level signals that explain them (status, duration, rows in and out, rejects, cost).
 - Alert on data age, not job status: a freshness alert on the watermark fires whether the job failed, hung, was never scheduled or succeeded on empty input.
-- Batch jobs are short-lived, so expose results as timestamps and counters that outlive the run (pushed to a Pushgateway or written to a run log), never as "is it running now" gauges.
+- Batch jobs are short-lived, so expose results as timestamps and last-run values that outlive the run (gauges pushed to a Pushgateway, or rows in a run log), never as "is it running now" gauges; the Pushgateway caches the last push instead of summing runs, so cumulative counters belong in long-lived scraped processes.
 - Logs are structured JSON with `run_id`, `dataset`, `partition` and `git_sha` on every line, so a bad number can be traced to the run, code and input that produced it.
 - Alert rules are code: test them with `promtool test rules`, attach a runbook, route to the owner, and inhibit downstream alerts when the upstream cause is already firing.
 - Track cost per run and per million rows beside health, because a regression that triples cost is an incident even when every row is correct.
@@ -51,7 +51,7 @@ flowchart LR
     subgraph Job[Pipeline run]
         T1[Extract] --> T2[Transform] --> T3[Validate] --> T4[Publish]
     end
-    Job -->|counters and timestamps| PG[Pushgateway or run log table]
+    Job -->|timestamps and last-run values| PG[Pushgateway or run log table]
     Job -->|JSON logs with run_id| LOGS[Log store]
     Job -->|spans per task| TR[Trace backend]
     Job -->|lineage events| OL[OpenLineage]
@@ -91,6 +91,8 @@ For batch jobs there are three patterns:
 - **Pushgateway.**
   The job pushes its final metrics before exiting, and Prometheus scrapes the gateway.
   Prometheus documents this for service-level batch jobs, those not tied to a particular machine, and warns that the gateway never forgets a series unless deleted, so push stable series such as last-success timestamps rather than per-run ones.
+  The gateway is a metrics cache, not an aggregator: each push replaces the cached values for its grouping key, so a counter or histogram created fresh in every run shows only the last run, and `increase()` or `rate()` over it measures the difference between two runs rather than either run.
+  Push last-run row counts, duration and cost as gauges, and keep counters and histograms in long-lived processes that are scraped directly.
 - **Long-running workers.**
   Streaming jobs and orchestrator components (Airflow, Dagster, Flink) run long enough to be scraped directly, and most expose Prometheus or OpenTelemetry metrics.
 - **Run log table.**
@@ -144,7 +146,8 @@ Cost levers themselves are covered in [Cloud Cost Optimization](../12-Cloud-Data
 
 ### Example 1: pipeline metrics in Prometheus format
 
-The script registers the run-level metrics from the table above for one daily run and prints the exposition that a Pushgateway or scrape would receive (prometheus_client 0.26.0).
+The script registers the run-level metrics from the table above after one daily run and prints the exposition that a long-lived worker or orchestrator exporter would serve to a scrape (prometheus_client 0.26.0).
+Counters and the histogram here only make sense in a process that outlives the run; a short-lived job pushing to a Pushgateway would replace them with last-run gauges, because each push overwrites the previous one.
 
 ```python
 from prometheus_client import CollectorRegistry, Counter, Gauge, Histogram, generate_latest
@@ -382,6 +385,7 @@ The window excludes the current row (`1 PRECEDING`), so an anomaly cannot pull i
 > [!question]- ops-monitoring-pushgateway | How do short-lived batch jobs get metrics into Prometheus, and what is the Pushgateway's caveat?
 > They push final metrics to a Pushgateway that Prometheus scrapes, or write a run log table.
 > The gateway keeps every series until deleted, so push stable series such as last-success timestamps, not per-run ones.
+> It is a cache, not an aggregator: each push replaces the last, so push per-run counts as gauges and leave counters to long-lived processes.
 
 > [!question]- ops-monitoring-cardinality | Why not label pipeline metrics with run_id or partition?
 > Each new value creates a new time series, so cardinality grows without bound and overloads the metrics backend.

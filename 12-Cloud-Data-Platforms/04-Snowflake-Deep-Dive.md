@@ -210,6 +210,7 @@ def billed_seconds(starts, auto_suspend):
     return billed, resumes
 
 starts = arrivals()
+print(f"queries={len(starts)} busy_seconds={len(starts) * QUERY_SECONDS}")
 for auto_suspend in [60, 300, 600, 3600]:
     b, r = billed_seconds(starts, auto_suspend)
     print(f"auto_suspend={auto_suspend:5d}s resumes={r:4d} billed_hours={b/3600:6.2f} "
@@ -227,7 +228,7 @@ auto_suspend= 3600s resumes=   1 billed_hours= 10.84 medium_credits= 43.35 utili
 On a Medium warehouse (4 credits per hour), the default 600-second auto-suspend bills 34.6 credits for 0.7 hours of actual work; 60 seconds bills 10.0.
 The cost of the short setting is 98 cold starts, each losing the local cache, so queries that rely on cached data run slower after every resume.
 For sparse BI traffic, 60 to 300 seconds is usually right; for a warehouse serving a steady stream of queries, suspension rarely triggers and the setting matters little.
-Run it with `uv run --with numpy python` (the first output line, the query count and busy seconds, comes from one extra `print`); the arrival process is an assumption, so replay your own `QUERY_HISTORY` instead for a real decision.
+Run it with `uv run --with numpy python`; the arrival process is an assumption, so replay your own `QUERY_HISTORY` instead for a real decision.
 
 ### Example 3: an incremental pipeline in Snowflake SQL (illustrative)
 

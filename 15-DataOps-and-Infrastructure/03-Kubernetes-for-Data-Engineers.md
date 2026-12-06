@@ -80,7 +80,7 @@ The settings that matter on Kubernetes, all from the Spark 4.3.0 documentation:
 | Dynamic allocation | `spark.dynamicAllocation.shuffleTracking.enabled=true` | Kubernetes has no external shuffle service, so Spark keeps executors that hold live shuffle data |
 | Graceful scale-down and spot | `spark.decommission.enabled`, `spark.storage.decommission.enabled`, `.shuffleBlocks.enabled`, `.rddBlocks.enabled` | A decommissioning executor migrates its blocks to peers instead of losing them |
 | Last-resort block storage | `spark.storage.decommission.fallbackStorage.path` (for example an `s3a://` path) | Blocks survive even when no peer can take them; Spark does not clean it up, so set a bucket TTL |
-| Shuffle disk that outlives a pod | `spark.kubernetes.executor.volumes.persistentVolumeClaim.<name>.options.claimName=OnDemand` with `spark.kubernetes.driver.ownPersistentVolumeClaim` and `reusePersistentVolumeClaim` | The driver owns per-executor PVCs and hands them to replacement executors, which can recover shuffle data |
+| Shuffle disk that outlives a pod | `spark.kubernetes.executor.volumes.persistentVolumeClaim.<name>.options.claimName=OnDemand` with `spark.kubernetes.driver.ownPersistentVolumeClaim`, `reusePersistentVolumeClaim` and `spark.shuffle.sort.io.plugin.class=org.apache.spark.shuffle.KubernetesLocalDiskShuffleDataIO` | The driver owns per-executor PVCs and hands them to replacement executors; PVC reuse alone only saves provisioning time, and the Kubernetes shuffle I/O plugin is what recovers the shuffle data left on the reused volume |
 | Spill and shuffle location | Volumes named `spark-local-dir-*` | Spark uses them as local directories instead of the container's writable layer |
 | Memory overhead | `spark.executor.memoryOverheadFactor` (default 0.10, or 0.40 for non-JVM jobs on Kubernetes), minimum `spark.executor.minMemoryOverhead` (384 MiB) | The pod's memory request is heap plus overhead; PySpark workers and native memory live in the overhead |
 | Pod details Spark has no setting for | `spark.kubernetes.{driver,executor}.podTemplateFile` | Tolerations, affinities, sidecars, init containers |
@@ -242,6 +242,7 @@ spec:
     spark.kubernetes.driver.ownPersistentVolumeClaim: "true"
     spark.kubernetes.driver.reusePersistentVolumeClaim: "true"
     spark.kubernetes.driver.waitToReusePersistentVolumeClaim: "true"
+    spark.shuffle.sort.io.plugin.class: "org.apache.spark.shuffle.KubernetesLocalDiskShuffleDataIO"
     spark.kubernetes.executor.volumes.persistentVolumeClaim.spark-local-dir-1.options.claimName: "OnDemand"
     spark.kubernetes.executor.volumes.persistentVolumeClaim.spark-local-dir-1.options.storageClass: "fast-ssd"
     spark.kubernetes.executor.volumes.persistentVolumeClaim.spark-local-dir-1.options.sizeLimit: "200Gi"
@@ -268,7 +269,7 @@ spec:
 
 Every block answers a concern from above.
 The image tag is a commit SHA, so a rerun of 1 March uses exactly the code that ran then.
-The driver is pinned to on-demand nodes and executors to spot, with decommissioning, driver-owned reusable PVCs named `spark-local-dir-1` (so Spark uses them for shuffle and spill) and an object-store fallback, so a reclaimed spot node costs a block migration rather than a stage recomputation.
+The driver is pinned to on-demand nodes and executors to spot, with decommissioning, driver-owned reusable PVCs named `spark-local-dir-1` (so Spark uses them for shuffle and spill) with the Kubernetes shuffle I/O plugin that recovers shuffle files from a reused PVC, and an object-store fallback, so a reclaimed spot node costs a block migration rather than a stage recomputation.
 Executor memory comes from Example 1's 5-core, non-JVM plan, so three executors fill a node.
 `restartPolicy` retries the whole application twice, which is only safe because the job overwrites its date partition; see [DataOps Principles](01-DataOps-Principles.md).
 The label key `capacity-type` is a placeholder; use whatever label your node provisioner sets for spot and on-demand capacity.

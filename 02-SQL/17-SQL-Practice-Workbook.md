@@ -514,7 +514,7 @@ ORDER BY code, year;
 | USA | 2015 |
 
 `INTERSECT` compares whole rows positionally, so the differently named columns `code` and `country_code` line up by position, not by name.
-OMN 2015 is missing because `populations` has no OMN row, and IND 2010 and JOR 2015 are missing because `economies` lacks them.
+OMN 2015 and IND 2010 are missing because `populations` has no rows for them, and JOR 2015 is missing because `economies` lacks it.
 
 ### Problem 11 - Unusually high-scoring matches (Core)
 
@@ -778,7 +778,8 @@ ORDER BY cal.day;
 | 2019-07-08 | 0 |
 | 2019-07-09 | 6 |
 
-The calendar drives the query, and the type filter sits in the `ON` clause; moving it to `WHERE` would remove the three zero days, because their `incident_type_id` is `NULL`.
+The calendar drives the query, and the type filter sits in the `ON` clause; moving it to `WHERE` would remove the three zero days.
+2019-07-07 has no incident row at all, so its `incident_type_id` is `NULL`, and 07-03 and 07-08 join only type-2 rows, which a `WHERE incident_type_id = 1` discards.
 In SQL Server the archive uses a persisted `dbo.Calendar` table, which is the right choice in a warehouse; `generate_series` is fine for ad hoc work.
 
 ### Problem 20 - Ride minutes by weekday and member type (Core)

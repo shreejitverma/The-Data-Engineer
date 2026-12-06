@@ -6,7 +6,7 @@ status: solid
 prereqs: [parquet-deep-dive]
 est_hours: 2
 aliases: [Arrow, Apache Arrow, Arrow Flight, Flight SQL, ADBC, Zero-copy]
-sources: [Apache Arrow Columnar Format specification https://arrow.apache.org/docs/format/Columnar.html, Apache Arrow Format Versioning and Stability https://arrow.apache.org/docs/format/Versioning.html, Apache Arrow Flight RPC https://arrow.apache.org/docs/format/Flight.html, Apache Arrow Flight SQL https://arrow.apache.org/docs/format/FlightSql.html, Apache Arrow ADBC repository README https://github.com/apache/arrow-adbc, Introducing ADBC (Arrow blog 2023-01-05) https://arrow.apache.org/blog/2023/01/05/introducing-arrow-adbc/, Apache Arrow PyCapsule Interface https://arrow.apache.org/docs/format/CDataInterface/PyCapsuleInterface.html, Apache Spark configuration reference (Spark 4.3) https://spark.apache.org/docs/latest/configuration.html, Examples executed with pyarrow 26.0.1 and pandas 3.1.2 and polars 2.2.0 and DuckDB 2.0.1]
+sources: [Apache Arrow Columnar Format specification https://arrow.apache.org/docs/format/Columnar.html, Apache Arrow Format Versioning and Stability https://arrow.apache.org/docs/format/Versioning.html, Apache Arrow Flight RPC https://arrow.apache.org/docs/format/Flight.html, Apache Arrow Flight SQL https://arrow.apache.org/docs/format/FlightSql.html, Apache Arrow ADBC repository README https://github.com/apache/arrow-adbc, Introducing ADBC (Arrow blog 2023-01-05) https://arrow.apache.org/blog/2023/01/05/introducing-arrow-adbc/, Apache Arrow PyCapsule Interface https://arrow.apache.org/docs/format/CDataInterface/PyCapsuleInterface.html, Apache Spark configuration reference (Spark 4.3) https://spark.apache.org/docs/latest/configuration.html, PySpark 4.3 user guide - Arrow in PySpark https://spark.apache.org/docs/latest/api/python/tutorial/sql/arrow_pandas.html, Examples executed with pyarrow 26.0.1 and pandas 3.1.2 and polars 2.2.0 and DuckDB 2.0.1]
 ---
 
 # Apache Arrow and In Memory Columnar Data
@@ -121,7 +121,7 @@ flowchart LR
 
 ### Arrow in Spark, pandas and Polars
 
-- **Spark**: `toPandas()`, `createDataFrame(pandas_df)` and pandas UDFs move data between the JVM and Python as Arrow batches when `spark.sql.execution.arrow.pyspark.enabled` is on (it inherits `spark.sql.execution.arrow.enabled`, which defaults to `true` in the Spark 4.3 configuration reference); batches hold up to `spark.sql.execution.arrow.maxRecordsPerBatch` = 10,000 rows, and `spark.sql.execution.pythonUDF.arrow.enabled` (default `true`) applies Arrow to regular Python UDFs too.
+- **Spark**: `toPandas()` and `createDataFrame(pandas_df)` move data between the JVM and Python as Arrow batches when `spark.sql.execution.arrow.pyspark.enabled` is on (it inherits `spark.sql.execution.arrow.enabled`, which defaults to `true` in the Spark 4.3 configuration reference), while pandas UDFs always use Arrow and need no setting; batches hold up to `spark.sql.execution.arrow.maxRecordsPerBatch` = 10,000 rows, and `spark.sql.execution.pythonUDF.arrow.enabled` (default `true`) applies Arrow to regular Python UDFs too.
 - **pandas**: pandas 3's default string dtype is Arrow-backed when PyArrow is installed, and `pd.ArrowDtype` makes every column Arrow-backed, so conversion from Arrow is nearly free.
 - **Polars**: built on Arrow memory; `pl.from_arrow` and `to_arrow` share numeric buffers.
 - **DuckDB**: queries Arrow tables, datasets and record-batch readers in place, and returns Arrow with `.to_arrow_table()` or `.to_arrow_reader()` in the 2.x Python API.

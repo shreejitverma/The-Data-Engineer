@@ -301,7 +301,7 @@ A job checkpoints every 60 seconds; the 99th-percentile checkpoint duration is 4
 
 > [!question]- stream-eos-idempotent-vs-txn | When would you choose an idempotent sink over a transactional one?
 > When the target supports upserts by a deterministic key and you need low latency, because results are visible immediately rather than at checkpoint completion.
-> Choose a transactional sink for append-only targets such as Kafka topics or files, where writes cannot be made idempotent.
+> Choose a transactional sink for append-only targets such as Kafka topics, where writes cannot be made idempotent, and for files when you cannot derive deterministic file names from the checkpoint or batch id.
 
 > [!question]- stream-eos-side-effects | A Flink job with exactly-once checkpointing sends an email in a map function. How many emails does a customer get after a failure?
 > Possibly more than one.

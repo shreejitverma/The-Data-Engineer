@@ -6,7 +6,7 @@ status: solid
 prereqs: [modern-data-stack-reference-architectures]
 est_hours: 3
 aliases: [AWS data stack, AWS Glue, Amazon EMR, Lake Formation, Amazon Athena]
-sources: [AWS Glue documentation - Worker types https://docs.aws.amazon.com/glue/latest/dg/worker-types.html, AWS Glue release notes (Glue 6.0) https://docs.aws.amazon.com/glue/latest/dg/release-notes.html, AWS Glue pricing (checked 2026-12-06) https://aws.amazon.com/glue/pricing/, Amazon EMR release guide emr-7.14.0 https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-7140-release.html, Amazon EMR pricing https://aws.amazon.com/emr/pricing/, Amazon Athena pricing https://aws.amazon.com/athena/pricing/, Amazon Athena engine versions https://docs.aws.amazon.com/athena/latest/ug/engine-versions.html, AWS Lake Formation - Tag-based access control https://docs.aws.amazon.com/lake-formation/latest/dg/tag-based-access-control.html, AWS Lake Formation - Data filtering https://docs.aws.amazon.com/lake-formation/latest/dg/data-filtering.html, AWS Step Functions - Choosing workflow type https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html, Amazon MWAA - Airflow versions https://docs.aws.amazon.com/mwaa/latest/userguide/airflow-versions.html, Amazon S3 Tables https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables.html, Amazon MSK supported Kafka versions https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html, Amazon SageMaker Unified Studio GA 2025-03-13 https://aws.amazon.com/about-aws/whats-new/2025/03/amazon-sagemaker-unified-studio-generally-available/]
+sources: [AWS Glue documentation - Worker types https://docs.aws.amazon.com/glue/latest/dg/worker-types.html, AWS Glue release notes (Glue 6.0) https://docs.aws.amazon.com/glue/latest/dg/release-notes.html, AWS Glue pricing (checked 2026-12-06) https://aws.amazon.com/glue/pricing/, AWS Glue 6.0 30 percent price reduction (2026-08-21) https://aws.amazon.com/about-aws/whats-new/2026/08/aws-glue-6-0-price-reduction-iceberg-v3/, Amazon EMR release guide emr-7.14.0 https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-7140-release.html, Amazon EMR pricing https://aws.amazon.com/emr/pricing/, Amazon Athena pricing https://aws.amazon.com/athena/pricing/, Amazon Athena engine versions https://docs.aws.amazon.com/athena/latest/ug/engine-versions.html, AWS Lake Formation - Tag-based access control https://docs.aws.amazon.com/lake-formation/latest/dg/tag-based-access-control.html, AWS Lake Formation - Data filtering https://docs.aws.amazon.com/lake-formation/latest/dg/data-filtering.html, AWS Step Functions - Choosing workflow type https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html, Amazon MWAA - Airflow versions https://docs.aws.amazon.com/mwaa/latest/userguide/airflow-versions.html, Amazon S3 Tables https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables.html, Amazon MSK supported Kafka versions https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html, Amazon SageMaker Unified Studio GA 2025-03-13 https://aws.amazon.com/about-aws/whats-new/2025/03/amazon-sagemaker-unified-studio-generally-available/]
 ---
 
 # AWS Data Services
@@ -47,7 +47,7 @@ This note maps services to data-platform decisions; object-store behavior for la
 | Catalog | Glue Data Catalog | Hive-compatible and Iceberg REST catalog for Athena, EMR, Glue, Redshift Spectrum | First 1 million objects and 1 million requests per month free | Per 100,000 objects and per million requests beyond that |
 | Govern | Lake Formation | Fine-grained grants, LF-tags, data filters, cross-account sharing | Filters apply to `SELECT`; cross-account via AWS RAM | No separate charge for permissions |
 | Process, SQL | Athena | Interactive and scheduled SQL on the lake | Engine version 3 (built from Trino and Presto) | $5 per TB scanned, 10 MB minimum per query; or capacity reservations at $0.30 per DPU-hour |
-| Process, Spark serverless | AWS Glue ETL | Serverless Spark jobs, crawlers, Glue Data Quality | Glue 6.0 is the default (Spark 4.1.1, Python 3.13); 1 DPU = 4 vCPU and 16 GB | $0.44 per DPU-hour, Flex $0.29, per-second billing, 1-minute minimum |
+| Process, Spark serverless | AWS Glue ETL | Serverless Spark jobs, crawlers, Glue Data Quality | Glue 6.0 is the default (Spark 4.1.1, Python 3.13); 1 DPU = 4 vCPU and 16 GB | Glue 6.0 Spark jobs $0.308 per DPU-hour ($0.277 Graviton), Flex $0.203; Glue 5.1 and earlier $0.44, Flex $0.29 (us-east-1); per-second billing, 1-minute minimum |
 | Process, Spark managed | Amazon EMR on EC2, on EKS, Serverless | Control over Spark, Flink, Trino, Hive versions and tuning | emr-7.14.0 (2026-09-08) ships Spark 3.5.8, Flink 1.20.0, Trino 479, Iceberg 1.10.1 | EC2 or EKS capacity plus an EMR fee; Serverless per vCPU-hour and GB-hour |
 | Process, functions | Lambda | Event-driven glue: file arrival, small transforms | 15-minute maximum run time | Per request and GB-second |
 | Serve, warehouse | Redshift (provisioned RA3 or RG, Serverless) | BI concurrency, star schemas, materialized views | See [Amazon Redshift Deep Dive](06-Amazon-Redshift-Deep-Dive.md) | Node-hours, or RPU-hours with a 60-second minimum |
@@ -66,7 +66,8 @@ Prices above are the rates shown on each AWS pricing page's worked examples on 2
 - **ETL jobs.**
   Serverless Spark (and Python shell jobs) billed per DPU-hour, with per-second billing and a 1-minute minimum since Glue 2.0.
   Worker types run from G.1X (1 DPU, 4 vCPU, 16 GB) through G.16X (16 DPU), plus memory-optimized R types and, from Glue 6.0, Graviton variants.
-  Flex execution runs non-urgent jobs on spare capacity at a lower rate ($0.29 versus $0.44 per DPU-hour in the pricing page examples), at the cost of possible start delays.
+  Glue 6.0 cut the Spark job rate by 30%, from $0.44 to $0.308 per DPU-hour in us-east-1 ($0.277 on Graviton workers); jobs pinned to Glue 5.1 or earlier keep the old rate, so upgrading the version is itself a cost lever.
+  Flex execution runs non-urgent jobs on spare capacity at a lower rate ($0.203 versus $0.308 per DPU-hour on Glue 6.0, $0.29 versus $0.44 before), at the cost of possible start delays.
 - **Data Quality and DataBrew.**
   Rules-based checks inside Glue jobs and a visual preparation tool; useful, but they lock checks into Glue.
 
@@ -163,11 +164,11 @@ Design notes:
 ### Example 1: pricing one daily batch transform three ways
 
 Each day a job reads 400 GB of new compressed Parquet plus a 20 GB dimension and writes a result.
-Rates are those on the AWS pricing pages on 2026-12-06; the job shapes are assumptions to be replaced by measurements.
+Rates are those on the AWS pricing pages on 2026-12-06 for us-east-1 (Glue 6.0 x86 workers); the job shapes are assumptions to be replaced by measurements.
 
 ```python
 DAYS = 30
-GLUE_RATE, FLEX_RATE, ATHENA_PER_TB = 0.44, 0.29, 5.00
+GLUE_RATE, FLEX_RATE, ATHENA_PER_TB = 0.308, 0.203, 5.00
 
 glue_dpu_hours = 10 * 0.5
 glue = glue_dpu_hours * GLUE_RATE * DAYS
@@ -183,13 +184,13 @@ print(f"Athena without partition pruning, a year of history: {hist_tb:.1f} TB/da
 ```
 
 ```text
-Glue standard: 5.0 DPU-hours/day -> $66.00/month
-Glue Flex:     5.0 DPU-hours/day -> $43.50/month
+Glue standard: 5.0 DPU-hours/day -> $46.20/month
+Glue Flex:     5.0 DPU-hours/day -> $30.45/month
 Athena CTAS:   0.42 TB scanned/day -> $63.00/month
 Athena without partition pruning, a year of history: 146.0 TB/day -> $21,900.00/month
 ```
 
-At this volume the engines cost about the same; the decision rests on latency, skills and operational fit.
+At this volume the engines cost the same order of magnitude ($30 to $63 a month); the decision rests on latency, skills and operational fit.
 The last line is the real lesson: one missing partition filter turns a $63 job into a $21,900 one, because Athena bills what it scans.
 Glue's cost follows runtime instead, so an inefficient job there shows up as more DPU-hours, which is easier to notice but just as real.
 

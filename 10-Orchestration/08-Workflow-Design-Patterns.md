@@ -6,7 +6,7 @@ status: solid
 prereqs: [orchestration-fundamentals]
 est_hours: 2
 aliases: [Fan-out fan-in, Write-audit-publish orchestration, Quarantine table, Dead-letter queue, Branching]
-sources: [Apache Airflow 3.4 documentation - Dynamic Task Mapping https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/dynamic-task-mapping.html, Apache Airflow documentation - Release notes https://airflow.apache.org/docs/apache-airflow/stable/release_notes.html, Apache Airflow documentation - Deadline Alerts https://airflow.apache.org/docs/apache-airflow/stable/howto/deadline-alerts.html, Dagster documentation - Asset checks https://dagster.io/docs/guides/test/asset-checks, Prefect documentation - Transactions https://www.prefect.io/docs/v3/advanced/transactions, Examples parsed on Apache Airflow 3.4.0 and executed on DuckDB v2.0.1]
+sources: [Apache Airflow 3.4 documentation - Dynamic Task Mapping https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/dynamic-task-mapping.html, Apache Airflow documentation - Release notes https://airflow.apache.org/docs/apache-airflow/stable/release_notes.html, Apache Airflow 3.4 documentation - Dags and trigger rules https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html, Apache Airflow documentation - Deadline Alerts https://airflow.apache.org/docs/apache-airflow/stable/howto/deadline-alerts.html, Dagster documentation - Asset checks https://dagster.io/docs/guides/test/asset-checks, Prefect documentation - Transactions https://www.prefect.io/docs/v3/advanced/transactions, Examples parsed on Apache Airflow 3.4.0 and executed on DuckDB v2.0.1]
 ---
 
 # Workflow Design Patterns
@@ -276,7 +276,8 @@ In production the staging name should come from `data_interval_start` rather tha
 A nightly job extracts from 40 regional databases and builds a global sales table.
 One region's database is in maintenance.
 If finance consumes the table for consolidated revenue, the fan-in must require all 40 (`all_success`) and the deadline alert fires; publishing 39 regions would understate revenue silently.
-If marketing consumes it for trend dashboards, the pipeline can publish 39 regions with `none_failed_min_one_success`-style tolerance, record `regions_loaded = 39` in a completeness table, and show the gap on the dashboard.
+If marketing consumes it for trend dashboards, the pipeline can publish 39 regions with an `all_done_min_one_success` fan-in, record `regions_loaded = 39` in a completeness table, and show the gap on the dashboard.
+`none_failed_min_one_success` would not do here: it tolerates skipped upstreams, not failed ones, so the failed region marks the fan-in `upstream_failed` and nothing is published.
 The same DAG can serve both by publishing two assets with different completeness contracts.
 
 ## Pitfalls

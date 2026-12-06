@@ -372,7 +372,7 @@ WITH flagged AS (
   FROM events
 ), numbered AS (
   SELECT *, SUM(is_new_session) OVER (PARTITION BY user_id ORDER BY ts
-                                      ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS session_no
+                                      RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS session_no
   FROM flagged
 )
 SELECT user_id, session_no, MIN(ts) AS session_start, MAX(ts) AS session_end,
@@ -391,7 +391,8 @@ ORDER BY user_id, session_no;
 
 **Pattern:** sessionization, a gaps-and-islands variant on timestamps.
 The first event of each user has `LAG = NULL`, the comparison is `UNKNOWN`, and the `ELSE 1` branch correctly starts a session.
-Use a `ROWS` frame for the running sum so two events with the same timestamp do not share a session number by accident.
+Keep the `RANGE` frame (the default) for the running sum: two events with the same timestamp are peers, so both get the same session number whatever order `LAG` saw them in.
+A `ROWS` frame over `ORDER BY ts` can split them, because the tie order in the running sum need not match the tie order in `LAG`, and the event flagged 0 can land in the previous session; with `ROWS`, add a unique event id to both `ORDER BY` clauses.
 The follow-up is usually "do this in streaming", where the answer is a session window with a gap of 30 minutes; see [Windows, Watermarks and Late Data](../09-Stream-Processing/02-Windows-Watermarks-and-Late-Data.md).
 
 ### Problem 10 (medium): ordered funnel conversion
@@ -611,7 +612,7 @@ GROUP BY room ORDER BY room;
 
 **Pattern:** interval packing and an event sweep.
 Comparing each start with the running maximum of all previous ends, not just the previous row's end, handles an interval swallowed by an earlier long one.
-`>=` merges intervals that touch (10:00 to 11:00 and 11:00 to 11:30); use `>` if touching bookings should stay separate.
+`>=` merges intervals that touch (09:30 to 11:00 and 11:00 to 11:30); use `>` if touching bookings should stay separate.
 In the sweep, ordering by `delta` puts the `-1` before the `+1` at 11:00, so a booking that ends as another starts does not count as overlap; flip the order and the peak would still be 2 here but would be wrong for back-to-back bookings in general.
 
 ### Problem 15 (hard): everyone under a manager, with depth and path

@@ -36,7 +36,8 @@ Each of those has a different cause, a different owner and a different check.
 Dimensions are a shared vocabulary that splits the vague complaint into categories, and each category maps to a family of tests.
 
 The most widely used list comes from the DAMA UK working group (2013): completeness, uniqueness, timeliness, validity, accuracy and consistency.
-ISO/IEC 25012 defines a larger model of 15 characteristics, split into inherent ones (properties of the data itself, such as accuracy, completeness, consistency, credibility and currentness) and system-dependent ones (properties of how a system stores and serves it, such as availability and recoverability).
+ISO/IEC 25012 defines a larger model of 15 characteristics seen from two points of view: inherent (properties of the data itself) and system-dependent (properties of how a system stores and serves it).
+Five are purely inherent (accuracy, completeness, consistency, credibility and currentness), three are purely system-dependent (availability, portability and recoverability), and seven belong to both (accessibility, compliance, confidentiality, efficiency, precision, traceability and understandability).
 Wang and Strong (1996) surveyed data consumers and grouped their concerns into intrinsic, contextual, representational and accessibility categories; their main finding is in the paper's title: consumers care about far more than accuracy.
 The six DAMA dimensions are what interviewers expect, and they cover the inherent properties that a pipeline can test.
 
@@ -311,8 +312,8 @@ Blocking versus warning is developed in [Data Testing Strategies](02-Data-Testin
 > Contracts, ownership and checks at the producer boundary move the cost back to where the fix is cheapest.
 
 > [!question]- dq-dims-iso25012 | How does ISO/IEC 25012 differ from the six DAMA dimensions?
-> ISO/IEC 25012 defines 15 characteristics, split into inherent and system-dependent ones.
-> It adds properties such as credibility, availability and recoverability that depend on the serving system.
+> ISO/IEC 25012 defines 15 characteristics across two points of view: 5 purely inherent, 3 purely system-dependent and 7 that are both.
+> It adds inherent properties such as credibility, and system-dependent ones such as availability, portability and recoverability that depend on the serving system.
 > The DAMA six are a subset focused on what a pipeline can test.
 
 ## Further reading

@@ -6,7 +6,7 @@ status: solid
 prereqs: [schema-evolution-and-compatibility, data-testing-strategies]
 est_hours: 2
 aliases: [Data contract, ODCS, Open Data Contract Standard, Producer-consumer agreement]
-sources: [Bitol - Open Data Contract Standard v3.2.0 https://github.com/bitol-io/open-data-contract-standard, ODCS reader site https://bitol-io.github.io/open-data-contract-standard/latest/, dbt documentation - Model contracts https://docs.getdbt.com/docs/mesh/govern/model-contracts, Soda v4 Contract Language reference https://docs.soda.io/soda-v4/reference/contract-language-reference, Chad Sanderson and Mark Freeman - Data Contracts - Developing Production-Grade Pipelines at Scale (O'Reilly 2025), Examples executed with Python 3 and duckdb 2.0.1 and PyYAML]
+sources: [Bitol - Open Data Contract Standard v3.2.0 https://github.com/bitol-io/open-data-contract-standard, ODCS reader site https://bitol-io.github.io/open-data-contract-standard/latest/, dbt documentation - Model contracts https://docs.getdbt.com/docs/mesh/govern/model-contracts, Soda v4 Contract Language reference https://docs.soda.io/soda-v4/reference/contract-language-reference, Chad Sanderson and Mark Freeman and B.E. Schmidt - Data Contracts - Developing Production-Grade Pipelines at Scale (O'Reilly 2025), Examples executed with Python 3 and duckdb 2.0.1 and PyYAML]
 ---
 
 # Data Contracts
@@ -427,7 +427,7 @@ A reasoned plan:
 - Bitol, [Open Data Contract Standard](https://github.com/bitol-io/open-data-contract-standard) - the vendor-neutral contract format, v3.2.0 at the time of writing.
 - dbt, [Model contracts](https://docs.getdbt.com/docs/mesh/govern/model-contracts) - preflight checks and breaking-change detection for dbt models.
 - Soda, [Contract Language reference (v4)](https://docs.soda.io/soda-v4/reference/contract-language-reference) - a contract format compiled to warehouse checks.
-- Chad Sanderson and Mark Freeman, Data Contracts: Developing Production-Grade Pipelines at Scale (O'Reilly, 2025) - the organizational case and rollout patterns.
+- Chad Sanderson, Mark Freeman and B.E. Schmidt, Data Contracts: Developing Production-Grade Pipelines at Scale (O'Reilly, 2025) - the organizational case and rollout patterns.
 - [Schema Evolution and Compatibility](../05-Storage-and-File-Formats/14-Schema-Evolution-and-Compatibility.md) - backward, forward and full compatibility rules.
 - [SLAs, SLOs and Data Incident Management](08-SLAs-SLOs-and-Data-Incident-Management.md) - turning the contract's service levels into measured objectives.
 
