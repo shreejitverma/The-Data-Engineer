@@ -72,6 +72,7 @@ Then open the folder as a vault; details are in [tools/obsidian/README.md](tools
 python3 tools/vault.py check --strict-siblings   # conventions, links, cards, generated indexes
 python3 tools/vault.py index                     # regenerate tables, learning paths and the canvas
 python3 -m unittest discover -s tools/tests -t .
+uv run ruff check . && uv run ruff format --check .   # ruff pinned in pyproject.toml, same as CI
 ```
 
 The original DataCamp SQL course exercises live in [90-Archive/DataCamp-SQL](90-Archive/DataCamp-SQL) and serve as drills for the SQL section.
