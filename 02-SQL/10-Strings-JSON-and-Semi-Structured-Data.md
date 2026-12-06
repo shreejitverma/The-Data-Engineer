@@ -455,3 +455,7 @@ File-level concerns of JSON as a storage format are in [Row-Oriented Formats: CS
 - [SQL Dialects Compared](16-SQL-Dialects-Compared.md) for translating these functions between engines.
 - [Unstructured Data Processing](../16-ML-and-AI-Data-Engineering/03-Unstructured-Data-Processing.md) for documents, text and media beyond JSON.
 - Practice drills: the archived [Functions for Manipulating Data in SQL Server](../90-Archive/DataCamp-SQL/Functions-for-Manipulating-Data-in-SQL-Server) course, especially `Working With Strings.sql` and `3.Parsing and Manipulating Text.sql` (T-SQL syntax).
+
+## Related in the library
+
+- [The-Data-Scientist: Text Cleaning and Regular Expressions](https://github.com/shreejitverma/The-Data-Scientist/blob/main/04-Data-Acquisition-and-Wrangling/08-Text-Cleaning-and-Regular-Expressions.md) - Unicode normalization and regex cleaning in Python.

@@ -213,3 +213,4 @@ A streaming or platform role may still want to see Kafka or Spark, in which case
 
 - [The-Quant-Prep: Research Case Studies and Take-Homes](https://github.com/shreejitverma/The-Quant-Prep/blob/main/13-Interview-Playbook/08-Research-Case-Studies-and-Take-Homes.md) - the take-home loop, data checks and write-up skeleton for research take-homes, applied in finance.
 - [The-Distinguished-Engineer: Multi-Gigabyte Pipeline project](https://github.com/shreejitverma/The-Distinguished-Engineer/blob/main/19-Shell-and-Unix-Engineering/26-Projects/Project-Multi-Gigabyte-Pipeline.md) - a shell-based data pipeline project for practice.
+- [The-Data-Scientist: Take-Home Assignments and Presentations](https://github.com/shreejitverma/The-Data-Scientist/blob/main/18-Interview-Playbook/06-Take-Home-Assignments-and-Presentations.md) - data science take-homes and presenting results.

@@ -326,3 +326,7 @@ A reasoned review of a pipeline that loads EU customer events into a warehouse i
 - [45 CFR 164.514](https://www.law.cornell.edu/cfr/text/45/164.514) - HIPAA de-identification and minimum necessary.
 - [Data Retention and Deletion](06-Data-Retention-and-Deletion.md) - physical deletion in lakes, backups and time travel.
 - [PII, Masking and Anonymization](04-PII-Masking-and-Anonymization.md) - pseudonymization versus anonymization.
+
+## Related in the library
+
+- [The-Data-Scientist: Ethics, Privacy and Responsible Data Science](https://github.com/shreejitverma/The-Data-Scientist/blob/main/01-Foundations-and-Workflow/06-Ethics-Privacy-and-Responsible-Data-Science.md) - purpose limitation, minimization and re-identification risk for analysts.

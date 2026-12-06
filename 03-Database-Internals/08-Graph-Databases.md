@@ -275,3 +275,4 @@ Graph engines and SQL/PGQ path modes (`ANY SHORTEST`, `ANY`, trail and acyclic s
 ## Related in the library
 
 - [Graphs (data structures and algorithms)](https://github.com/shreejitverma/The-Distinguished-Engineer/tree/main/03-Data-Structures-Algorithms/01-Topics/Graphs) - BFS, DFS, network flow and other graph algorithms behind traversal engines.
+- [The-Data-Scientist: Graph Analytics and Network Science](https://github.com/shreejitverma/The-Data-Scientist/blob/main/15-Applied-Domains/03-Graph-Analytics-and-Network-Science.md) - centrality, communities and other graph analyses run on the data these engines store.

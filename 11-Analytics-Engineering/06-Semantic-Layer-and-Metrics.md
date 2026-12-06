@@ -415,3 +415,7 @@ If revenue by SKU is a real need, model it explicitly: allocate order revenue to
 - Snowflake documentation, [Semantic views](https://docs.snowflake.com/en/user-guide/views-semantic/overview); Databricks documentation, [Unity Catalog metric views](https://docs.databricks.com/aws/en/metric-views).
 - Ralph Kimball and Margy Ross, *The Data Warehouse Toolkit*, 3rd ed., ch. 1 to 3 - grain, additive and non-additive facts.
 - [Fact Table Types](../04-Data-Modeling/04-Fact-Table-Types.md) - additive, semi-additive and non-additive measures.
+
+## Related in the library
+
+- [The-Data-Scientist: Metrics Design, North Star and Metric Trees](https://github.com/shreejitverma/The-Data-Scientist/blob/main/16-Product-Analytics/01-Metrics-Design-North-Star-and-Metric-Trees.md) - choosing and decomposing metrics; this note covers defining them once in code.

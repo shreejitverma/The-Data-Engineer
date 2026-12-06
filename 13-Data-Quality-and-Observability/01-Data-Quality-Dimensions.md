@@ -328,3 +328,4 @@ Blocking versus warning is developed in [Data Testing Strategies](02-Data-Testin
 
 - [The-Quant-Prep: Market and Reference Data Platform](https://github.com/shreejitverma/The-Quant-Prep/blob/main/18-Pricing-and-Risk-Systems/03-Market-and-Reference-Data-Platform.md) - applied in finance: market-data cleaning tiers, robust statistics and a worked quote-cleaning example.
 - [The-Data-Scientist: Data Cleaning Workflow](https://github.com/shreejitverma/The-Data-Scientist/blob/main/04-Data-Acquisition-and-Wrangling/04-Data-Cleaning-Workflow.md) - the analyst-side cleaning workflow in pandas; this note covers measuring quality in pipelines.
+- [The-Data-Scientist: Data Types, Measurement and Data Quality](https://github.com/shreejitverma/The-Data-Scientist/blob/main/01-Foundations-and-Workflow/04-Data-Types-Measurement-and-Data-Quality.md) - levels of measurement and data quality from the analyst's side.

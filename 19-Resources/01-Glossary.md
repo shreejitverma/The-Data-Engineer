@@ -349,3 +349,4 @@ If a term is missing, the closest concept usually appears in [Learning Paths](..
 ## Related in the library
 
 - [The-Distinguished-Engineer: Cloud and AI engineering glossary](https://github.com/shreejitverma/The-Distinguished-Engineer/blob/main/17-Cloud-AI-Engineering/Appendices/Appendix_A_Glossary.md) - general cloud, distributed-systems and AI terms such as quorum, consensus, egress and availability zones, which this glossary does not redefine.
+- [The-Data-Scientist: Glossary](https://github.com/shreejitverma/The-Data-Scientist/blob/main/20-Resources/07-Glossary.md) - statistics, machine learning and analytics terms.

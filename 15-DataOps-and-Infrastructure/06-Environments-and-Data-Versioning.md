@@ -342,3 +342,4 @@ The Iceberg sequence keeps one table with two references, and `fast_forward` fai
 
 - [ML Production and Monitoring](https://github.com/shreejitverma/The-Quant-Prep/blob/main/10-Machine-Learning-for-Finance/10-ML-Production-and-Monitoring.md) - versioning data, code, configuration and model artifacts for reproducibility, applied in finance.
 - [Configuration Precedence](https://github.com/shreejitverma/The-Distinguished-Engineer/blob/main/19-Shell-and-Unix-Engineering/13-Robust-Scripting/Configuration-Precedence.md) - layering environment-specific configuration.
+- [The-Data-Scientist: Reproducible Data Science Projects](https://github.com/shreejitverma/The-Data-Scientist/blob/main/01-Foundations-and-Workflow/05-Reproducible-Data-Science-Projects.md) - pinning code, data, environment and seeds for a single analysis project.

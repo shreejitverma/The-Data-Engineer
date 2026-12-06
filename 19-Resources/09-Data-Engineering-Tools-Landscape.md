@@ -197,3 +197,4 @@ Concepts: [Data Engineering for Machine Learning](../16-ML-and-AI-Data-Engineeri
 ## Related in the library
 
 - [The-Distinguished-Engineer: Cloud and AI engineering glossary](https://github.com/shreejitverma/The-Distinguished-Engineer/blob/main/17-Cloud-AI-Engineering/Appendices/Appendix_A_Glossary.md) - definitions of the cloud and infrastructure terms used to describe these tools.
+- [The-Data-Scientist: Tools and Libraries](https://github.com/shreejitverma/The-Data-Scientist/blob/main/20-Resources/06-Tools-and-Libraries.md) - the data science tool landscape.

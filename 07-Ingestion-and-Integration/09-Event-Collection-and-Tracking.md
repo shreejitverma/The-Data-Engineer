@@ -236,3 +236,7 @@ Those two numbers size the collector fleet, the Kafka partitions and retention, 
 - Segment documentation, [Spec](https://www.twilio.com/docs/segment/connections/spec), [common fields and timestamps](https://www.twilio.com/docs/segment/connections/spec/common) and [Protocols](https://www.twilio.com/docs/segment/protocols).
 - WebKit, [Tracking Prevention](https://webkit.org/tracking-prevention/) - the browser storage limits that shape client identity.
 - [Case Study: Clickstream Analytics Platform](../17-System-Design/03-Case-Study-Clickstream-Analytics-Platform.md) - the end-to-end system built on this collection layer.
+
+## Related in the library
+
+- [The-Data-Scientist: Marketing Analytics: Attribution and Marketing Mix Models](https://github.com/shreejitverma/The-Data-Scientist/blob/main/15-Applied-Domains/08-Marketing-Analytics-Attribution-and-Marketing-Mix-Models.md) - attribution models that consume the touchpoint events collected here.
