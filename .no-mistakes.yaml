@@ -1,6 +1,7 @@
 # no-mistakes gate commands; CI (.github/workflows/ci.yml) runs the same checks.
 # lint: vault conventions, links (including sibling-repo links), generated indexes; Python lint and format.
+# The gate runs in a worktree outside the usual checkout, so sibling clones default to ~/github unless DE_SIBLINGS is set.
 # test: vault tool tests.
 commands:
-  lint: 'python3 tools/vault.py check --strict-siblings && ruff check . && ruff format --check .'
+  lint: 'DE_SIBLINGS="${DE_SIBLINGS:-$HOME/github}" python3 tools/vault.py check --strict-siblings && ruff check . && ruff format --check .'
   test: 'python3 -m unittest discover -s tools/tests -t .'
