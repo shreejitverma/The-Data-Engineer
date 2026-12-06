@@ -6,7 +6,7 @@ status: solid
 prereqs: [row-oriented-formats-csv-json-and-avro, open-table-formats]
 est_hours: 2
 aliases: [Schema evolution, Backward compatibility, Forward compatibility, Schema compatibility]
-sources: [Apache Avro Specification - Schema Resolution https://avro.apache.org/docs/++version++/specification/, Confluent Schema Registry - Schema Evolution and Compatibility https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html, Apache Iceberg Table Spec - Schema Evolution https://iceberg.apache.org/spec/, Delta Transaction Log Protocol - Column Mapping and Type Widening https://github.com/delta-io/delta/blob/master/PROTOCOL.md, Kleppmann - Designing Data-Intensive Applications ch. 4, Examples executed with fastavro 1.14.0 and pyiceberg 0.12.0 and deltalake 1.7.0]
+sources: [Apache Avro Specification - Schema Resolution https://avro.apache.org/docs/++version++/specification/, Confluent Schema Registry - Schema Evolution and Compatibility https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html, Apache Iceberg Table Spec - Schema Evolution https://iceberg.apache.org/spec/, Delta Transaction Log Protocol - Column Mapping and Type Widening https://github.com/delta-io/delta/blob/master/PROTOCOL.md, Delta Lake documentation - Type widening https://docs.delta.io/latest/delta-type-widening.html, Kleppmann - Designing Data-Intensive Applications ch. 4, Examples executed with fastavro 1.14.0 and pyiceberg 0.12.0 and deltalake 1.7.0]
 ---
 
 # Schema Evolution and Compatibility
@@ -96,7 +96,7 @@ Both Iceberg and Delta map by a stable column identity:
 | Add column | metadata-only; required columns need a v3 `initial-default` | metadata-only; `mergeSchema` or `ALTER TABLE ADD COLUMNS` |
 | Drop or rename | metadata-only | needs column mapping; without it rename and drop are not supported |
 | Reorder | metadata-only | metadata-only |
-| Type changes | `int` to `long`, `float` to `double`, decimal precision up; v3 adds `date` to `timestamp` or `timestamp_ns` and `unknown` to any | with `typeWidening` (Delta 4.0 and later): byte to short to int to long, float to double, integers to double or decimal, date to timestamp without time zone, decimal precision and scale up |
+| Type changes | `int` to `long`, `float` to `double`, decimal precision up; v3 adds `date` to `timestamp` or `timestamp_ns` and `unknown` to any | with `typeWidening` (Delta 4.0 and later): byte to short to int to long, float to double, byte or short or int to double, any integer to decimal, date to timestamp without time zone, decimal precision and scale up; not long to double, which would lose precision |
 | Re-added column with an old name | new field id, old values stay hidden | new physical name, old values stay hidden |
 
 Both reject narrowing or arbitrary type changes, because old files cannot be reinterpreted; those need a rewrite.
@@ -156,11 +156,12 @@ Each row is a different reader schema applied to that data with `fastavro.reader
 | `id` from `int` to `string` | `SchemaResolutionError: Schema mismatch: int is not string` | breaking |
 | rename `name` to `full_name`, no alias | `SchemaResolutionError: No default value for field full_name in shop.Customer` | breaking |
 | rename `name` to `full_name` with `"aliases": ["name"]` | OK, `full_name: 'cust0'` | backward |
-| remove enum symbol `ENTERPRISE`, reader enum `"default": "FREE"` | OK, `tier: 'FREE'` | backward, with silent value change |
-| remove enum symbol, no enum default | `SchemaResolutionError: ENTERPRISE not found in reader symbol list shop.Tier` | breaking |
+| remove enum symbol `ENTERPRISE`, reader enum `"default": "FREE"` | OK, `tier: 'FREE'` | full, with silent value change on backward reads |
+| remove enum symbol, no enum default | `SchemaResolutionError: ENTERPRISE not found in reader symbol list shop.Tier` | forward only |
 | rename record `Customer` to `Client` | `SchemaResolutionError: Schema mismatch` | breaking without an alias |
 
 The enum-default row is legal and still dangerous: every `ENTERPRISE` customer silently became `FREE` for that reader.
+Removing a symbol is forward compatible with or without the default, because every symbol the new writer can emit exists in the old reader's enum; the v1 schema reads records written with the two-symbol schema unchanged.
 
 ### Example 2: Iceberg accepts widening and identity-safe changes only
 

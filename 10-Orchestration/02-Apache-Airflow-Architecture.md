@@ -130,7 +130,7 @@ Workers heartbeat while running; a task with no heartbeat for `[scheduler] task_
 
 **3.3 (2026-07-06):** richer asset partition mappers (roll-up and fan-out), a task and asset state store (AIP-103), pluggable retry policies (AIP-105), experimental Java and Go task SDKs, and a setting controlling which bundle version clears, reruns and backfills use.
 
-**3.4 (2026-11-06):** task loops for repeating a task group, an experimental DAG importer for DAGs written in other languages and YAML, one run per asset event by default unless batching is enabled, a draining state for DAGs, psycopg3 as the default PostgreSQL driver, and Python 3.11 or newer required.
+**3.4 (2026-11-06):** task loops for repeating a task group, an experimental DAG importer for DAGs written in other languages and YAML, one run per asset event by default for single-asset and `|` schedules unless batching is enabled, a draining state for DAGs, psycopg3 as the default PostgreSQL driver, and Python 3.11 or newer required.
 
 ### Diagnosing latency and stuck tasks
 

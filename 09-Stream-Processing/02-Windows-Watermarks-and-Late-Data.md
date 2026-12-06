@@ -186,7 +186,8 @@ The event at 12 is exactly 5 seconds after 7, so its proto-window touches the pr
 ### Example 2: watermark, allowed lateness and the side output, record by record
 
 A per-key count over 10-second tumbling windows, a 5-second bounded-out-of-orderness watermark and 3 seconds of allowed lateness, applying Flink's rules from the Core concepts section.
-The script advances the watermark after every record for readability; Flink emits it every 200 ms, which changes timing but not which records are late.
+The script advances the watermark after every record for readability.
+Flink emits it periodically, every 200 ms by default, and judges lateness against the last watermark it emitted, so the emission interval can change which records count as late: with fewer emissions the watermark lags, fewer windows have closed when a straggler arrives, and some records that are late here would still be accepted.
 
 ```python
 SIZE, DELAY, LATENESS = 10_000, 5_000, 3_000          # ms
@@ -267,7 +268,7 @@ ooo = np.clip(prev_max - ts, 0, None)                                # out-of-or
 Reading the tables as an engineer:
 
 - A 1-second delay looks attractive for latency but leaves 28% of records late, because the body of the distribution (p90 1.9 s) is wider than the delay.
-- Going from 5 to 30 seconds cuts late records from 2.0% to 0.45%, a sixfold improvement for 25 seconds of latency.
+- Going from 5 to 30 seconds cuts late records from 2.0% to 0.45%, about a 4.5-fold improvement for 25 seconds of latency.
 - Beyond 60 seconds the curve is flat: the remaining 0.06 to 0.17% is the offline tail, which no reasonable delay catches.
 - A sound configuration here is a 30-second watermark, allowed lateness of a few minutes with an upsert sink, and a side output that feeds a daily correction for the offline tail.
 

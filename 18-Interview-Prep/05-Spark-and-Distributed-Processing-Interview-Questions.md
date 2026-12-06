@@ -151,6 +151,8 @@ big = spark.range(0, 1_000_000, numPartitions=8)
 big.coalesce(2).rdd.getNumPartitions()      # 2
 big.repartition(16).rdd.getNumPartitions()  # 16
 big.coalesce(16).rdd.getNumPartitions()     # 8
+big.coalesce(2).explain()
+big.repartition(16).explain()
 ```
 
 ```text
@@ -159,7 +161,7 @@ Coalesce 2
 +- *(1) Range (0, 1000000, step=1, splits=8)
 == Physical Plan ==
 AdaptiveSparkPlan isFinalPlan=false
-+- Exchange RoundRobinPartitioning(2), REPARTITION_BY_NUM, [plan_id=190]
++- Exchange RoundRobinPartitioning(16), REPARTITION_BY_NUM, [plan_id=50]
    +- Range (0, 1000000, step=1, splits=8)
 ```
 

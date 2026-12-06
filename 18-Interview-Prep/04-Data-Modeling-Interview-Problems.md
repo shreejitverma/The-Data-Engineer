@@ -6,7 +6,7 @@ status: solid
 prereqs: [dimensional-modeling, slowly-changing-dimensions]
 est_hours: 4
 aliases: [Data modeling interview questions, Schema design interview]
-sources: [Kimball and Ross - The Data Warehouse Toolkit 3rd ed. ch. 1-6 and ch. 8-10, Linstedt and Olschimke - Building a Scalable Data Warehouse with Data Vault 2.0 ch. 4, Snodgrass - Developing Time-Oriented Database Applications in SQL ch. 10, DuckDB documentation - ASOF JOIN https://duckdb.org/docs/stable/sql/query_syntax/from, AWS documentation - DynamoDB core components https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html, Examples executed on DuckDB v2.0.1]
+sources: [Kimball and Ross - The Data Warehouse Toolkit 3rd ed. ch. 1-10, Linstedt and Olschimke - Building a Scalable Data Warehouse with Data Vault 2.0 ch. 4, Snodgrass - Developing Time-Oriented Database Applications in SQL ch. 10, DuckDB documentation - ASOF JOIN https://duckdb.org/docs/stable/sql/query_syntax/from, AWS documentation - DynamoDB core components https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html, Examples executed on DuckDB v2.0.1]
 ---
 
 # Data Modeling Interview Problems
@@ -610,7 +610,7 @@ Table-format time travel (Iceberg or Delta snapshots) gives transaction time for
 
 ## Further reading
 
-- Ralph Kimball and Margy Ross, *The Data Warehouse Toolkit*, 3rd edition (Wiley, 2013) - chapters 1 to 6 for the core patterns and chapters 8 to 10 for bridges, accumulating snapshots and hierarchies.
+- Ralph Kimball and Margy Ross, *The Data Warehouse Toolkit*, 3rd edition (Wiley, 2013) - chapters 1 to 6 for the core patterns (accumulating snapshots in chapters 4 and 6) and chapters 7 to 10 for bridges and hierarchies.
 - Dan Linstedt and Michael Olschimke, *Building a Scalable Data Warehouse with Data Vault 2.0* (Morgan Kaufmann, 2015).
 - Richard Snodgrass, *Developing Time-Oriented Database Applications in SQL* (Morgan Kaufmann, 2000) - valid and transaction time.
 - Alex DeBrie, *The DynamoDB Book* (2020) - access-pattern modeling for key-value stores.

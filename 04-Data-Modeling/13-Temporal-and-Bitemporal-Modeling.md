@@ -267,7 +267,7 @@ The same pattern drives financial restatements and regulatory "as reported versu
 ```sql
 SELECT COUNT(*) AS overlapping_pairs
 FROM rate_bt a JOIN rate_bt b
-  ON a.employee_id = b.employee_id AND (a.valid_from, a.tx_from) < (b.valid_from, b.tx_from)
+  ON a.employee_id = b.employee_id AND a.rowid < b.rowid
  AND a.valid_from < b.valid_to AND b.valid_from < a.valid_to
  AND a.tx_from < b.tx_to AND b.tx_from < a.tx_to;
 ```
@@ -277,6 +277,8 @@ FROM rate_bt a JOIN rate_bt b
 | 0 |
 
 Two rows conflict only when they overlap in both axes; overlapping in valid time alone is normal, because different beliefs about the same period coexist at different transaction times.
+`a.rowid < b.rowid` (DuckDB's row identifier; use any unique surrogate key elsewhere) counts each pair once without assuming the two rows start at different points.
+Pairing on `(a.valid_from, a.tx_from) < (b.valid_from, b.tx_from)` instead would miss the most likely defect, two conflicting rows inserted for the same effective date in the same transaction, and report 0 for it.
 Run this after every load; in PostgreSQL 18 or MariaDB the currently-believed slice can instead be protected with a `WITHOUT OVERLAPS` key.
 
 ## Pitfalls

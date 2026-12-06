@@ -171,7 +171,7 @@ P05 90 days Standard + rest Standard-IA $/month: 8,285
 Standard is tiered: 51,200 GB at $0.023, the next 460,800 GB at $0.022 and the rest at $0.021.
 The script treats the lake's decimal GB as billed GB; S3 bills binary GB of 1,073,741,824 bytes, so the lake is 560,889 billed GB, the two bills are about $12,342 and $7,719, and the 37 percent saving holds.
 The lifecycle version keeps $0.75 \times 1.1 \times 90 = 74.25$ TB hot and moves 528,000 GB to IA at $0.0125.
-The saving is 37 percent, but IA charges $0.01 per GB retrieved, so a monthly full-history backfill of 528,000 GB would cost about $5,280 and erase most of it.
+The saving is 37 percent, $13,210 - $8,285 = $4,925 a month, but IA charges $0.01 per GB retrieved, so a monthly full-history backfill of 528,000 GB would cost about $5,280, more than the whole saving, and tiering would then cost more than staying in Standard.
 Tiering decisions depend on read patterns, which is why [Cloud Cost Optimization](../12-Cloud-Data-Platforms/07-Cloud-Cost-Optimization.md) starts with access logs, not prices.
 
 ### Problem 6: small files from a streaming sink
@@ -420,7 +420,7 @@ The estimate changes sharply for copy-on-write CDC tables (Problem 14), where th
 > [!question]- sd-estimation-tiering-tradeoff | When does moving lake data to an infrequent-access tier fail to save money?
 > When the data is still read in bulk.
 > Standard-IA halves the storage price but charges $0.01 per GB retrieved and has a 30-day minimum.
-> One monthly full-history backfill can cancel most of the saving, so decide from access logs.
+> In the example one monthly full-history backfill costs about $5,280 in retrieval, more than the $4,925 monthly saving, so decide from access logs.
 
 > [!question]- sd-estimation-inverse-check | How do you sanity-check a volume estimate quickly?
 > Invert it into a per-user or per-device rate and judge plausibility.

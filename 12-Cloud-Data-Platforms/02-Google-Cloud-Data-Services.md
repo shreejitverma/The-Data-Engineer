@@ -57,7 +57,7 @@ This note uses the current names and gives the former one once.
 | Ingest, streaming | Pub/Sub | Event ingestion, fan-out | Partitionless; ordering keys for per-key order; BigQuery and Cloud Storage subscriptions write directly | $40 per TiB throughput (first 10 GiB per month free); BigQuery and Cloud Storage subscriptions $50 per TiB |
 | Ingest, streaming | Managed Service for Apache Kafka | Kafka API workloads | See [Managed Streaming Services](../09-Stream-Processing/12-Managed-Streaming-Services.md) | Provisioned cluster capacity |
 | Store | Cloud Storage | Lake files, staging, exports | Storage classes for tiering | Per GB-month plus operations |
-| Store and serve | BigQuery storage | Managed columnar tables | Data unchanged for 90 days becomes long-term storage at about half price; logical or physical (compressed) billing per dataset | Active logical about $0.023 per GiB-month, active physical about $0.04 (us-central1, converted from per-GiB-hour rates) |
+| Store and serve | BigQuery storage | Managed columnar tables | Data unchanged for 90 days becomes long-term storage (about 30% cheaper for logical storage in us-central1, half price for physical storage and for logical storage in the US multi-region); logical or physical (compressed) billing per dataset | Active logical about $0.023 per GiB-month (long-term $0.016), active physical about $0.04 (long-term $0.02) (us-central1, converted from per-GiB-hour rates) |
 | Catalog and govern | Knowledge Catalog | Discovery, lineage, glossaries, data quality, profiling | Crawls BigQuery, Cloud Storage, Spanner, Looker and the Lakehouse runtime catalog | Processing for scans and quality jobs plus metadata storage; see the Dataplex pricing page |
 | Catalog, open format | Lakehouse runtime catalog | Iceberg REST catalog for Spark, BigQuery and other engines | Iceberg v2 GA, v3 tables and Iceberg views in Preview | See BigLake pricing |
 | Process, SQL | BigQuery | ELT, BI, ML in SQL | Dry runs report bytes before execution | On demand $6.25 per TiB; editions per slot-hour (below) |
@@ -243,7 +243,8 @@ A data science team runs Spark feature jobs while analysts query the same order 
 > Use Pub/Sub or Managed Service for Apache Kafka instead and size cost from their throughput pricing.
 
 > [!question]- cloud-gcp-long-term-storage | How does BigQuery reduce storage cost for data that is not modified?
-> Table data or partitions unchanged for 90 consecutive days move to long-term storage at about half the active price, with no performance difference.
+> Table data or partitions unchanged for 90 consecutive days move to long-term storage at a lower rate, with no performance difference.
+> The discount is half for physical storage and for logical storage in the US multi-region, but only about 30% for logical storage in us-central1 ($0.023 to $0.016 per GiB-month).
 > Partitioning by date lets old partitions age into long-term pricing while new ones stay active.
 
 ## Further reading

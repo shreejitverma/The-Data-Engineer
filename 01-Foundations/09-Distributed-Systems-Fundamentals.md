@@ -316,7 +316,7 @@ Walking it against this note's ideas finds four problems.
 > Latency is zero; at 100 ms a call, 200,000 rows take about 5.6 hours.
 > Batch the requests, fetch a bulk extract and join it, or cache results.
 
-> [!question]- found-distsys-retry-correlated | Three retries take a 5% failure rate down to 125 per million. When is that estimate wrong?
+> [!question]- found-distsys-retry-correlated | Three attempts take a 5% failure rate down to 125 per million. When is that estimate wrong?
 > When failures are correlated, such as an outage, expired credentials or a full disk.
 > Then all attempts fail together, so retries need a budget or circuit breaker and the job needs alerting rather than more attempts.
 

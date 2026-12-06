@@ -18,7 +18,7 @@ SQL from the relational model to the analytical patterns asked in every data-eng
 - Streaming and ML tracks: prioritise 07 (windows), 09 (time) and 15 (sessionization, dedup and rolling metrics), which map directly onto stream and feature computations.
 - Read 08 (recursive CTEs) and 16 (dialects) when you meet hierarchies or a second warehouse; both are advanced and can wait.
 - Finish with 17, the practice workbook, under a timer, and drill the archived DataCamp exercises it links until each problem takes under five minutes.
-- Budget about 44.5 hours for the whole section, or 25 hours for the core notes plus the workbook.
+- Budget about 44.5 hours for the whole section, or 36.5 hours for the core-tier notes including the workbook.
 
 ## Concept map
 

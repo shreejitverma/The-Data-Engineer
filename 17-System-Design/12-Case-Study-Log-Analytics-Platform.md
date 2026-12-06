@@ -221,7 +221,7 @@ Retention and deletion policy mechanics are in [Data Retention and Deletion](../
 | Decision | Chosen | Alternative | Why / cost |
 | :--- | :--- | :--- | :--- |
 | Buffer | Kafka between agents and stores | Agents ship directly to stores | Burst absorption, fan-out and replay; cost is a Kafka cluster sized for log volume |
-| Tiers | Search 7 days, columnar 30 days, archive 1 year | Everything in the search engine for 30 days | About five times less storage for analytics; cost is two query surfaces |
+| Tiers | Search 7 days, columnar 30 days, archive 1 year | Everything in the search engine for 30 days | 30 days of search index would be about 768 TB, 20 times the 38.4 TB columnar tier; cost is two query surfaces |
 | Indexing | Allow-listed fields and full-text message | Index every field | Bounded index size and heap; cost is reindexing when a new field becomes important |
 | Sampling | DEBUG sampled at 10 percent, never WARN and above | No sampling | 36 percent less indexed volume; cost is missing some DEBUG lines |
 | Parsing location | Stream processor before storage | Search-engine ingest pipelines | Parse once for all tiers and isolate indexing load; cost is another processing layer |

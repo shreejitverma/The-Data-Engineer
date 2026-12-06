@@ -266,7 +266,8 @@ GROUP BY ALL ORDER BY compressed_kib DESC, column_name;
 The three copied attributes cost 2579 KiB, roughly doubling the file, but the cost tracks cardinality, not string length.
 `product_name` (1,000 distinct values, about 20 characters) costs the same as `product_id` (1,000 distinct values, 5 characters), and `category_name`, the longest string, is among the cheapest because it has only 20 distinct values.
 The measured sizes sit within a few percent of the $\lceil \log_2(d) \rceil$ estimate from the core concepts.
-`sale_date` is tiny because the rows are in an order where it forms long runs, a reminder that sort order matters as much as schema for columnar size.
+`sale_date` is tiny for a different reason: `i % 365` gives no two adjacent rows the same date, so the column has no runs, but its dictionary indices repeat a 365-value cycle that ZSTD shrinks from 1115.8 KiB to 55.0 KiB (`qty`, cycling through `i % 5`, is the same effect).
+Rewriting the file `ORDER BY sale_date, sale_id` turns the column into 365 long runs that the dictionary encoding's run-length layer stores in 2.9 KiB before ZSTD (2.1 KiB after), a reminder that sort order matters as much as schema for columnar size.
 
 ## Pitfalls
 

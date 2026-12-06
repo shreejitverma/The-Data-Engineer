@@ -6,7 +6,7 @@ status: solid
 prereqs: [dbt-fundamentals, slowly-changing-dimensions]
 est_hours: 2.5
 aliases: [dbt incremental, is_incremental, microbatch, dbt snapshots, incremental strategy]
-sources: [dbt documentation - Configure incremental models https://docs.getdbt.com/docs/build/incremental-models, dbt documentation - About incremental strategy https://docs.getdbt.com/docs/build/incremental-strategy, dbt documentation - Incremental microbatch (v1.9 and later) https://docs.getdbt.com/docs/build/incremental-microbatch, dbt documentation - Snapshots (YAML config v1.9 and later) https://docs.getdbt.com/docs/build/snapshots, Examples executed with dbt-core 1.12.8 and dbt-duckdb 1.11.1 on DuckDB and re-run on dbt 2.0.14 (checked 2026-12-06)]
+sources: [dbt documentation - Configure incremental models https://docs.getdbt.com/docs/build/incremental-models, dbt documentation - About incremental strategy https://docs.getdbt.com/docs/build/incremental-strategy, dbt documentation - Snowflake configurations https://docs.getdbt.com/reference/resource-configs/snowflake-configs, dbt documentation - Incremental microbatch (v1.9 and later) https://docs.getdbt.com/docs/build/incremental-microbatch, dbt documentation - Snapshots (YAML config v1.9 and later) https://docs.getdbt.com/docs/build/snapshots, Examples executed with dbt-core 1.12.8 and dbt-duckdb 1.11.1 on DuckDB and re-run on dbt 2.0.14 (checked 2026-12-06)]
 ---
 
 # dbt Incremental Models and Snapshots
@@ -77,14 +77,14 @@ flowchart TD
 | `append` | Insert every selected row | Nothing | Immutable events where reprocessing never happens | Any overlap creates duplicates; no late-data correction |
 | `merge` | `MERGE` matching on `unique_key` | `unique_key` | Upserts of mutable entities and deduped events | Full scan of the target to find matches unless pruned with `incremental_predicates`; without `unique_key` it behaves like append |
 | `delete+insert` | Delete target rows whose key appears in the new batch, then insert | `unique_key` | Platforms where `MERGE` is slow or absent, batch replacement by key | Two statements; duplicates in the source batch are inserted as duplicates |
-| `insert_overwrite` | Replace entire partitions touched by the new rows | Partitioned target (BigQuery, Spark, Databricks, Athena) | Partitioned facts reprocessed by day | Every row of a touched partition must be in the new batch, or it is lost |
+| `insert_overwrite` | Replace entire partitions touched by the new rows; on Snowflake, replace the whole table | Partitioned target (BigQuery, Spark, Databricks, Athena) | Partitioned facts reprocessed by day | Every row of a touched partition must be in the new batch, or it is lost; on Snowflake an incremental filter wipes all prior history |
 | `microbatch` | Split by `event_time` into batches; each batch replaces its time slice | `event_time`, `begin`, `batch_size` | Large time-series facts, backfills, late data | Upstream models need `event_time` configured, or each batch scans them fully |
 
 Strategy support by adapter, from the dbt documentation (checked 2026-12-06):
 
 | Adapter | append | merge | delete+insert | insert_overwrite | microbatch |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| dbt-snowflake | yes | yes | yes | yes | yes |
+| dbt-snowflake | yes | yes | yes | whole table | yes |
 | dbt-bigquery | no | yes | no | yes | yes |
 | dbt-databricks | yes | yes | yes | yes | yes |
 | dbt-redshift | yes | yes | yes | no | yes |
@@ -379,6 +379,7 @@ A point-in-time join then reads `where dbt_valid_from <= :as_of and (dbt_valid_t
 - Using `append` for data that can be redelivered, creating duplicates on every retry.
 - NULLs in `unique_key` columns, which never match in a merge and duplicate on every run.
 - `insert_overwrite` with a batch that contains only some rows of a partition, which deletes the rest of that partition.
+- `insert_overwrite` on Snowflake, which is not partition-based: dbt-snowflake runs `INSERT OVERWRITE INTO`, truncating the whole table, so an incremental filter keeps only the latest batch.
 - Microbatch models whose upstream models lack `event_time`, so every batch scans the full upstream table.
 - Adding a column to an incremental model and trusting it before backfilling, as Example 4 shows.
 - Running `--full-refresh` on a model whose source retains less history than the model, destroying data that cannot be reloaded.
