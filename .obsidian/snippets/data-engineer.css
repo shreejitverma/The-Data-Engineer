@@ -1,0 +1,35 @@
+/* The-Data-Engineer vault styling. Loaded via appearance.json enabledCssSnippets. */
+
+/* Question cards: > [!question]- id | prompt. Indigo, compact, prompt in normal weight. */
+.callout[data-callout="question"] {
+  --callout-color: 99, 102, 241;
+  --callout-icon: lucide-help-circle;
+  margin: 0.6em 0;
+}
+.callout[data-callout="question"] > .callout-title .callout-title-inner {
+  font-weight: 500;
+}
+
+/* Tables: use the full readable width, zebra rows for scanning. */
+.markdown-rendered table {
+  width: 100%;
+}
+.markdown-rendered tbody tr:nth-child(even) {
+  background-color: var(--background-secondary);
+}
+
+/* Mermaid diagrams: centred, never wider than the pane. */
+.markdown-rendered .mermaid {
+  display: flex;
+  justify-content: center;
+}
+.markdown-rendered .mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* TL;DR section stands out: first list after the TL;DR heading. */
+.markdown-rendered h2[data-heading="TL;DR"] + ul {
+  border-left: 3px solid var(--interactive-accent);
+  padding-left: 1.4em;
+}

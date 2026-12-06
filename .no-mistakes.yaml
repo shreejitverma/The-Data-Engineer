@@ -1,0 +1,6 @@
+# no-mistakes gate commands; CI (.github/workflows/ci.yml) runs the same checks.
+# lint: vault conventions, links (including sibling-repo links), generated indexes; Python lint and format.
+# test: vault tool tests and the plugin lock check.
+commands:
+  lint: 'python3 tools/vault.py check --strict-siblings && ruff check . && ruff format --check .'
+  test: 'python3 -m unittest discover -s tools/tests -t .'

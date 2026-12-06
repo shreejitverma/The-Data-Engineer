@@ -1,0 +1,13 @@
+[project]
+name = "the-data-engineer-tools"
+version = "0.1.0"
+description = "Checks and generators for The-Data-Engineer Obsidian vault"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["90-Archive", "*.md"]  # Python blocks in notes are verified as written; keep their reading layout
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "PIE", "RUF", "FURB"]

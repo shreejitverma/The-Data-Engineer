@@ -1,0 +1,9 @@
+{
+  "enableDataviewJs": false,
+  "enableInlineDataviewJs": false,
+  "warnOnEmptyResult": true,
+  "refreshEnabled": true,
+  "refreshInterval": 2500,
+  "defaultDateFormat": "yyyy-MM-dd",
+  "tableIdColumnName": "Note"
+}

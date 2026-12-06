@@ -1,0 +1,8 @@
+{
+  "templates_folder": "_templates",
+  "trigger_on_file_creation": false,
+  "enable_folder_templates": false,
+  "syntax_highlighting": true,
+  "syntax_highlighting_mobile": true,
+  "enable_ribbon_icon": true
+}

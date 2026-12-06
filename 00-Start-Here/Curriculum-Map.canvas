@@ -1,0 +1,3791 @@
+{
+ "nodes": [
+  {
+   "id": "g-01-Foundations",
+   "type": "group",
+   "label": "Foundations",
+   "x": -20,
+   "y": -50,
+   "width": 400,
+   "height": 940
+  },
+  {
+   "id": "data-engineering-lifecycle",
+   "type": "file",
+   "file": "01-Foundations/01-Data-Engineering-Lifecycle.md",
+   "x": 0,
+   "y": 0,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "roles-teams-and-the-modern-data-stack",
+   "type": "file",
+   "file": "01-Foundations/02-Roles-Teams-and-the-Modern-Data-Stack.md",
+   "x": 0,
+   "y": 80,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "computer-systems-for-data-engineers",
+   "type": "file",
+   "file": "01-Foundations/03-Computer-Systems-for-Data-Engineers.md",
+   "x": 0,
+   "y": 160,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "networking-essentials-for-data-engineers",
+   "type": "file",
+   "file": "01-Foundations/04-Networking-Essentials-for-Data-Engineers.md",
+   "x": 0,
+   "y": 240,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "git-and-collaboration-for-data-teams",
+   "type": "file",
+   "file": "01-Foundations/05-Git-and-Collaboration-for-Data-Teams.md",
+   "x": 0,
+   "y": 320,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "python-for-data-engineering",
+   "type": "file",
+   "file": "01-Foundations/06-Python-for-Data-Engineering.md",
+   "x": 0,
+   "y": 400,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "algorithms-and-data-structures-for-data-engineering",
+   "type": "file",
+   "file": "01-Foundations/07-Algorithms-and-Data-Structures-for-Data-Engineering.md",
+   "x": 0,
+   "y": 480,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "data-encoding-and-serialization",
+   "type": "file",
+   "file": "01-Foundations/08-Data-Encoding-and-Serialization.md",
+   "x": 0,
+   "y": 560,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "distributed-systems-fundamentals",
+   "type": "file",
+   "file": "01-Foundations/09-Distributed-Systems-Fundamentals.md",
+   "x": 0,
+   "y": 640,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "time-clocks-and-ordering",
+   "type": "file",
+   "file": "01-Foundations/10-Time-Clocks-and-Ordering.md",
+   "x": 0,
+   "y": 720,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "delivery-semantics-and-idempotency",
+   "type": "file",
+   "file": "01-Foundations/11-Delivery-Semantics-and-Idempotency.md",
+   "x": 0,
+   "y": 800,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "g-02-SQL",
+   "type": "group",
+   "label": "SQL",
+   "x": 400,
+   "y": -50,
+   "width": 400,
+   "height": 1420
+  },
+  {
+   "id": "relational-model-and-sql-basics",
+   "type": "file",
+   "file": "02-SQL/01-Relational-Model-and-SQL-Basics.md",
+   "x": 420,
+   "y": 0,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "nulls-and-three-valued-logic",
+   "type": "file",
+   "file": "02-SQL/02-NULLs-and-Three-Valued-Logic.md",
+   "x": 420,
+   "y": 80,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "aggregation-and-grouping",
+   "type": "file",
+   "file": "02-SQL/03-Aggregation-and-Grouping.md",
+   "x": 420,
+   "y": 160,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "joins-deep-dive",
+   "type": "file",
+   "file": "02-SQL/04-Joins-Deep-Dive.md",
+   "x": 420,
+   "y": 240,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "subqueries-and-ctes",
+   "type": "file",
+   "file": "02-SQL/05-Subqueries-and-CTEs.md",
+   "x": 420,
+   "y": 320,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "set-operations",
+   "type": "file",
+   "file": "02-SQL/06-Set-Operations.md",
+   "x": 420,
+   "y": 400,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "window-functions",
+   "type": "file",
+   "file": "02-SQL/07-Window-Functions.md",
+   "x": 420,
+   "y": 480,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "recursive-ctes-and-hierarchical-data",
+   "type": "file",
+   "file": "02-SQL/08-Recursive-CTEs-and-Hierarchical-Data.md",
+   "x": 420,
+   "y": 560,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "dates-times-and-time-zones-in-sql",
+   "type": "file",
+   "file": "02-SQL/09-Dates-Times-and-Time-Zones-in-SQL.md",
+   "x": 420,
+   "y": 640,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "strings-json-and-semi-structured-data",
+   "type": "file",
+   "file": "02-SQL/10-Strings-JSON-and-Semi-Structured-Data.md",
+   "x": 420,
+   "y": 720,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "dml-merge-and-upserts",
+   "type": "file",
+   "file": "02-SQL/11-DML-MERGE-and-Upserts.md",
+   "x": 420,
+   "y": 800,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "query-plans-and-optimization",
+   "type": "file",
+   "file": "02-SQL/12-Query-Plans-and-Optimization.md",
+   "x": 420,
+   "y": 880,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "indexing-strategies",
+   "type": "file",
+   "file": "02-SQL/13-Indexing-Strategies.md",
+   "x": 420,
+   "y": 960,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "views-stored-procedures-and-triggers",
+   "type": "file",
+   "file": "02-SQL/14-Views-Stored-Procedures-and-Triggers.md",
+   "x": 420,
+   "y": 1040,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "sql-patterns-for-analytics",
+   "type": "file",
+   "file": "02-SQL/15-SQL-Patterns-for-Analytics.md",
+   "x": 420,
+   "y": 1120,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "sql-dialects-compared",
+   "type": "file",
+   "file": "02-SQL/16-SQL-Dialects-Compared.md",
+   "x": 420,
+   "y": 1200,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "sql-practice-workbook",
+   "type": "file",
+   "file": "02-SQL/17-SQL-Practice-Workbook.md",
+   "x": 420,
+   "y": 1280,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "g-03-Database-Internals",
+   "type": "group",
+   "label": "Database Internals",
+   "x": 820,
+   "y": -50,
+   "width": 400,
+   "height": 940
+  },
+  {
+   "id": "how-a-database-works",
+   "type": "file",
+   "file": "03-Database-Internals/01-How-a-Database-Works.md",
+   "x": 840,
+   "y": 0,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "b-tree-storage-engines",
+   "type": "file",
+   "file": "03-Database-Internals/02-B-Tree-Storage-Engines.md",
+   "x": 840,
+   "y": 80,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "lsm-tree-storage-engines",
+   "type": "file",
+   "file": "03-Database-Internals/03-LSM-Tree-Storage-Engines.md",
+   "x": 840,
+   "y": 160,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "query-processing-and-optimizers",
+   "type": "file",
+   "file": "03-Database-Internals/04-Query-Processing-and-Optimizers.md",
+   "x": 840,
+   "y": 240,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "row-stores-vs-column-stores",
+   "type": "file",
+   "file": "03-Database-Internals/05-Row-Stores-vs-Column-Stores.md",
+   "x": 840,
+   "y": 320,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "oltp-vs-olap-and-htap",
+   "type": "file",
+   "file": "03-Database-Internals/06-OLTP-vs-OLAP-and-HTAP.md",
+   "x": 840,
+   "y": 400,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "nosql-databases-for-data-engineers",
+   "type": "file",
+   "file": "03-Database-Internals/07-NoSQL-Databases-for-Data-Engineers.md",
+   "x": 840,
+   "y": 480,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "graph-databases",
+   "type": "file",
+   "file": "03-Database-Internals/08-Graph-Databases.md",
+   "x": 840,
+   "y": 560,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "time-series-databases",
+   "type": "file",
+   "file": "03-Database-Internals/09-Time-Series-Databases.md",
+   "x": 840,
+   "y": 640,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "real-time-olap-engines",
+   "type": "file",
+   "file": "03-Database-Internals/10-Real-Time-OLAP-Engines.md",
+   "x": 840,
+   "y": 720,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "choosing-a-database",
+   "type": "file",
+   "file": "03-Database-Internals/11-Choosing-a-Database.md",
+   "x": 840,
+   "y": 800,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "g-04-Data-Modeling",
+   "type": "group",
+   "label": "Data Modeling",
+   "x": 1240,
+   "y": -50,
+   "width": 400,
+   "height": 1180
+  },
+  {
+   "id": "data-modeling-fundamentals",
+   "type": "file",
+   "file": "04-Data-Modeling/01-Data-Modeling-Fundamentals.md",
+   "x": 1260,
+   "y": 0,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "normalization-and-denormalization",
+   "type": "file",
+   "file": "04-Data-Modeling/02-Normalization-and-Denormalization.md",
+   "x": 1260,
+   "y": 80,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "dimensional-modeling",
+   "type": "file",
+   "file": "04-Data-Modeling/03-Dimensional-Modeling.md",
+   "x": 1260,
+   "y": 160,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "fact-table-types",
+   "type": "file",
+   "file": "04-Data-Modeling/04-Fact-Table-Types.md",
+   "x": 1260,
+   "y": 240,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "dimension-design-patterns",
+   "type": "file",
+   "file": "04-Data-Modeling/05-Dimension-Design-Patterns.md",
+   "x": 1260,
+   "y": 320,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "slowly-changing-dimensions",
+   "type": "file",
+   "file": "04-Data-Modeling/06-Slowly-Changing-Dimensions.md",
+   "x": 1260,
+   "y": 400,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "enterprise-data-warehouse-design",
+   "type": "file",
+   "file": "04-Data-Modeling/07-Enterprise-Data-Warehouse-Design.md",
+   "x": 1260,
+   "y": 480,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "data-vault",
+   "type": "file",
+   "file": "04-Data-Modeling/08-Data-Vault.md",
+   "x": 1260,
+   "y": 560,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "wide-tables-and-one-big-table",
+   "type": "file",
+   "file": "04-Data-Modeling/09-Wide-Tables-and-One-Big-Table.md",
+   "x": 1260,
+   "y": 640,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "modeling-in-the-lakehouse",
+   "type": "file",
+   "file": "04-Data-Modeling/10-Modeling-in-the-Lakehouse.md",
+   "x": 1260,
+   "y": 720,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "event-and-activity-modeling",
+   "type": "file",
+   "file": "04-Data-Modeling/11-Event-and-Activity-Modeling.md",
+   "x": 1260,
+   "y": 800,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "access-pattern-driven-nosql-modeling",
+   "type": "file",
+   "file": "04-Data-Modeling/12-Access-Pattern-Driven-NoSQL-Modeling.md",
+   "x": 1260,
+   "y": 880,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "temporal-and-bitemporal-modeling",
+   "type": "file",
+   "file": "04-Data-Modeling/13-Temporal-and-Bitemporal-Modeling.md",
+   "x": 1260,
+   "y": 960,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "keys-surrogate-natural-and-hash",
+   "type": "file",
+   "file": "04-Data-Modeling/14-Keys-Surrogate-Natural-and-Hash.md",
+   "x": 1260,
+   "y": 1040,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "g-05-Storage-and-File-Formats",
+   "type": "group",
+   "label": "Storage and File Formats",
+   "x": 1660,
+   "y": -50,
+   "width": 400,
+   "height": 1180
+  },
+  {
+   "id": "object-storage-for-data-lakes",
+   "type": "file",
+   "file": "05-Storage-and-File-Formats/01-Object-Storage-for-Data-Lakes.md",
+   "x": 1680,
+   "y": 0,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "row-oriented-formats-csv-json-and-avro",
+   "type": "file",
+   "file": "05-Storage-and-File-Formats/02-Row-Oriented-Formats-CSV-JSON-and-Avro.md",
+   "x": 1680,
+   "y": 80,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "parquet-deep-dive",
+   "type": "file",
+   "file": "05-Storage-and-File-Formats/03-Parquet-Deep-Dive.md",
+   "x": 1680,
+   "y": 160,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "orc-and-format-comparison",
+   "type": "file",
+   "file": "05-Storage-and-File-Formats/04-ORC-and-Format-Comparison.md",
+   "x": 1680,
+   "y": 240,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "apache-arrow-and-in-memory-columnar-data",
+   "type": "file",
+   "file": "05-Storage-and-File-Formats/05-Apache-Arrow-and-In-Memory-Columnar-Data.md",
+   "x": 1680,
+   "y": 320,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "compression-codecs",
+   "type": "file",
+   "file": "05-Storage-and-File-Formats/06-Compression-Codecs.md",
+   "x": 1680,
+   "y": 400,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "partitioning-bucketing-and-clustering",
+   "type": "file",
+   "file": "05-Storage-and-File-Formats/07-Partitioning-Bucketing-and-Clustering.md",
+   "x": 1680,
+   "y": 480,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "small-files-and-compaction",
+   "type": "file",
+   "file": "05-Storage-and-File-Formats/08-Small-Files-and-Compaction.md",
+   "x": 1680,
+   "y": 560,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "open-table-formats",
+   "type": "file",
+   "file": "05-Storage-and-File-Formats/09-Open-Table-Formats.md",
+   "x": 1680,
+   "y": 640,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "apache-iceberg-deep-dive",
+   "type": "file",
+   "file": "05-Storage-and-File-Formats/10-Apache-Iceberg-Deep-Dive.md",
+   "x": 1680,
+   "y": 720,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "delta-lake-deep-dive",
+   "type": "file",
+   "file": "05-Storage-and-File-Formats/11-Delta-Lake-Deep-Dive.md",
+   "x": 1680,
+   "y": 800,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "apache-hudi-deep-dive",
+   "type": "file",
+   "file": "05-Storage-and-File-Formats/12-Apache-Hudi-Deep-Dive.md",
+   "x": 1680,
+   "y": 880,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "catalogs-and-metastores",
+   "type": "file",
+   "file": "05-Storage-and-File-Formats/13-Catalogs-and-Metastores.md",
+   "x": 1680,
+   "y": 960,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "schema-evolution-and-compatibility",
+   "type": "file",
+   "file": "05-Storage-and-File-Formats/14-Schema-Evolution-and-Compatibility.md",
+   "x": 1680,
+   "y": 1040,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "g-06-Data-Architecture",
+   "type": "group",
+   "label": "Data Architecture",
+   "x": -20,
+   "y": 1470,
+   "width": 400,
+   "height": 1100
+  },
+  {
+   "id": "data-architecture-principles",
+   "type": "file",
+   "file": "06-Data-Architecture/01-Data-Architecture-Principles.md",
+   "x": 0,
+   "y": 1520,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "data-warehouse-architecture",
+   "type": "file",
+   "file": "06-Data-Architecture/02-Data-Warehouse-Architecture.md",
+   "x": 0,
+   "y": 1600,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "data-lake-architecture",
+   "type": "file",
+   "file": "06-Data-Architecture/03-Data-Lake-Architecture.md",
+   "x": 0,
+   "y": 1680,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "lakehouse-architecture",
+   "type": "file",
+   "file": "06-Data-Architecture/04-Lakehouse-Architecture.md",
+   "x": 0,
+   "y": 1760,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "medallion-architecture",
+   "type": "file",
+   "file": "06-Data-Architecture/05-Medallion-Architecture.md",
+   "x": 0,
+   "y": 1840,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "lambda-and-kappa-architectures",
+   "type": "file",
+   "file": "06-Data-Architecture/06-Lambda-and-Kappa-Architectures.md",
+   "x": 0,
+   "y": 1920,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "data-mesh",
+   "type": "file",
+   "file": "06-Data-Architecture/07-Data-Mesh.md",
+   "x": 0,
+   "y": 2000,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "data-fabric-and-data-virtualization",
+   "type": "file",
+   "file": "06-Data-Architecture/08-Data-Fabric-and-Data-Virtualization.md",
+   "x": 0,
+   "y": 2080,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "modern-data-stack-reference-architectures",
+   "type": "file",
+   "file": "06-Data-Architecture/09-Modern-Data-Stack-Reference-Architectures.md",
+   "x": 0,
+   "y": 2160,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "reverse-etl-and-operational-analytics",
+   "type": "file",
+   "file": "06-Data-Architecture/10-Reverse-ETL-and-Operational-Analytics.md",
+   "x": 0,
+   "y": 2240,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "event-driven-architecture-and-event-sourcing",
+   "type": "file",
+   "file": "06-Data-Architecture/11-Event-Driven-Architecture-and-Event-Sourcing.md",
+   "x": 0,
+   "y": 2320,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "batch-vs-streaming-decision-framework",
+   "type": "file",
+   "file": "06-Data-Architecture/12-Batch-vs-Streaming-Decision-Framework.md",
+   "x": 0,
+   "y": 2400,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "data-sharing-and-multi-tenancy",
+   "type": "file",
+   "file": "06-Data-Architecture/13-Data-Sharing-and-Multi-Tenancy.md",
+   "x": 0,
+   "y": 2480,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "g-07-Ingestion-and-Integration",
+   "type": "group",
+   "label": "Ingestion and Integration",
+   "x": 400,
+   "y": 1470,
+   "width": 400,
+   "height": 940
+  },
+  {
+   "id": "ingestion-patterns",
+   "type": "file",
+   "file": "07-Ingestion-and-Integration/01-Ingestion-Patterns.md",
+   "x": 420,
+   "y": 1520,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "full-and-incremental-loads",
+   "type": "file",
+   "file": "07-Ingestion-and-Integration/02-Full-and-Incremental-Loads.md",
+   "x": 420,
+   "y": 1600,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "change-data-capture",
+   "type": "file",
+   "file": "07-Ingestion-and-Integration/03-Change-Data-Capture.md",
+   "x": 420,
+   "y": 1680,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "debezium-and-kafka-connect",
+   "type": "file",
+   "file": "07-Ingestion-and-Integration/04-Debezium-and-Kafka-Connect.md",
+   "x": 420,
+   "y": 1760,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "api-extraction-pipelines",
+   "type": "file",
+   "file": "07-Ingestion-and-Integration/05-API-Extraction-Pipelines.md",
+   "x": 420,
+   "y": 1840,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "file-based-ingestion",
+   "type": "file",
+   "file": "07-Ingestion-and-Integration/06-File-Based-Ingestion.md",
+   "x": 420,
+   "y": 1920,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "managed-elt-and-connector-frameworks",
+   "type": "file",
+   "file": "07-Ingestion-and-Integration/07-Managed-ELT-and-Connector-Frameworks.md",
+   "x": 420,
+   "y": 2000,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "database-replication-for-analytics",
+   "type": "file",
+   "file": "07-Ingestion-and-Integration/08-Database-Replication-for-Analytics.md",
+   "x": 420,
+   "y": 2080,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "event-collection-and-tracking",
+   "type": "file",
+   "file": "07-Ingestion-and-Integration/09-Event-Collection-and-Tracking.md",
+   "x": 420,
+   "y": 2160,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "backfills-and-reprocessing",
+   "type": "file",
+   "file": "07-Ingestion-and-Integration/10-Backfills-and-Reprocessing.md",
+   "x": 420,
+   "y": 2240,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "deduplication-and-late-arriving-data",
+   "type": "file",
+   "file": "07-Ingestion-and-Integration/11-Deduplication-and-Late-Arriving-Data.md",
+   "x": 420,
+   "y": 2320,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "g-08-Batch-Processing",
+   "type": "group",
+   "label": "Batch Processing",
+   "x": 820,
+   "y": 1470,
+   "width": 400,
+   "height": 1020
+  },
+  {
+   "id": "hadoop-ecosystem",
+   "type": "file",
+   "file": "08-Batch-Processing/01-Hadoop-Ecosystem.md",
+   "x": 840,
+   "y": 1520,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "spark-rdds-dataframes-and-datasets",
+   "type": "file",
+   "file": "08-Batch-Processing/02-Spark-RDDs-DataFrames-and-Datasets.md",
+   "x": 840,
+   "y": 1600,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "spark-sql-catalyst-and-tungsten",
+   "type": "file",
+   "file": "08-Batch-Processing/03-Spark-SQL-Catalyst-and-Tungsten.md",
+   "x": 840,
+   "y": 1680,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "spark-shuffles-and-partitioning",
+   "type": "file",
+   "file": "08-Batch-Processing/04-Spark-Shuffles-and-Partitioning.md",
+   "x": 840,
+   "y": 1760,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "spark-joins-and-data-skew",
+   "type": "file",
+   "file": "08-Batch-Processing/05-Spark-Joins-and-Data-Skew.md",
+   "x": 840,
+   "y": 1840,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "spark-memory-and-performance-tuning",
+   "type": "file",
+   "file": "08-Batch-Processing/06-Spark-Memory-and-Performance-Tuning.md",
+   "x": 840,
+   "y": 1920,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "pyspark-in-practice",
+   "type": "file",
+   "file": "08-Batch-Processing/07-PySpark-in-Practice.md",
+   "x": 840,
+   "y": 2000,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "spark-deployment-and-operations",
+   "type": "file",
+   "file": "08-Batch-Processing/08-Spark-Deployment-and-Operations.md",
+   "x": 840,
+   "y": 2080,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "distributed-query-engines-trino-and-presto",
+   "type": "file",
+   "file": "08-Batch-Processing/09-Distributed-Query-Engines-Trino-and-Presto.md",
+   "x": 840,
+   "y": 2160,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "single-node-engines-duckdb-and-polars",
+   "type": "file",
+   "file": "08-Batch-Processing/10-Single-Node-Engines-DuckDB-and-Polars.md",
+   "x": 840,
+   "y": 2240,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "dataframe-libraries-and-python-parallelism",
+   "type": "file",
+   "file": "08-Batch-Processing/11-DataFrame-Libraries-and-Python-Parallelism.md",
+   "x": 840,
+   "y": 2320,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "mpp-warehouse-query-execution",
+   "type": "file",
+   "file": "08-Batch-Processing/12-MPP-Warehouse-Query-Execution.md",
+   "x": 840,
+   "y": 2400,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "g-09-Stream-Processing",
+   "type": "group",
+   "label": "Stream Processing",
+   "x": 1240,
+   "y": 1470,
+   "width": 400,
+   "height": 1100
+  },
+  {
+   "id": "streaming-fundamentals",
+   "type": "file",
+   "file": "09-Stream-Processing/01-Streaming-Fundamentals.md",
+   "x": 1260,
+   "y": 1520,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "windows-watermarks-and-late-data",
+   "type": "file",
+   "file": "09-Stream-Processing/02-Windows-Watermarks-and-Late-Data.md",
+   "x": 1260,
+   "y": 1600,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "stateful-stream-processing",
+   "type": "file",
+   "file": "09-Stream-Processing/03-Stateful-Stream-Processing.md",
+   "x": 1260,
+   "y": 1680,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "exactly-once-processing",
+   "type": "file",
+   "file": "09-Stream-Processing/04-Exactly-Once-Processing.md",
+   "x": 1260,
+   "y": 1760,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "kafka-producers-and-consumers",
+   "type": "file",
+   "file": "09-Stream-Processing/05-Kafka-Producers-and-Consumers.md",
+   "x": 1260,
+   "y": 1840,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "kafka-operations-and-tuning",
+   "type": "file",
+   "file": "09-Stream-Processing/06-Kafka-Operations-and-Tuning.md",
+   "x": 1260,
+   "y": 1920,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "schema-registry-and-stream-serialization",
+   "type": "file",
+   "file": "09-Stream-Processing/07-Schema-Registry-and-Stream-Serialization.md",
+   "x": 1260,
+   "y": 2000,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "apache-flink-deep-dive",
+   "type": "file",
+   "file": "09-Stream-Processing/08-Apache-Flink-Deep-Dive.md",
+   "x": 1260,
+   "y": 2080,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "spark-structured-streaming",
+   "type": "file",
+   "file": "09-Stream-Processing/09-Spark-Structured-Streaming.md",
+   "x": 1260,
+   "y": 2160,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "kafka-streams-and-ksqldb",
+   "type": "file",
+   "file": "09-Stream-Processing/10-Kafka-Streams-and-ksqlDB.md",
+   "x": 1260,
+   "y": 2240,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "stream-table-duality-and-streaming-joins",
+   "type": "file",
+   "file": "09-Stream-Processing/11-Stream-Table-Duality-and-Streaming-Joins.md",
+   "x": 1260,
+   "y": 2320,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "managed-streaming-services",
+   "type": "file",
+   "file": "09-Stream-Processing/12-Managed-Streaming-Services.md",
+   "x": 1260,
+   "y": 2400,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "streaming-databases-and-incremental-views",
+   "type": "file",
+   "file": "09-Stream-Processing/13-Streaming-Databases-and-Incremental-Views.md",
+   "x": 1260,
+   "y": 2480,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "g-10-Orchestration",
+   "type": "group",
+   "label": "Orchestration",
+   "x": 1660,
+   "y": 1470,
+   "width": 400,
+   "height": 700
+  },
+  {
+   "id": "orchestration-fundamentals",
+   "type": "file",
+   "file": "10-Orchestration/01-Orchestration-Fundamentals.md",
+   "x": 1680,
+   "y": 1520,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "apache-airflow-architecture",
+   "type": "file",
+   "file": "10-Orchestration/02-Apache-Airflow-Architecture.md",
+   "x": 1680,
+   "y": 1600,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "airflow-dag-authoring",
+   "type": "file",
+   "file": "10-Orchestration/03-Airflow-DAG-Authoring.md",
+   "x": 1680,
+   "y": 1680,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "airflow-best-practices-and-anti-patterns",
+   "type": "file",
+   "file": "10-Orchestration/04-Airflow-Best-Practices-and-Anti-Patterns.md",
+   "x": 1680,
+   "y": 1760,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "dagster-and-asset-based-orchestration",
+   "type": "file",
+   "file": "10-Orchestration/05-Dagster-and-Asset-Based-Orchestration.md",
+   "x": 1680,
+   "y": 1840,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "prefect-temporal-and-other-orchestrators",
+   "type": "file",
+   "file": "10-Orchestration/06-Prefect-Temporal-and-Other-Orchestrators.md",
+   "x": 1680,
+   "y": 1920,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "scheduling-backfills-and-dependencies",
+   "type": "file",
+   "file": "10-Orchestration/07-Scheduling-Backfills-and-Dependencies.md",
+   "x": 1680,
+   "y": 2000,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "workflow-design-patterns",
+   "type": "file",
+   "file": "10-Orchestration/08-Workflow-Design-Patterns.md",
+   "x": 1680,
+   "y": 2080,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "g-11-Analytics-Engineering",
+   "type": "group",
+   "label": "Analytics Engineering",
+   "x": -20,
+   "y": 2670,
+   "width": 400,
+   "height": 780
+  },
+  {
+   "id": "analytics-engineering-overview",
+   "type": "file",
+   "file": "11-Analytics-Engineering/01-Analytics-Engineering-Overview.md",
+   "x": 0,
+   "y": 2720,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "dbt-fundamentals",
+   "type": "file",
+   "file": "11-Analytics-Engineering/02-dbt-Fundamentals.md",
+   "x": 0,
+   "y": 2800,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "dbt-incremental-models-and-snapshots",
+   "type": "file",
+   "file": "11-Analytics-Engineering/03-dbt-Incremental-Models-and-Snapshots.md",
+   "x": 0,
+   "y": 2880,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "dbt-testing-and-documentation",
+   "type": "file",
+   "file": "11-Analytics-Engineering/04-dbt-Testing-and-Documentation.md",
+   "x": 0,
+   "y": 2960,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "dbt-project-structure-and-best-practices",
+   "type": "file",
+   "file": "11-Analytics-Engineering/05-dbt-Project-Structure-and-Best-Practices.md",
+   "x": 0,
+   "y": 3040,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "semantic-layer-and-metrics",
+   "type": "file",
+   "file": "11-Analytics-Engineering/06-Semantic-Layer-and-Metrics.md",
+   "x": 0,
+   "y": 3120,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "sqlmesh-and-transformation-alternatives",
+   "type": "file",
+   "file": "11-Analytics-Engineering/07-SQLMesh-and-Transformation-Alternatives.md",
+   "x": 0,
+   "y": 3200,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "bi-and-dashboard-engineering",
+   "type": "file",
+   "file": "11-Analytics-Engineering/08-BI-and-Dashboard-Engineering.md",
+   "x": 0,
+   "y": 3280,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "metrics-and-experimentation-data",
+   "type": "file",
+   "file": "11-Analytics-Engineering/09-Metrics-and-Experimentation-Data.md",
+   "x": 0,
+   "y": 3360,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "g-12-Cloud-Data-Platforms",
+   "type": "group",
+   "label": "Cloud Data Platforms",
+   "x": 400,
+   "y": 2670,
+   "width": 400,
+   "height": 620
+  },
+  {
+   "id": "aws-data-services",
+   "type": "file",
+   "file": "12-Cloud-Data-Platforms/01-AWS-Data-Services.md",
+   "x": 420,
+   "y": 2720,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "google-cloud-data-services",
+   "type": "file",
+   "file": "12-Cloud-Data-Platforms/02-Google-Cloud-Data-Services.md",
+   "x": 420,
+   "y": 2800,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "azure-data-services",
+   "type": "file",
+   "file": "12-Cloud-Data-Platforms/03-Azure-Data-Services.md",
+   "x": 420,
+   "y": 2880,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "snowflake-deep-dive",
+   "type": "file",
+   "file": "12-Cloud-Data-Platforms/04-Snowflake-Deep-Dive.md",
+   "x": 420,
+   "y": 2960,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "databricks-deep-dive",
+   "type": "file",
+   "file": "12-Cloud-Data-Platforms/05-Databricks-Deep-Dive.md",
+   "x": 420,
+   "y": 3040,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "amazon-redshift-deep-dive",
+   "type": "file",
+   "file": "12-Cloud-Data-Platforms/06-Amazon-Redshift-Deep-Dive.md",
+   "x": 420,
+   "y": 3120,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "cloud-cost-optimization",
+   "type": "file",
+   "file": "12-Cloud-Data-Platforms/07-Cloud-Cost-Optimization.md",
+   "x": 420,
+   "y": 3200,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "g-13-Data-Quality-and-Observability",
+   "type": "group",
+   "label": "Data Quality and Observability",
+   "x": 820,
+   "y": 2670,
+   "width": 400,
+   "height": 780
+  },
+  {
+   "id": "data-quality-dimensions",
+   "type": "file",
+   "file": "13-Data-Quality-and-Observability/01-Data-Quality-Dimensions.md",
+   "x": 840,
+   "y": 2720,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "data-testing-strategies",
+   "type": "file",
+   "file": "13-Data-Quality-and-Observability/02-Data-Testing-Strategies.md",
+   "x": 840,
+   "y": 2800,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "validation-frameworks",
+   "type": "file",
+   "file": "13-Data-Quality-and-Observability/03-Validation-Frameworks.md",
+   "x": 840,
+   "y": 2880,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "data-contracts",
+   "type": "file",
+   "file": "13-Data-Quality-and-Observability/04-Data-Contracts.md",
+   "x": 840,
+   "y": 2960,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "data-observability",
+   "type": "file",
+   "file": "13-Data-Quality-and-Observability/05-Data-Observability.md",
+   "x": 840,
+   "y": 3040,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "data-lineage-and-openlineage",
+   "type": "file",
+   "file": "13-Data-Quality-and-Observability/06-Data-Lineage-and-OpenLineage.md",
+   "x": 840,
+   "y": 3120,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "anomaly-detection-for-data",
+   "type": "file",
+   "file": "13-Data-Quality-and-Observability/07-Anomaly-Detection-for-Data.md",
+   "x": 840,
+   "y": 3200,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "slas-slos-and-data-incident-management",
+   "type": "file",
+   "file": "13-Data-Quality-and-Observability/08-SLAs-SLOs-and-Data-Incident-Management.md",
+   "x": 840,
+   "y": 3280,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "reconciliation-and-write-audit-publish",
+   "type": "file",
+   "file": "13-Data-Quality-and-Observability/09-Reconciliation-and-Write-Audit-Publish.md",
+   "x": 840,
+   "y": 3360,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "g-14-Governance-and-Security",
+   "type": "group",
+   "label": "Governance and Security",
+   "x": 1240,
+   "y": 2670,
+   "width": 400,
+   "height": 620
+  },
+  {
+   "id": "data-governance-fundamentals",
+   "type": "file",
+   "file": "14-Governance-and-Security/01-Data-Governance-Fundamentals.md",
+   "x": 1260,
+   "y": 2720,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "metadata-management-and-data-catalogs",
+   "type": "file",
+   "file": "14-Governance-and-Security/02-Metadata-Management-and-Data-Catalogs.md",
+   "x": 1260,
+   "y": 2800,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "access-control-and-row-and-column-security",
+   "type": "file",
+   "file": "14-Governance-and-Security/03-Access-Control-and-Row-and-Column-Security.md",
+   "x": 1260,
+   "y": 2880,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "pii-masking-and-anonymization",
+   "type": "file",
+   "file": "14-Governance-and-Security/04-PII-Masking-and-Anonymization.md",
+   "x": 1260,
+   "y": 2960,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "privacy-regulations-for-data-engineers",
+   "type": "file",
+   "file": "14-Governance-and-Security/05-Privacy-Regulations-for-Data-Engineers.md",
+   "x": 1260,
+   "y": 3040,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "data-retention-and-deletion",
+   "type": "file",
+   "file": "14-Governance-and-Security/06-Data-Retention-and-Deletion.md",
+   "x": 1260,
+   "y": 3120,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "master-and-reference-data-management",
+   "type": "file",
+   "file": "14-Governance-and-Security/07-Master-and-Reference-Data-Management.md",
+   "x": 1260,
+   "y": 3200,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "g-15-DataOps-and-Infrastructure",
+   "type": "group",
+   "label": "DataOps and Infrastructure",
+   "x": 1660,
+   "y": 2670,
+   "width": 400,
+   "height": 620
+  },
+  {
+   "id": "dataops-principles",
+   "type": "file",
+   "file": "15-DataOps-and-Infrastructure/01-DataOps-Principles.md",
+   "x": 1680,
+   "y": 2720,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "ci-cd-for-data-pipelines",
+   "type": "file",
+   "file": "15-DataOps-and-Infrastructure/02-CI-CD-for-Data-Pipelines.md",
+   "x": 1680,
+   "y": 2800,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "kubernetes-for-data-engineers",
+   "type": "file",
+   "file": "15-DataOps-and-Infrastructure/03-Kubernetes-for-Data-Engineers.md",
+   "x": 1680,
+   "y": 2880,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "testing-data-pipeline-code",
+   "type": "file",
+   "file": "15-DataOps-and-Infrastructure/04-Testing-Data-Pipeline-Code.md",
+   "x": 1680,
+   "y": 2960,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "monitoring-logging-and-alerting",
+   "type": "file",
+   "file": "15-DataOps-and-Infrastructure/05-Monitoring-Logging-and-Alerting.md",
+   "x": 1680,
+   "y": 3040,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "environments-and-data-versioning",
+   "type": "file",
+   "file": "15-DataOps-and-Infrastructure/06-Environments-and-Data-Versioning.md",
+   "x": 1680,
+   "y": 3120,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "software-engineering-for-data-engineers",
+   "type": "file",
+   "file": "15-DataOps-and-Infrastructure/07-Software-Engineering-for-Data-Engineers.md",
+   "x": 1680,
+   "y": 3200,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "g-16-ML-and-AI-Data-Engineering",
+   "type": "group",
+   "label": "ML and AI Data Engineering",
+   "x": -20,
+   "y": 3550,
+   "width": 400,
+   "height": 380
+  },
+  {
+   "id": "data-engineering-for-machine-learning",
+   "type": "file",
+   "file": "16-ML-and-AI-Data-Engineering/01-Data-Engineering-for-Machine-Learning.md",
+   "x": 0,
+   "y": 3600,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "llm-training-data-pipelines",
+   "type": "file",
+   "file": "16-ML-and-AI-Data-Engineering/02-LLM-Training-Data-Pipelines.md",
+   "x": 0,
+   "y": 3680,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "unstructured-data-processing",
+   "type": "file",
+   "file": "16-ML-and-AI-Data-Engineering/03-Unstructured-Data-Processing.md",
+   "x": 0,
+   "y": 3760,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "ai-assisted-data-engineering",
+   "type": "file",
+   "file": "16-ML-and-AI-Data-Engineering/04-AI-Assisted-Data-Engineering.md",
+   "x": 0,
+   "y": 3840,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "g-17-System-Design",
+   "type": "group",
+   "label": "Data System Design",
+   "x": 400,
+   "y": 3550,
+   "width": 400,
+   "height": 1020
+  },
+  {
+   "id": "data-system-design-framework",
+   "type": "file",
+   "file": "17-System-Design/01-Data-System-Design-Framework.md",
+   "x": 420,
+   "y": 3600,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "back-of-the-envelope-estimation",
+   "type": "file",
+   "file": "17-System-Design/02-Back-of-the-Envelope-Estimation.md",
+   "x": 420,
+   "y": 3680,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "case-study-clickstream-analytics-platform",
+   "type": "file",
+   "file": "17-System-Design/03-Case-Study-Clickstream-Analytics-Platform.md",
+   "x": 420,
+   "y": 3760,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "case-study-real-time-fraud-detection",
+   "type": "file",
+   "file": "17-System-Design/04-Case-Study-Real-Time-Fraud-Detection.md",
+   "x": 420,
+   "y": 3840,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "case-study-cdc-to-lakehouse",
+   "type": "file",
+   "file": "17-System-Design/05-Case-Study-CDC-to-Lakehouse.md",
+   "x": 420,
+   "y": 3920,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "case-study-ride-sharing-data-platform",
+   "type": "file",
+   "file": "17-System-Design/06-Case-Study-Ride-Sharing-Data-Platform.md",
+   "x": 420,
+   "y": 4000,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "case-study-ad-click-aggregation",
+   "type": "file",
+   "file": "17-System-Design/07-Case-Study-Ad-Click-Aggregation.md",
+   "x": 420,
+   "y": 4080,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "case-study-iot-telemetry-platform",
+   "type": "file",
+   "file": "17-System-Design/08-Case-Study-IoT-Telemetry-Platform.md",
+   "x": 420,
+   "y": 4160,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "case-study-experimentation-platform",
+   "type": "file",
+   "file": "17-System-Design/09-Case-Study-Experimentation-Platform.md",
+   "x": 420,
+   "y": 4240,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "case-study-warehouse-migration-to-the-cloud",
+   "type": "file",
+   "file": "17-System-Design/10-Case-Study-Warehouse-Migration-to-the-Cloud.md",
+   "x": 420,
+   "y": 4320,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "case-study-recommendation-feature-pipeline",
+   "type": "file",
+   "file": "17-System-Design/11-Case-Study-Recommendation-Feature-Pipeline.md",
+   "x": 420,
+   "y": 4400,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "case-study-log-analytics-platform",
+   "type": "file",
+   "file": "17-System-Design/12-Case-Study-Log-Analytics-Platform.md",
+   "x": 420,
+   "y": 4480,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "g-18-Interview-Prep",
+   "type": "group",
+   "label": "Interview Prep",
+   "x": 820,
+   "y": 3550,
+   "width": 400,
+   "height": 780
+  },
+  {
+   "id": "data-engineering-interview-guide",
+   "type": "file",
+   "file": "18-Interview-Prep/01-Data-Engineering-Interview-Guide.md",
+   "x": 840,
+   "y": 3600,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "sql-interview-problems",
+   "type": "file",
+   "file": "18-Interview-Prep/02-SQL-Interview-Problems.md",
+   "x": 840,
+   "y": 3680,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "python-interview-problems-for-data-engineers",
+   "type": "file",
+   "file": "18-Interview-Prep/03-Python-Interview-Problems-for-Data-Engineers.md",
+   "x": 840,
+   "y": 3760,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "data-modeling-interview-problems",
+   "type": "file",
+   "file": "18-Interview-Prep/04-Data-Modeling-Interview-Problems.md",
+   "x": 840,
+   "y": 3840,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "spark-and-distributed-processing-interview-questions",
+   "type": "file",
+   "file": "18-Interview-Prep/05-Spark-and-Distributed-Processing-Interview-Questions.md",
+   "x": 840,
+   "y": 3920,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "streaming-and-kafka-interview-questions",
+   "type": "file",
+   "file": "18-Interview-Prep/06-Streaming-and-Kafka-Interview-Questions.md",
+   "x": 840,
+   "y": 4000,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "system-design-interview-playbook",
+   "type": "file",
+   "file": "18-Interview-Prep/07-System-Design-Interview-Playbook.md",
+   "x": 840,
+   "y": 4080,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "behavioral-interviews-for-data-engineers",
+   "type": "file",
+   "file": "18-Interview-Prep/08-Behavioral-Interviews-for-Data-Engineers.md",
+   "x": 840,
+   "y": 4160,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "take-home-assignments-and-portfolio-projects",
+   "type": "file",
+   "file": "18-Interview-Prep/09-Take-Home-Assignments-and-Portfolio-Projects.md",
+   "x": 840,
+   "y": 4240,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "g-19-Resources",
+   "type": "group",
+   "label": "Resources",
+   "x": 1240,
+   "y": 3550,
+   "width": 400,
+   "height": 860
+  },
+  {
+   "id": "glossary",
+   "type": "file",
+   "file": "19-Resources/01-Glossary.md",
+   "x": 1260,
+   "y": 3600,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "foundational-papers",
+   "type": "file",
+   "file": "19-Resources/02-Foundational-Papers.md",
+   "x": 1260,
+   "y": 3680,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "books-and-courses",
+   "type": "file",
+   "file": "19-Resources/03-Books-and-Courses.md",
+   "x": 1260,
+   "y": 3760,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "sql-cheat-sheet",
+   "type": "file",
+   "file": "19-Resources/04-SQL-Cheat-Sheet.md",
+   "x": 1260,
+   "y": 3840,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "spark-cheat-sheet",
+   "type": "file",
+   "file": "19-Resources/05-Spark-Cheat-Sheet.md",
+   "x": 1260,
+   "y": 3920,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "kafka-cheat-sheet",
+   "type": "file",
+   "file": "19-Resources/06-Kafka-Cheat-Sheet.md",
+   "x": 1260,
+   "y": 4000,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "airflow-cheat-sheet",
+   "type": "file",
+   "file": "19-Resources/07-Airflow-Cheat-Sheet.md",
+   "x": 1260,
+   "y": 4080,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "latency-and-throughput-numbers",
+   "type": "file",
+   "file": "19-Resources/08-Latency-and-Throughput-Numbers.md",
+   "x": 1260,
+   "y": 4160,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "data-engineering-tools-landscape",
+   "type": "file",
+   "file": "19-Resources/09-Data-Engineering-Tools-Landscape.md",
+   "x": 1260,
+   "y": 4240,
+   "width": 360,
+   "height": 60
+  },
+  {
+   "id": "hands-on-projects",
+   "type": "file",
+   "file": "19-Resources/10-Hands-On-Projects.md",
+   "x": 1260,
+   "y": 4320,
+   "width": 360,
+   "height": 60
+  }
+ ],
+ "edges": [
+  {
+   "id": "data-engineering-lifecycle--roles-teams-and-the-modern-data-stack",
+   "fromNode": "data-engineering-lifecycle",
+   "fromSide": "right",
+   "toNode": "roles-teams-and-the-modern-data-stack",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "computer-systems-for-data-engineers--networking-essentials-for-data-engineers",
+   "fromNode": "computer-systems-for-data-engineers",
+   "fromSide": "right",
+   "toNode": "networking-essentials-for-data-engineers",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "computer-systems-for-data-engineers--algorithms-and-data-structures-for-data-engineering",
+   "fromNode": "computer-systems-for-data-engineers",
+   "fromSide": "right",
+   "toNode": "algorithms-and-data-structures-for-data-engineering",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "networking-essentials-for-data-engineers--distributed-systems-fundamentals",
+   "fromNode": "networking-essentials-for-data-engineers",
+   "fromSide": "right",
+   "toNode": "distributed-systems-fundamentals",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "distributed-systems-fundamentals--time-clocks-and-ordering",
+   "fromNode": "distributed-systems-fundamentals",
+   "fromSide": "right",
+   "toNode": "time-clocks-and-ordering",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "distributed-systems-fundamentals--delivery-semantics-and-idempotency",
+   "fromNode": "distributed-systems-fundamentals",
+   "fromSide": "right",
+   "toNode": "delivery-semantics-and-idempotency",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "relational-model-and-sql-basics--nulls-and-three-valued-logic",
+   "fromNode": "relational-model-and-sql-basics",
+   "fromSide": "right",
+   "toNode": "nulls-and-three-valued-logic",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "relational-model-and-sql-basics--aggregation-and-grouping",
+   "fromNode": "relational-model-and-sql-basics",
+   "fromSide": "right",
+   "toNode": "aggregation-and-grouping",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "relational-model-and-sql-basics--joins-deep-dive",
+   "fromNode": "relational-model-and-sql-basics",
+   "fromSide": "right",
+   "toNode": "joins-deep-dive",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "nulls-and-three-valued-logic--joins-deep-dive",
+   "fromNode": "nulls-and-three-valued-logic",
+   "fromSide": "right",
+   "toNode": "joins-deep-dive",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "joins-deep-dive--subqueries-and-ctes",
+   "fromNode": "joins-deep-dive",
+   "fromSide": "right",
+   "toNode": "subqueries-and-ctes",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "relational-model-and-sql-basics--set-operations",
+   "fromNode": "relational-model-and-sql-basics",
+   "fromSide": "right",
+   "toNode": "set-operations",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "aggregation-and-grouping--window-functions",
+   "fromNode": "aggregation-and-grouping",
+   "fromSide": "right",
+   "toNode": "window-functions",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "subqueries-and-ctes--recursive-ctes-and-hierarchical-data",
+   "fromNode": "subqueries-and-ctes",
+   "fromSide": "right",
+   "toNode": "recursive-ctes-and-hierarchical-data",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "relational-model-and-sql-basics--dates-times-and-time-zones-in-sql",
+   "fromNode": "relational-model-and-sql-basics",
+   "fromSide": "right",
+   "toNode": "dates-times-and-time-zones-in-sql",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "relational-model-and-sql-basics--strings-json-and-semi-structured-data",
+   "fromNode": "relational-model-and-sql-basics",
+   "fromSide": "right",
+   "toNode": "strings-json-and-semi-structured-data",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "joins-deep-dive--dml-merge-and-upserts",
+   "fromNode": "joins-deep-dive",
+   "fromSide": "right",
+   "toNode": "dml-merge-and-upserts",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "joins-deep-dive--query-plans-and-optimization",
+   "fromNode": "joins-deep-dive",
+   "fromSide": "right",
+   "toNode": "query-plans-and-optimization",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "query-plans-and-optimization--indexing-strategies",
+   "fromNode": "query-plans-and-optimization",
+   "fromSide": "right",
+   "toNode": "indexing-strategies",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "dml-merge-and-upserts--views-stored-procedures-and-triggers",
+   "fromNode": "dml-merge-and-upserts",
+   "fromSide": "right",
+   "toNode": "views-stored-procedures-and-triggers",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "window-functions--sql-patterns-for-analytics",
+   "fromNode": "window-functions",
+   "fromSide": "right",
+   "toNode": "sql-patterns-for-analytics",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "sql-patterns-for-analytics--sql-dialects-compared",
+   "fromNode": "sql-patterns-for-analytics",
+   "fromSide": "right",
+   "toNode": "sql-dialects-compared",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "sql-patterns-for-analytics--sql-practice-workbook",
+   "fromNode": "sql-patterns-for-analytics",
+   "fromSide": "right",
+   "toNode": "sql-practice-workbook",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "how-a-database-works--b-tree-storage-engines",
+   "fromNode": "how-a-database-works",
+   "fromSide": "right",
+   "toNode": "b-tree-storage-engines",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "b-tree-storage-engines--lsm-tree-storage-engines",
+   "fromNode": "b-tree-storage-engines",
+   "fromSide": "right",
+   "toNode": "lsm-tree-storage-engines",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "query-plans-and-optimization--query-processing-and-optimizers",
+   "fromNode": "query-plans-and-optimization",
+   "fromSide": "right",
+   "toNode": "query-processing-and-optimizers",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "how-a-database-works--row-stores-vs-column-stores",
+   "fromNode": "how-a-database-works",
+   "fromSide": "right",
+   "toNode": "row-stores-vs-column-stores",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "row-stores-vs-column-stores--oltp-vs-olap-and-htap",
+   "fromNode": "row-stores-vs-column-stores",
+   "fromSide": "right",
+   "toNode": "oltp-vs-olap-and-htap",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "how-a-database-works--nosql-databases-for-data-engineers",
+   "fromNode": "how-a-database-works",
+   "fromSide": "right",
+   "toNode": "nosql-databases-for-data-engineers",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "lsm-tree-storage-engines--nosql-databases-for-data-engineers",
+   "fromNode": "lsm-tree-storage-engines",
+   "fromSide": "right",
+   "toNode": "nosql-databases-for-data-engineers",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "how-a-database-works--graph-databases",
+   "fromNode": "how-a-database-works",
+   "fromSide": "right",
+   "toNode": "graph-databases",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "lsm-tree-storage-engines--time-series-databases",
+   "fromNode": "lsm-tree-storage-engines",
+   "fromSide": "right",
+   "toNode": "time-series-databases",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "row-stores-vs-column-stores--real-time-olap-engines",
+   "fromNode": "row-stores-vs-column-stores",
+   "fromSide": "right",
+   "toNode": "real-time-olap-engines",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "oltp-vs-olap-and-htap--choosing-a-database",
+   "fromNode": "oltp-vs-olap-and-htap",
+   "fromSide": "right",
+   "toNode": "choosing-a-database",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "nosql-databases-for-data-engineers--choosing-a-database",
+   "fromNode": "nosql-databases-for-data-engineers",
+   "fromSide": "right",
+   "toNode": "choosing-a-database",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "relational-model-and-sql-basics--data-modeling-fundamentals",
+   "fromNode": "relational-model-and-sql-basics",
+   "fromSide": "right",
+   "toNode": "data-modeling-fundamentals",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-modeling-fundamentals--normalization-and-denormalization",
+   "fromNode": "data-modeling-fundamentals",
+   "fromSide": "right",
+   "toNode": "normalization-and-denormalization",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "normalization-and-denormalization--dimensional-modeling",
+   "fromNode": "normalization-and-denormalization",
+   "fromSide": "right",
+   "toNode": "dimensional-modeling",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "dimensional-modeling--fact-table-types",
+   "fromNode": "dimensional-modeling",
+   "fromSide": "right",
+   "toNode": "fact-table-types",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "dimensional-modeling--dimension-design-patterns",
+   "fromNode": "dimensional-modeling",
+   "fromSide": "right",
+   "toNode": "dimension-design-patterns",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "dimension-design-patterns--slowly-changing-dimensions",
+   "fromNode": "dimension-design-patterns",
+   "fromSide": "right",
+   "toNode": "slowly-changing-dimensions",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "dml-merge-and-upserts--slowly-changing-dimensions",
+   "fromNode": "dml-merge-and-upserts",
+   "fromSide": "right",
+   "toNode": "slowly-changing-dimensions",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "dimensional-modeling--enterprise-data-warehouse-design",
+   "fromNode": "dimensional-modeling",
+   "fromSide": "right",
+   "toNode": "enterprise-data-warehouse-design",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "enterprise-data-warehouse-design--data-vault",
+   "fromNode": "enterprise-data-warehouse-design",
+   "fromSide": "right",
+   "toNode": "data-vault",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "dimensional-modeling--wide-tables-and-one-big-table",
+   "fromNode": "dimensional-modeling",
+   "fromSide": "right",
+   "toNode": "wide-tables-and-one-big-table",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "dimensional-modeling--modeling-in-the-lakehouse",
+   "fromNode": "dimensional-modeling",
+   "fromSide": "right",
+   "toNode": "modeling-in-the-lakehouse",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "open-table-formats--modeling-in-the-lakehouse",
+   "fromNode": "open-table-formats",
+   "fromSide": "right",
+   "toNode": "modeling-in-the-lakehouse",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "fact-table-types--event-and-activity-modeling",
+   "fromNode": "fact-table-types",
+   "fromSide": "right",
+   "toNode": "event-and-activity-modeling",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "nosql-databases-for-data-engineers--access-pattern-driven-nosql-modeling",
+   "fromNode": "nosql-databases-for-data-engineers",
+   "fromSide": "right",
+   "toNode": "access-pattern-driven-nosql-modeling",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "slowly-changing-dimensions--temporal-and-bitemporal-modeling",
+   "fromNode": "slowly-changing-dimensions",
+   "fromSide": "right",
+   "toNode": "temporal-and-bitemporal-modeling",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-modeling-fundamentals--keys-surrogate-natural-and-hash",
+   "fromNode": "data-modeling-fundamentals",
+   "fromSide": "right",
+   "toNode": "keys-surrogate-natural-and-hash",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "computer-systems-for-data-engineers--object-storage-for-data-lakes",
+   "fromNode": "computer-systems-for-data-engineers",
+   "fromSide": "right",
+   "toNode": "object-storage-for-data-lakes",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-encoding-and-serialization--row-oriented-formats-csv-json-and-avro",
+   "fromNode": "data-encoding-and-serialization",
+   "fromSide": "right",
+   "toNode": "row-oriented-formats-csv-json-and-avro",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "row-stores-vs-column-stores--parquet-deep-dive",
+   "fromNode": "row-stores-vs-column-stores",
+   "fromSide": "right",
+   "toNode": "parquet-deep-dive",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "parquet-deep-dive--orc-and-format-comparison",
+   "fromNode": "parquet-deep-dive",
+   "fromSide": "right",
+   "toNode": "orc-and-format-comparison",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "parquet-deep-dive--apache-arrow-and-in-memory-columnar-data",
+   "fromNode": "parquet-deep-dive",
+   "fromSide": "right",
+   "toNode": "apache-arrow-and-in-memory-columnar-data",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "computer-systems-for-data-engineers--compression-codecs",
+   "fromNode": "computer-systems-for-data-engineers",
+   "fromSide": "right",
+   "toNode": "compression-codecs",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "parquet-deep-dive--partitioning-bucketing-and-clustering",
+   "fromNode": "parquet-deep-dive",
+   "fromSide": "right",
+   "toNode": "partitioning-bucketing-and-clustering",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "partitioning-bucketing-and-clustering--small-files-and-compaction",
+   "fromNode": "partitioning-bucketing-and-clustering",
+   "fromSide": "right",
+   "toNode": "small-files-and-compaction",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "parquet-deep-dive--open-table-formats",
+   "fromNode": "parquet-deep-dive",
+   "fromSide": "right",
+   "toNode": "open-table-formats",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "object-storage-for-data-lakes--open-table-formats",
+   "fromNode": "object-storage-for-data-lakes",
+   "fromSide": "right",
+   "toNode": "open-table-formats",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "open-table-formats--apache-iceberg-deep-dive",
+   "fromNode": "open-table-formats",
+   "fromSide": "right",
+   "toNode": "apache-iceberg-deep-dive",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "open-table-formats--delta-lake-deep-dive",
+   "fromNode": "open-table-formats",
+   "fromSide": "right",
+   "toNode": "delta-lake-deep-dive",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "open-table-formats--apache-hudi-deep-dive",
+   "fromNode": "open-table-formats",
+   "fromSide": "right",
+   "toNode": "apache-hudi-deep-dive",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "open-table-formats--catalogs-and-metastores",
+   "fromNode": "open-table-formats",
+   "fromSide": "right",
+   "toNode": "catalogs-and-metastores",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "row-oriented-formats-csv-json-and-avro--schema-evolution-and-compatibility",
+   "fromNode": "row-oriented-formats-csv-json-and-avro",
+   "fromSide": "right",
+   "toNode": "schema-evolution-and-compatibility",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "open-table-formats--schema-evolution-and-compatibility",
+   "fromNode": "open-table-formats",
+   "fromSide": "right",
+   "toNode": "schema-evolution-and-compatibility",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-engineering-lifecycle--data-architecture-principles",
+   "fromNode": "data-engineering-lifecycle",
+   "fromSide": "right",
+   "toNode": "data-architecture-principles",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "dimensional-modeling--data-warehouse-architecture",
+   "fromNode": "dimensional-modeling",
+   "fromSide": "right",
+   "toNode": "data-warehouse-architecture",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "oltp-vs-olap-and-htap--data-warehouse-architecture",
+   "fromNode": "oltp-vs-olap-and-htap",
+   "fromSide": "right",
+   "toNode": "data-warehouse-architecture",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "object-storage-for-data-lakes--data-lake-architecture",
+   "fromNode": "object-storage-for-data-lakes",
+   "fromSide": "right",
+   "toNode": "data-lake-architecture",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-lake-architecture--lakehouse-architecture",
+   "fromNode": "data-lake-architecture",
+   "fromSide": "right",
+   "toNode": "lakehouse-architecture",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "open-table-formats--lakehouse-architecture",
+   "fromNode": "open-table-formats",
+   "fromSide": "right",
+   "toNode": "lakehouse-architecture",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "lakehouse-architecture--medallion-architecture",
+   "fromNode": "lakehouse-architecture",
+   "fromSide": "right",
+   "toNode": "medallion-architecture",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "streaming-fundamentals--lambda-and-kappa-architectures",
+   "fromNode": "streaming-fundamentals",
+   "fromSide": "right",
+   "toNode": "lambda-and-kappa-architectures",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-architecture-principles--data-mesh",
+   "fromNode": "data-architecture-principles",
+   "fromSide": "right",
+   "toNode": "data-mesh",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-architecture-principles--data-fabric-and-data-virtualization",
+   "fromNode": "data-architecture-principles",
+   "fromSide": "right",
+   "toNode": "data-fabric-and-data-virtualization",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-warehouse-architecture--modern-data-stack-reference-architectures",
+   "fromNode": "data-warehouse-architecture",
+   "fromSide": "right",
+   "toNode": "modern-data-stack-reference-architectures",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "lakehouse-architecture--modern-data-stack-reference-architectures",
+   "fromNode": "lakehouse-architecture",
+   "fromSide": "right",
+   "toNode": "modern-data-stack-reference-architectures",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-warehouse-architecture--reverse-etl-and-operational-analytics",
+   "fromNode": "data-warehouse-architecture",
+   "fromSide": "right",
+   "toNode": "reverse-etl-and-operational-analytics",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "kafka-producers-and-consumers--event-driven-architecture-and-event-sourcing",
+   "fromNode": "kafka-producers-and-consumers",
+   "fromSide": "right",
+   "toNode": "event-driven-architecture-and-event-sourcing",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "streaming-fundamentals--batch-vs-streaming-decision-framework",
+   "fromNode": "streaming-fundamentals",
+   "fromSide": "right",
+   "toNode": "batch-vs-streaming-decision-framework",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "spark-rdds-dataframes-and-datasets--batch-vs-streaming-decision-framework",
+   "fromNode": "spark-rdds-dataframes-and-datasets",
+   "fromSide": "right",
+   "toNode": "batch-vs-streaming-decision-framework",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "lakehouse-architecture--data-sharing-and-multi-tenancy",
+   "fromNode": "lakehouse-architecture",
+   "fromSide": "right",
+   "toNode": "data-sharing-and-multi-tenancy",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-engineering-lifecycle--ingestion-patterns",
+   "fromNode": "data-engineering-lifecycle",
+   "fromSide": "right",
+   "toNode": "ingestion-patterns",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "ingestion-patterns--full-and-incremental-loads",
+   "fromNode": "ingestion-patterns",
+   "fromSide": "right",
+   "toNode": "full-and-incremental-loads",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "dml-merge-and-upserts--full-and-incremental-loads",
+   "fromNode": "dml-merge-and-upserts",
+   "fromSide": "right",
+   "toNode": "full-and-incremental-loads",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "how-a-database-works--change-data-capture",
+   "fromNode": "how-a-database-works",
+   "fromSide": "right",
+   "toNode": "change-data-capture",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "full-and-incremental-loads--change-data-capture",
+   "fromNode": "full-and-incremental-loads",
+   "fromSide": "right",
+   "toNode": "change-data-capture",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "change-data-capture--debezium-and-kafka-connect",
+   "fromNode": "change-data-capture",
+   "fromSide": "right",
+   "toNode": "debezium-and-kafka-connect",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "kafka-producers-and-consumers--debezium-and-kafka-connect",
+   "fromNode": "kafka-producers-and-consumers",
+   "fromSide": "right",
+   "toNode": "debezium-and-kafka-connect",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "ingestion-patterns--api-extraction-pipelines",
+   "fromNode": "ingestion-patterns",
+   "fromSide": "right",
+   "toNode": "api-extraction-pipelines",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "python-for-data-engineering--api-extraction-pipelines",
+   "fromNode": "python-for-data-engineering",
+   "fromSide": "right",
+   "toNode": "api-extraction-pipelines",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "ingestion-patterns--file-based-ingestion",
+   "fromNode": "ingestion-patterns",
+   "fromSide": "right",
+   "toNode": "file-based-ingestion",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "ingestion-patterns--managed-elt-and-connector-frameworks",
+   "fromNode": "ingestion-patterns",
+   "fromSide": "right",
+   "toNode": "managed-elt-and-connector-frameworks",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "change-data-capture--database-replication-for-analytics",
+   "fromNode": "change-data-capture",
+   "fromSide": "right",
+   "toNode": "database-replication-for-analytics",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "event-and-activity-modeling--event-collection-and-tracking",
+   "fromNode": "event-and-activity-modeling",
+   "fromSide": "right",
+   "toNode": "event-collection-and-tracking",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "delivery-semantics-and-idempotency--backfills-and-reprocessing",
+   "fromNode": "delivery-semantics-and-idempotency",
+   "fromSide": "right",
+   "toNode": "backfills-and-reprocessing",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "full-and-incremental-loads--backfills-and-reprocessing",
+   "fromNode": "full-and-incremental-loads",
+   "fromSide": "right",
+   "toNode": "backfills-and-reprocessing",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "delivery-semantics-and-idempotency--deduplication-and-late-arriving-data",
+   "fromNode": "delivery-semantics-and-idempotency",
+   "fromSide": "right",
+   "toNode": "deduplication-and-late-arriving-data",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "algorithms-and-data-structures-for-data-engineering--spark-rdds-dataframes-and-datasets",
+   "fromNode": "algorithms-and-data-structures-for-data-engineering",
+   "fromSide": "right",
+   "toNode": "spark-rdds-dataframes-and-datasets",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "spark-rdds-dataframes-and-datasets--spark-sql-catalyst-and-tungsten",
+   "fromNode": "spark-rdds-dataframes-and-datasets",
+   "fromSide": "right",
+   "toNode": "spark-sql-catalyst-and-tungsten",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "query-processing-and-optimizers--spark-sql-catalyst-and-tungsten",
+   "fromNode": "query-processing-and-optimizers",
+   "fromSide": "right",
+   "toNode": "spark-sql-catalyst-and-tungsten",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "spark-rdds-dataframes-and-datasets--spark-shuffles-and-partitioning",
+   "fromNode": "spark-rdds-dataframes-and-datasets",
+   "fromSide": "right",
+   "toNode": "spark-shuffles-and-partitioning",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "spark-shuffles-and-partitioning--spark-joins-and-data-skew",
+   "fromNode": "spark-shuffles-and-partitioning",
+   "fromSide": "right",
+   "toNode": "spark-joins-and-data-skew",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "joins-deep-dive--spark-joins-and-data-skew",
+   "fromNode": "joins-deep-dive",
+   "fromSide": "right",
+   "toNode": "spark-joins-and-data-skew",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "spark-shuffles-and-partitioning--spark-memory-and-performance-tuning",
+   "fromNode": "spark-shuffles-and-partitioning",
+   "fromSide": "right",
+   "toNode": "spark-memory-and-performance-tuning",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "spark-rdds-dataframes-and-datasets--pyspark-in-practice",
+   "fromNode": "spark-rdds-dataframes-and-datasets",
+   "fromSide": "right",
+   "toNode": "pyspark-in-practice",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "python-for-data-engineering--pyspark-in-practice",
+   "fromNode": "python-for-data-engineering",
+   "fromSide": "right",
+   "toNode": "pyspark-in-practice",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "spark-rdds-dataframes-and-datasets--spark-deployment-and-operations",
+   "fromNode": "spark-rdds-dataframes-and-datasets",
+   "fromSide": "right",
+   "toNode": "spark-deployment-and-operations",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "query-processing-and-optimizers--distributed-query-engines-trino-and-presto",
+   "fromNode": "query-processing-and-optimizers",
+   "fromSide": "right",
+   "toNode": "distributed-query-engines-trino-and-presto",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "row-stores-vs-column-stores--single-node-engines-duckdb-and-polars",
+   "fromNode": "row-stores-vs-column-stores",
+   "fromSide": "right",
+   "toNode": "single-node-engines-duckdb-and-polars",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "python-for-data-engineering--dataframe-libraries-and-python-parallelism",
+   "fromNode": "python-for-data-engineering",
+   "fromSide": "right",
+   "toNode": "dataframe-libraries-and-python-parallelism",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "query-processing-and-optimizers--mpp-warehouse-query-execution",
+   "fromNode": "query-processing-and-optimizers",
+   "fromSide": "right",
+   "toNode": "mpp-warehouse-query-execution",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "row-stores-vs-column-stores--mpp-warehouse-query-execution",
+   "fromNode": "row-stores-vs-column-stores",
+   "fromSide": "right",
+   "toNode": "mpp-warehouse-query-execution",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "delivery-semantics-and-idempotency--streaming-fundamentals",
+   "fromNode": "delivery-semantics-and-idempotency",
+   "fromSide": "right",
+   "toNode": "streaming-fundamentals",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "streaming-fundamentals--windows-watermarks-and-late-data",
+   "fromNode": "streaming-fundamentals",
+   "fromSide": "right",
+   "toNode": "windows-watermarks-and-late-data",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "time-clocks-and-ordering--windows-watermarks-and-late-data",
+   "fromNode": "time-clocks-and-ordering",
+   "fromSide": "right",
+   "toNode": "windows-watermarks-and-late-data",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "windows-watermarks-and-late-data--stateful-stream-processing",
+   "fromNode": "windows-watermarks-and-late-data",
+   "fromSide": "right",
+   "toNode": "stateful-stream-processing",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "stateful-stream-processing--exactly-once-processing",
+   "fromNode": "stateful-stream-processing",
+   "fromSide": "right",
+   "toNode": "exactly-once-processing",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "distributed-systems-fundamentals--kafka-producers-and-consumers",
+   "fromNode": "distributed-systems-fundamentals",
+   "fromSide": "right",
+   "toNode": "kafka-producers-and-consumers",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "kafka-producers-and-consumers--kafka-operations-and-tuning",
+   "fromNode": "kafka-producers-and-consumers",
+   "fromSide": "right",
+   "toNode": "kafka-operations-and-tuning",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "kafka-producers-and-consumers--schema-registry-and-stream-serialization",
+   "fromNode": "kafka-producers-and-consumers",
+   "fromSide": "right",
+   "toNode": "schema-registry-and-stream-serialization",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "schema-evolution-and-compatibility--schema-registry-and-stream-serialization",
+   "fromNode": "schema-evolution-and-compatibility",
+   "fromSide": "right",
+   "toNode": "schema-registry-and-stream-serialization",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "stateful-stream-processing--apache-flink-deep-dive",
+   "fromNode": "stateful-stream-processing",
+   "fromSide": "right",
+   "toNode": "apache-flink-deep-dive",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "exactly-once-processing--apache-flink-deep-dive",
+   "fromNode": "exactly-once-processing",
+   "fromSide": "right",
+   "toNode": "apache-flink-deep-dive",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "spark-rdds-dataframes-and-datasets--spark-structured-streaming",
+   "fromNode": "spark-rdds-dataframes-and-datasets",
+   "fromSide": "right",
+   "toNode": "spark-structured-streaming",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "windows-watermarks-and-late-data--spark-structured-streaming",
+   "fromNode": "windows-watermarks-and-late-data",
+   "fromSide": "right",
+   "toNode": "spark-structured-streaming",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "kafka-producers-and-consumers--kafka-streams-and-ksqldb",
+   "fromNode": "kafka-producers-and-consumers",
+   "fromSide": "right",
+   "toNode": "kafka-streams-and-ksqldb",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "stateful-stream-processing--kafka-streams-and-ksqldb",
+   "fromNode": "stateful-stream-processing",
+   "fromSide": "right",
+   "toNode": "kafka-streams-and-ksqldb",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "windows-watermarks-and-late-data--stream-table-duality-and-streaming-joins",
+   "fromNode": "windows-watermarks-and-late-data",
+   "fromSide": "right",
+   "toNode": "stream-table-duality-and-streaming-joins",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "kafka-streams-and-ksqldb--stream-table-duality-and-streaming-joins",
+   "fromNode": "kafka-streams-and-ksqldb",
+   "fromSide": "right",
+   "toNode": "stream-table-duality-and-streaming-joins",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "kafka-producers-and-consumers--managed-streaming-services",
+   "fromNode": "kafka-producers-and-consumers",
+   "fromSide": "right",
+   "toNode": "managed-streaming-services",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "stream-table-duality-and-streaming-joins--streaming-databases-and-incremental-views",
+   "fromNode": "stream-table-duality-and-streaming-joins",
+   "fromSide": "right",
+   "toNode": "streaming-databases-and-incremental-views",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "delivery-semantics-and-idempotency--orchestration-fundamentals",
+   "fromNode": "delivery-semantics-and-idempotency",
+   "fromSide": "right",
+   "toNode": "orchestration-fundamentals",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "orchestration-fundamentals--apache-airflow-architecture",
+   "fromNode": "orchestration-fundamentals",
+   "fromSide": "right",
+   "toNode": "apache-airflow-architecture",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "apache-airflow-architecture--airflow-dag-authoring",
+   "fromNode": "apache-airflow-architecture",
+   "fromSide": "right",
+   "toNode": "airflow-dag-authoring",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "airflow-dag-authoring--airflow-best-practices-and-anti-patterns",
+   "fromNode": "airflow-dag-authoring",
+   "fromSide": "right",
+   "toNode": "airflow-best-practices-and-anti-patterns",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "orchestration-fundamentals--dagster-and-asset-based-orchestration",
+   "fromNode": "orchestration-fundamentals",
+   "fromSide": "right",
+   "toNode": "dagster-and-asset-based-orchestration",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "orchestration-fundamentals--prefect-temporal-and-other-orchestrators",
+   "fromNode": "orchestration-fundamentals",
+   "fromSide": "right",
+   "toNode": "prefect-temporal-and-other-orchestrators",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "airflow-dag-authoring--scheduling-backfills-and-dependencies",
+   "fromNode": "airflow-dag-authoring",
+   "fromSide": "right",
+   "toNode": "scheduling-backfills-and-dependencies",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "backfills-and-reprocessing--scheduling-backfills-and-dependencies",
+   "fromNode": "backfills-and-reprocessing",
+   "fromSide": "right",
+   "toNode": "scheduling-backfills-and-dependencies",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "orchestration-fundamentals--workflow-design-patterns",
+   "fromNode": "orchestration-fundamentals",
+   "fromSide": "right",
+   "toNode": "workflow-design-patterns",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-engineering-lifecycle--analytics-engineering-overview",
+   "fromNode": "data-engineering-lifecycle",
+   "fromSide": "right",
+   "toNode": "analytics-engineering-overview",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "analytics-engineering-overview--dbt-fundamentals",
+   "fromNode": "analytics-engineering-overview",
+   "fromSide": "right",
+   "toNode": "dbt-fundamentals",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "subqueries-and-ctes--dbt-fundamentals",
+   "fromNode": "subqueries-and-ctes",
+   "fromSide": "right",
+   "toNode": "dbt-fundamentals",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "dbt-fundamentals--dbt-incremental-models-and-snapshots",
+   "fromNode": "dbt-fundamentals",
+   "fromSide": "right",
+   "toNode": "dbt-incremental-models-and-snapshots",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "slowly-changing-dimensions--dbt-incremental-models-and-snapshots",
+   "fromNode": "slowly-changing-dimensions",
+   "fromSide": "right",
+   "toNode": "dbt-incremental-models-and-snapshots",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "dbt-fundamentals--dbt-testing-and-documentation",
+   "fromNode": "dbt-fundamentals",
+   "fromSide": "right",
+   "toNode": "dbt-testing-and-documentation",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "dbt-testing-and-documentation--dbt-project-structure-and-best-practices",
+   "fromNode": "dbt-testing-and-documentation",
+   "fromSide": "right",
+   "toNode": "dbt-project-structure-and-best-practices",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "dbt-fundamentals--semantic-layer-and-metrics",
+   "fromNode": "dbt-fundamentals",
+   "fromSide": "right",
+   "toNode": "semantic-layer-and-metrics",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "dimensional-modeling--semantic-layer-and-metrics",
+   "fromNode": "dimensional-modeling",
+   "fromSide": "right",
+   "toNode": "semantic-layer-and-metrics",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "dbt-fundamentals--sqlmesh-and-transformation-alternatives",
+   "fromNode": "dbt-fundamentals",
+   "fromSide": "right",
+   "toNode": "sqlmesh-and-transformation-alternatives",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "dimensional-modeling--bi-and-dashboard-engineering",
+   "fromNode": "dimensional-modeling",
+   "fromSide": "right",
+   "toNode": "bi-and-dashboard-engineering",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "semantic-layer-and-metrics--metrics-and-experimentation-data",
+   "fromNode": "semantic-layer-and-metrics",
+   "fromSide": "right",
+   "toNode": "metrics-and-experimentation-data",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "modern-data-stack-reference-architectures--aws-data-services",
+   "fromNode": "modern-data-stack-reference-architectures",
+   "fromSide": "right",
+   "toNode": "aws-data-services",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "modern-data-stack-reference-architectures--google-cloud-data-services",
+   "fromNode": "modern-data-stack-reference-architectures",
+   "fromSide": "right",
+   "toNode": "google-cloud-data-services",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "modern-data-stack-reference-architectures--azure-data-services",
+   "fromNode": "modern-data-stack-reference-architectures",
+   "fromSide": "right",
+   "toNode": "azure-data-services",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "mpp-warehouse-query-execution--snowflake-deep-dive",
+   "fromNode": "mpp-warehouse-query-execution",
+   "fromSide": "right",
+   "toNode": "snowflake-deep-dive",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "spark-rdds-dataframes-and-datasets--databricks-deep-dive",
+   "fromNode": "spark-rdds-dataframes-and-datasets",
+   "fromSide": "right",
+   "toNode": "databricks-deep-dive",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "delta-lake-deep-dive--databricks-deep-dive",
+   "fromNode": "delta-lake-deep-dive",
+   "fromSide": "right",
+   "toNode": "databricks-deep-dive",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "mpp-warehouse-query-execution--amazon-redshift-deep-dive",
+   "fromNode": "mpp-warehouse-query-execution",
+   "fromSide": "right",
+   "toNode": "amazon-redshift-deep-dive",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "modern-data-stack-reference-architectures--cloud-cost-optimization",
+   "fromNode": "modern-data-stack-reference-architectures",
+   "fromSide": "right",
+   "toNode": "cloud-cost-optimization",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-engineering-lifecycle--data-quality-dimensions",
+   "fromNode": "data-engineering-lifecycle",
+   "fromSide": "right",
+   "toNode": "data-quality-dimensions",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-quality-dimensions--data-testing-strategies",
+   "fromNode": "data-quality-dimensions",
+   "fromSide": "right",
+   "toNode": "data-testing-strategies",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-testing-strategies--validation-frameworks",
+   "fromNode": "data-testing-strategies",
+   "fromSide": "right",
+   "toNode": "validation-frameworks",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "schema-evolution-and-compatibility--data-contracts",
+   "fromNode": "schema-evolution-and-compatibility",
+   "fromSide": "right",
+   "toNode": "data-contracts",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-testing-strategies--data-contracts",
+   "fromNode": "data-testing-strategies",
+   "fromSide": "right",
+   "toNode": "data-contracts",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-quality-dimensions--data-observability",
+   "fromNode": "data-quality-dimensions",
+   "fromSide": "right",
+   "toNode": "data-observability",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-observability--data-lineage-and-openlineage",
+   "fromNode": "data-observability",
+   "fromSide": "right",
+   "toNode": "data-lineage-and-openlineage",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-observability--anomaly-detection-for-data",
+   "fromNode": "data-observability",
+   "fromSide": "right",
+   "toNode": "anomaly-detection-for-data",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-observability--slas-slos-and-data-incident-management",
+   "fromNode": "data-observability",
+   "fromSide": "right",
+   "toNode": "slas-slos-and-data-incident-management",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-testing-strategies--reconciliation-and-write-audit-publish",
+   "fromNode": "data-testing-strategies",
+   "fromSide": "right",
+   "toNode": "reconciliation-and-write-audit-publish",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-engineering-lifecycle--data-governance-fundamentals",
+   "fromNode": "data-engineering-lifecycle",
+   "fromSide": "right",
+   "toNode": "data-governance-fundamentals",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-governance-fundamentals--metadata-management-and-data-catalogs",
+   "fromNode": "data-governance-fundamentals",
+   "fromSide": "right",
+   "toNode": "metadata-management-and-data-catalogs",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-governance-fundamentals--access-control-and-row-and-column-security",
+   "fromNode": "data-governance-fundamentals",
+   "fromSide": "right",
+   "toNode": "access-control-and-row-and-column-security",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "access-control-and-row-and-column-security--pii-masking-and-anonymization",
+   "fromNode": "access-control-and-row-and-column-security",
+   "fromSide": "right",
+   "toNode": "pii-masking-and-anonymization",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "pii-masking-and-anonymization--privacy-regulations-for-data-engineers",
+   "fromNode": "pii-masking-and-anonymization",
+   "fromSide": "right",
+   "toNode": "privacy-regulations-for-data-engineers",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "privacy-regulations-for-data-engineers--data-retention-and-deletion",
+   "fromNode": "privacy-regulations-for-data-engineers",
+   "fromSide": "right",
+   "toNode": "data-retention-and-deletion",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-governance-fundamentals--master-and-reference-data-management",
+   "fromNode": "data-governance-fundamentals",
+   "fromSide": "right",
+   "toNode": "master-and-reference-data-management",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-engineering-lifecycle--dataops-principles",
+   "fromNode": "data-engineering-lifecycle",
+   "fromSide": "right",
+   "toNode": "dataops-principles",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "dataops-principles--ci-cd-for-data-pipelines",
+   "fromNode": "dataops-principles",
+   "fromSide": "right",
+   "toNode": "ci-cd-for-data-pipelines",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "git-and-collaboration-for-data-teams--ci-cd-for-data-pipelines",
+   "fromNode": "git-and-collaboration-for-data-teams",
+   "fromSide": "right",
+   "toNode": "ci-cd-for-data-pipelines",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "spark-deployment-and-operations--kubernetes-for-data-engineers",
+   "fromNode": "spark-deployment-and-operations",
+   "fromSide": "right",
+   "toNode": "kubernetes-for-data-engineers",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "python-for-data-engineering--testing-data-pipeline-code",
+   "fromNode": "python-for-data-engineering",
+   "fromSide": "right",
+   "toNode": "testing-data-pipeline-code",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "dataops-principles--monitoring-logging-and-alerting",
+   "fromNode": "dataops-principles",
+   "fromSide": "right",
+   "toNode": "monitoring-logging-and-alerting",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "ci-cd-for-data-pipelines--environments-and-data-versioning",
+   "fromNode": "ci-cd-for-data-pipelines",
+   "fromSide": "right",
+   "toNode": "environments-and-data-versioning",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "python-for-data-engineering--software-engineering-for-data-engineers",
+   "fromNode": "python-for-data-engineering",
+   "fromSide": "right",
+   "toNode": "software-engineering-for-data-engineers",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-engineering-lifecycle--data-engineering-for-machine-learning",
+   "fromNode": "data-engineering-lifecycle",
+   "fromSide": "right",
+   "toNode": "data-engineering-for-machine-learning",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-engineering-for-machine-learning--llm-training-data-pipelines",
+   "fromNode": "data-engineering-for-machine-learning",
+   "fromSide": "right",
+   "toNode": "llm-training-data-pipelines",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-engineering-for-machine-learning--unstructured-data-processing",
+   "fromNode": "data-engineering-for-machine-learning",
+   "fromSide": "right",
+   "toNode": "unstructured-data-processing",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "sql-patterns-for-analytics--ai-assisted-data-engineering",
+   "fromNode": "sql-patterns-for-analytics",
+   "fromSide": "right",
+   "toNode": "ai-assisted-data-engineering",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-architecture-principles--data-system-design-framework",
+   "fromNode": "data-architecture-principles",
+   "fromSide": "right",
+   "toNode": "data-system-design-framework",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "computer-systems-for-data-engineers--back-of-the-envelope-estimation",
+   "fromNode": "computer-systems-for-data-engineers",
+   "fromSide": "right",
+   "toNode": "back-of-the-envelope-estimation",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-system-design-framework--case-study-clickstream-analytics-platform",
+   "fromNode": "data-system-design-framework",
+   "fromSide": "right",
+   "toNode": "case-study-clickstream-analytics-platform",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "event-collection-and-tracking--case-study-clickstream-analytics-platform",
+   "fromNode": "event-collection-and-tracking",
+   "fromSide": "right",
+   "toNode": "case-study-clickstream-analytics-platform",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-system-design-framework--case-study-real-time-fraud-detection",
+   "fromNode": "data-system-design-framework",
+   "fromSide": "right",
+   "toNode": "case-study-real-time-fraud-detection",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "stateful-stream-processing--case-study-real-time-fraud-detection",
+   "fromNode": "stateful-stream-processing",
+   "fromSide": "right",
+   "toNode": "case-study-real-time-fraud-detection",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-system-design-framework--case-study-cdc-to-lakehouse",
+   "fromNode": "data-system-design-framework",
+   "fromSide": "right",
+   "toNode": "case-study-cdc-to-lakehouse",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "change-data-capture--case-study-cdc-to-lakehouse",
+   "fromNode": "change-data-capture",
+   "fromSide": "right",
+   "toNode": "case-study-cdc-to-lakehouse",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "apache-iceberg-deep-dive--case-study-cdc-to-lakehouse",
+   "fromNode": "apache-iceberg-deep-dive",
+   "fromSide": "right",
+   "toNode": "case-study-cdc-to-lakehouse",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-system-design-framework--case-study-ride-sharing-data-platform",
+   "fromNode": "data-system-design-framework",
+   "fromSide": "right",
+   "toNode": "case-study-ride-sharing-data-platform",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-system-design-framework--case-study-ad-click-aggregation",
+   "fromNode": "data-system-design-framework",
+   "fromSide": "right",
+   "toNode": "case-study-ad-click-aggregation",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "exactly-once-processing--case-study-ad-click-aggregation",
+   "fromNode": "exactly-once-processing",
+   "fromSide": "right",
+   "toNode": "case-study-ad-click-aggregation",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-system-design-framework--case-study-iot-telemetry-platform",
+   "fromNode": "data-system-design-framework",
+   "fromSide": "right",
+   "toNode": "case-study-iot-telemetry-platform",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "time-series-databases--case-study-iot-telemetry-platform",
+   "fromNode": "time-series-databases",
+   "fromSide": "right",
+   "toNode": "case-study-iot-telemetry-platform",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-system-design-framework--case-study-experimentation-platform",
+   "fromNode": "data-system-design-framework",
+   "fromSide": "right",
+   "toNode": "case-study-experimentation-platform",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "metrics-and-experimentation-data--case-study-experimentation-platform",
+   "fromNode": "metrics-and-experimentation-data",
+   "fromSide": "right",
+   "toNode": "case-study-experimentation-platform",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-system-design-framework--case-study-warehouse-migration-to-the-cloud",
+   "fromNode": "data-system-design-framework",
+   "fromSide": "right",
+   "toNode": "case-study-warehouse-migration-to-the-cloud",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "modern-data-stack-reference-architectures--case-study-warehouse-migration-to-the-cloud",
+   "fromNode": "modern-data-stack-reference-architectures",
+   "fromSide": "right",
+   "toNode": "case-study-warehouse-migration-to-the-cloud",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-system-design-framework--case-study-recommendation-feature-pipeline",
+   "fromNode": "data-system-design-framework",
+   "fromSide": "right",
+   "toNode": "case-study-recommendation-feature-pipeline",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-engineering-for-machine-learning--case-study-recommendation-feature-pipeline",
+   "fromNode": "data-engineering-for-machine-learning",
+   "fromSide": "right",
+   "toNode": "case-study-recommendation-feature-pipeline",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-system-design-framework--case-study-log-analytics-platform",
+   "fromNode": "data-system-design-framework",
+   "fromSide": "right",
+   "toNode": "case-study-log-analytics-platform",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "real-time-olap-engines--case-study-log-analytics-platform",
+   "fromNode": "real-time-olap-engines",
+   "fromSide": "right",
+   "toNode": "case-study-log-analytics-platform",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "sql-patterns-for-analytics--sql-interview-problems",
+   "fromNode": "sql-patterns-for-analytics",
+   "fromSide": "right",
+   "toNode": "sql-interview-problems",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "python-for-data-engineering--python-interview-problems-for-data-engineers",
+   "fromNode": "python-for-data-engineering",
+   "fromSide": "right",
+   "toNode": "python-interview-problems-for-data-engineers",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "dimensional-modeling--data-modeling-interview-problems",
+   "fromNode": "dimensional-modeling",
+   "fromSide": "right",
+   "toNode": "data-modeling-interview-problems",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "slowly-changing-dimensions--data-modeling-interview-problems",
+   "fromNode": "slowly-changing-dimensions",
+   "fromSide": "right",
+   "toNode": "data-modeling-interview-problems",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "spark-joins-and-data-skew--spark-and-distributed-processing-interview-questions",
+   "fromNode": "spark-joins-and-data-skew",
+   "fromSide": "right",
+   "toNode": "spark-and-distributed-processing-interview-questions",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "kafka-producers-and-consumers--streaming-and-kafka-interview-questions",
+   "fromNode": "kafka-producers-and-consumers",
+   "fromSide": "right",
+   "toNode": "streaming-and-kafka-interview-questions",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "windows-watermarks-and-late-data--streaming-and-kafka-interview-questions",
+   "fromNode": "windows-watermarks-and-late-data",
+   "fromSide": "right",
+   "toNode": "streaming-and-kafka-interview-questions",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-system-design-framework--system-design-interview-playbook",
+   "fromNode": "data-system-design-framework",
+   "fromSide": "right",
+   "toNode": "system-design-interview-playbook",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-engineering-interview-guide--behavioral-interviews-for-data-engineers",
+   "fromNode": "data-engineering-interview-guide",
+   "fromSide": "right",
+   "toNode": "behavioral-interviews-for-data-engineers",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "data-engineering-interview-guide--take-home-assignments-and-portfolio-projects",
+   "fromNode": "data-engineering-interview-guide",
+   "fromSide": "right",
+   "toNode": "take-home-assignments-and-portfolio-projects",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "sql-patterns-for-analytics--sql-cheat-sheet",
+   "fromNode": "sql-patterns-for-analytics",
+   "fromSide": "right",
+   "toNode": "sql-cheat-sheet",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "pyspark-in-practice--spark-cheat-sheet",
+   "fromNode": "pyspark-in-practice",
+   "fromSide": "right",
+   "toNode": "spark-cheat-sheet",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "kafka-producers-and-consumers--kafka-cheat-sheet",
+   "fromNode": "kafka-producers-and-consumers",
+   "fromSide": "right",
+   "toNode": "kafka-cheat-sheet",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "airflow-dag-authoring--airflow-cheat-sheet",
+   "fromNode": "airflow-dag-authoring",
+   "fromSide": "right",
+   "toNode": "airflow-cheat-sheet",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "computer-systems-for-data-engineers--latency-and-throughput-numbers",
+   "fromNode": "computer-systems-for-data-engineers",
+   "fromSide": "right",
+   "toNode": "latency-and-throughput-numbers",
+   "toSide": "left",
+   "toEnd": "arrow"
+  }
+ ]
+}
