@@ -2,7 +2,7 @@
 type: moc
 prefix: ingest
 title: Ingestion and Integration
-summary: Getting data in: full and incremental loads, CDC, APIs, files, events, managed connectors, backfills and deduplication.
+summary: "Getting data in: full and incremental loads, CDC, APIs, files, events, managed connectors, backfills and deduplication."
 ---
 
 # Ingestion and Integration
