@@ -2,7 +2,7 @@
 type: moc
 prefix: dq
 title: Data Quality and Observability
-summary: Making data trustworthy: quality dimensions, testing, contracts, observability, lineage, SLOs and reconciliation.
+summary: "Making data trustworthy: quality dimensions, testing, contracts, observability, lineage, SLOs and reconciliation."
 ---
 
 # Data Quality and Observability

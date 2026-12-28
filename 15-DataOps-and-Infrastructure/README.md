@@ -2,7 +2,7 @@
 type: moc
 prefix: ops
 title: DataOps and Infrastructure
-summary: Engineering practice for data: DataOps, CI/CD, testing, monitoring, environments and data workloads on Kubernetes; IaC and containers are linked.
+summary: "Engineering practice for data: DataOps, CI/CD, testing, monitoring, environments and data workloads on Kubernetes; IaC and containers are linked."
 ---
 
 # DataOps and Infrastructure

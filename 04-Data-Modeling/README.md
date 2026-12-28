@@ -2,7 +2,7 @@
 type: moc
 prefix: model
 title: Data Modeling
-summary: Modeling data for operational systems, warehouses and lakehouses: normalization, Kimball, Data Vault, wide tables and temporal data.
+summary: "Modeling data for operational systems, warehouses and lakehouses: normalization, Kimball, Data Vault, wide tables and temporal data."
 ---
 
 # Data Modeling
